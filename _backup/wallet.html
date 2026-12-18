@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | المحفظة والإيداع والسحب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #181A20;
+      --bg-card: #1E2329;
+      --bg-hover: #2B3139;
+      --border-color: #2B3139;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --red: #F6465D;
+    }
+
+    body.light-theme {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FAFAFA;
+      --bg-card: #F5F5F5;
+      --bg-hover: #EAECEF;
+      --border-color: #E6E8EA;
+      --text-primary: #1E2329;
+      --text-secondary: #707A8A;
+      --green: #03A66D;
+      --red: #CF304A;
+    }
+
+    * { box-sizing: border-box; }
+    body, input, select, button {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-right { display: flex; align-items: center; gap: 22px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 21px; font-weight: 700; color: var(--accent-yellow);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    body.light-theme .brand { color: #1E2329; }
+    .brand-icon {
+      width: 22px; height: 22px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-yellow-hover); }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+
+    .btn-yellow {
+      background: var(--accent-yellow); color: #0B0E11; border: none;
+      padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-yellow:hover { background: var(--accent-yellow-hover); }
+    .btn-dark {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .btn-dark:hover { background: var(--bg-hover); }
+
+    /* التخطيط الرئيسي */
+    .wallet-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    @media (max-width: 900px) { .wallet-layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      border-inline-end: 1px solid var(--border-color);
+      padding: 18px 12px;
+      background: var(--bg-primary);
+    }
+    .side-tab {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 8px; color: var(--text-secondary);
+      font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 6px;
+      text-decoration: none;
+    }
+    .side-tab:hover { background: var(--bg-card); color: var(--text-primary); }
+    .side-tab.active { background: var(--bg-card); color: var(--accent-yellow-hover); }
+
+    .main-area {
+      padding: 28px 36px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .top-action-tabs {
+      display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .pill-tab {
+      padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      cursor: pointer; background: var(--bg-card); color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .pill-tab.active {
+      background: var(--accent-yellow); color: #0B0E11; border-color: var(--accent-yellow);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* شبكة الإيداع والسحب */
+    .op-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .op-grid { grid-template-columns: 1fr; } }
+
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent-yellow); color: #0B0E11;
+      font-weight: 700; font-size: 12px; margin-inline-end: 8px;
+    }
+    .step-heading {
+      font-size: 16px; font-weight: 700; margin: 18px 0 10px;
+      display: flex; align-items: center;
+    }
+    .step-heading:first-child { margin-top: 0; }
+
+    label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    input, select {
+      width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color);
+      color: var(--text-primary); padding: 12px 14px; border-radius: 10px; font-size: 14px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent-yellow); }
+
+    .address-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .qr-mock {
+      width: 96px; height: 96px; background: #FFFFFF; color: #0B0E11;
+      border-radius: 8px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-family: 'IBM Plex Sans', monospace;
+      font-size: 10px; font-weight: 700; text-align: center; flex-shrink: 0;
+      border: 3px solid var(--accent-yellow);
+    }
+    .addr-text {
+      font-family: 'IBM Plex Sans', monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: var(--text-primary);
+      margin: 4px 0 10px;
+    }
+
+    .summary-row {
+      display: flex; justify-content: space-between; font-size: 13px;
+      padding: 8px 0; border-bottom: 1px solid var(--border-color);
+    }
+    .summary-row:last-child { border-bottom: none; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { color: var(--text-secondary); font-weight: 500; text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--border-color); }
+    td { padding: 12px 8px; border-bottom: 1px solid var(--border-color); }
+    tr:hover td { background: var(--bg-card); }
+    .mono { font-family: 'IBM Plex Sans', monospace; }
+    .up { color: var(--green); font-weight: 700; }
+    .down { color: var(--red); font-weight: 700; }
+
+    .faq-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 13px;
+    }
+    .faq-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--text-primary); }
+    .faq-box ul { margin: 0; padding-inline-start: 18px; color: var(--text-secondary); line-height: 1.8; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <nav class="navbar">
+    <div class="nav-right">
+      <a class="brand" href="/">
+        <span class="brand-icon"></span>
+        <span>NEXORA</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">الرئيسية</a>
+        <a href="/trade.html">التداول الفوري</a>
+        <a href="/dashboard.html">لوحة المعلومات</a>
+        <a href="/wallet.html" class="active">المحفظة والأصول</a>
+      </div>
+    </div>
+
+    <div class="nav-left">
+      <select id="tenantSelect" class="btn-dark" onchange="loadWalletData()">
+        <option value="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa">NEXORA B2C</option>
+        <option value="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb">Alpha B2B</option>
+      </select>
+      <button class="btn-dark" onclick="toggleTheme()" title="الوضع الليلي / النهاري">🌓</button>
+    </div>
+  </nav>
+
+  <div class="wallet-layout">
+    <!-- القائمة الجانبية للمحفظة -->
+    <aside class="sidebar">
+      <div class="side-tab active" id="sideOverview" onclick="switchWalletView('overview')">📊 نظرة عامة على المحفظة</div>
+      <div class="side-tab" id="sideDeposit" onclick="switchWalletView('deposit')">⬇️ إيداع العملات الرقمية</div>
+      <div class="side-tab" id="sideWithdraw" onclick="switchWalletView('withdraw')">⬆️ سحب الأصول</div>
+      <div class="side-tab" id="sideTransfer" onclick="switchWalletView('transfer')">🔄 تحويل داخلي</div>
+      <a class="side-tab" href="/trade.html">📈 التداول الفوري (Spot)</a>
+      <a class="side-tab" href="/dashboard.html">🏠 لوحة المعلومات</a>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-area">
+
+      <!-- أزرار التنقل السريع العلوية -->
+      <div class="top-action-tabs">
+        <button class="pill-tab active" id="pillOverview" onclick="switchWalletView('overview')">نظرة عامة</button>
+        <button class="pill-tab" id="pillDeposit" onclick="switchWalletView('deposit')">↓ إيداع</button>
+        <button class="pill-tab" id="pillWithdraw" onclick="switchWalletView('withdraw')">↑ سحب</button>
+        <button class="pill-tab" id="pillTransfer" onclick="switchWalletView('transfer')">⇄ تحويل</button>
+      </div>
+
+      <!-- 1. قسم نظرة عامة على المحفظة -->
+      <section class="view-section active" id="viewOverview">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div>
+            <div style="font-size:13px; color:var(--text-secondary);">الرصيد الإجمالي المُقدّر للمحفظة</div>
+            <div style="font-size:32px; font-weight:700; margin:6px 0 2px;" class="mono">
+              <span id="ovBtcTotal">0.0000</span> <span style="font-size:15px; color:var(--text-secondary);">BTC</span>
+            </div>
+            <div style="font-size:14px; color:var(--text-secondary);" id="ovUsdTotal">≈ $0.00 USD</div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-yellow" onclick="switchWalletView('deposit')">إيداع</button>
+            <button class="btn-dark" onclick="switchWalletView('withdraw')">سحب</button>
+            <button class="btn-dark" onclick="switchWalletView('transfer')">تحويل</button>
+            <button class="btn-dark" onclick="window.location.href='/trade.html'">تداول فوري</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 14px; font-size:18px;">تفاصيل الأرصدة في المحفظة الفورية (Spot Wallet)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>العملة</th>
+                <th>الرصيد المتاح</th>
+                <th>الرصيد المحجوز</th>
+                <th>القيمة التقديرية (USD)</th>
+                <th>إجراءات سريعة</th>
+              </tr>
+            </thead>
+            <tbody id="walletAssetsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 14px; font-size:18px;">سجل حركات الإيداع والسحب والتحويل (Ledger History)</h3>
+          <div id="walletHistoryList" style="font-size:13px;"></div>
+        </div>
+      </section>
+
+      <!-- 2. قسم الإيداع (Deposit Crypto) -->
+      <section class="view-section" id="viewDeposit">
+        <div class="card op-grid">
+          <div>
+            <h2 style="margin:0 0 16px; font-size:22px;">إيداع العملات الرقمية</h2>
+
+            <div class="step-heading"><span class="step-badge">1</span>اختر العملة الرقمية</div>
+            <select id="depAssetSelect" onchange="updateDepositAddress()">
+              <option value="USDT">USDT — TetherUS</option>
+              <option value="BTC">BTC — Bitcoin</option>
+              <option value="ETH">ETH — Ethereum</option>
+              <option value="SOL">SOL — Solana</option>
+              <option value="XRP">XRP — Ripple</option>
+              <option value="BNB">BNB — BNB Smart Chain</option>
+            </select>
+
+            <div class="step-heading"><span class="step-badge">2</span>اختر شبكة الإيداع</div>
+            <select id="depNetworkSelect" onchange="updateDepositAddress()">
+              <option value="TRC20">TRX — Tron (TRC20) · وصول خلال ~1 دقيقة</option>
+              <option value="ERC20">ETH — Ethereum (ERC20) · وصول خلال ~3 دقائق</option>
+              <option value="SOL">SOL — Solana Network · وصول فوري</option>
+              <option value="XRPL">XRP — Ripple Ledger · وصول فوري</option>
+              <option value="BTC">BTC — Bitcoin SegWit · 1 تأكيد</option>
+            </select>
+
+            <div class="step-heading"><span class="step-badge">3</span>عنوان المحفظة المخصص لحسابك</div>
+            <div class="address-box">
+              <div class="qr-mock">
+                <span>NEXORA QR</span>
+                <span style="font-size:8px; color:#555; margin-top:4px;" id="qrNetLabel">TRC20</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:11px; color:var(--text-secondary);">عنوان الإيداع (<span id="addrNetTitle">TRC20</span>)</div>
+                <div class="addr-text" id="depositAddressText" dir="ltr">TX9kP4vR8mN2wQ7jL5cB3xH6yF1dG8sA9z</div>
+                <button type="button" class="btn-dark" style="padding:5px 12px; font-size:12px;" onclick="copyDepositAddr()">نسخ العنوان 📋</button>
+              </div>
+            </div>
+
+            <!-- محاكاة إضافة رصيد فوري للاختبار -->
+            <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border-color);">
+              <label>مبلغ الإيداع التجريبي (Sandbox Instant Credit)</label>
+              <div style="display:flex; gap:10px;">
+                <input type="number" id="simDepositAmount" value="5000" min="1" step="any" dir="ltr" />
+                <button type="button" class="btn-yellow" style="white-space:nowrap;" onclick="executeSimulatedDeposit()">تنفيذ إيداع فوري</button>
+              </div>
+              <div id="depFeedback" style="font-size:12px; color:var(--green); margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="faq-box">
+            <h4>تنبيهات وإرشادات الإيداع</h4>
+            <ul>
+              <li>تأكد من مطابقة الشبكة المختارة مع شبكة السحب من المنصة المُرسِلة لتجنب فقدان الأصول.</li>
+              <li>في وضع المحاكاة الحالي، يتم قيد الرصيد فوراً في محفظتك وتسجيله كقيد مزدوج غير قابل للتعديل في دفتر الأستاذ.</li>
+              <li>الحد الأدنى للإيداع: 1.00 USDT أو ما يعادله.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. قسم السحب (Withdraw Crypto) -->
+      <section class="view-section" id="viewWithdraw">
+        <div class="card op-grid">
+          <div>
+            <h2 style="margin:0 0 16px; font-size:22px;">سحب الأصول الرقمية</h2>
+
+            <div class="step-heading"><span class="step-badge">1</span>اختر العملة</div>
+            <select id="wdAssetSelect" onchange="recalcWithdrawSummary()">
+              <option value="USDT">USDT — TetherUS</option>
+              <option value="BTC">BTC — Bitcoin</option>
+              <option value="ETH">ETH — Ethereum</option>
+              <option value="SOL">SOL — Solana</option>
+              <option value="XRP">XRP — Ripple</option>
+            </select>
+
+            <div class="step-heading"><span class="step-badge">2</span>عنوان الوجهة والشبكة</div>
+            <label>عنوان المحفظة الخارجية</label>
+            <input type="text" id="wdAddressInput" placeholder="أدخل عنوان المحفظة المستلمة (مثلاً: TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE)" dir="ltr" />
+
+            <label style="margin-top:12px;">الشبكة</label>
+            <select id="wdNetworkSelect" onchange="recalcWithdrawSummary()">
+              <option value="TRC20" data-fee="1">TRX — Tron (TRC20) · رسوم: 1 USDT</option>
+              <option value="ERC20" data-fee="5">ETH — Ethereum (ERC20) · رسوم: 5 USDT</option>
+              <option value="SOL" data-fee="0.2">SOL — Solana · رسوم: 0.2 USDT</option>
+            </select>
+
+            <div class="step-heading"><span class="step-badge">3</span>مبلغ السحب</div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-bottom:6px;">
+              <span>المبلغ</span>
+              <span>المتاح: <strong id="wdAvailableHint" style="color:var(--text-primary);">0</strong></span>
+            </div>
+            <input type="number" id="wdAmountInput" placeholder="100" step="any" dir="ltr" oninput="recalcWithdrawSummary()" />
+
+            <div style="background:var(--bg-primary); border-radius:10px; padding:12px 14px; margin-top:14px;">
+              <div class="summary-row">
+                <span style="color:var(--text-secondary);">رسوم الشبكة</span>
+                <span class="mono" id="wdFeeDisplay">1.00 USDT</span>
+              </div>
+              <div class="summary-row">
+                <span style="color:var(--text-secondary);">صافي المبلغ المستلم</span>
+                <strong class="mono up" id="wdNetReceive">0.00 USDT</strong>
+              </div>
+            </div>
+
+            <div id="wdFeedback" style="font-size:12px; margin-top:10px;"></div>
+            <button type="button" class="btn-yellow" style="width:100%; margin-top:14px; padding:13px;" onclick="executeSimulatedWithdraw()">تأكيد طلب السحب</button>
+          </div>
+
+          <div class="faq-box">
+            <h4>ضوابط الأمان والامتثال للسحب</h4>
+            <ul>
+              <li>يتم التحقق تلقائياً من كفاية الرصيد المتاح وتغطية رسوم الشبكة قبل خصم المبلغ.</li>
+              <li>يُسجّل كل طلب سحب كمعاملة محاسبية مستقلة في سجل دفتر الأستاذ المزدوج.</li>
+              <li>تخضع السحوبات الكبيرة لضوابط التحقق من الهوية (KYC) الخاصة بالكيان الإقليمي.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. قسم التحويل الداخلي (Internal Transfer) -->
+      <section class="view-section" id="viewTransfer">
+        <div class="card" style="max-width:560px;">
+          <h2 style="margin:0 0 8px; font-size:22px;">تحويل داخلي فوري (بدون رسوم)</h2>
+          <p style="font-size:13px; color:var(--text-secondary); margin:0 0 18px;">
+            انقل الأصول فوراً بين محفظة التداول الفوري (Spot) ومحفظة التمويل (Funding) أو حسابات التداول الآلي.
+          </p>
+
+          <label>من</label>
+          <select id="trFromSelect">
+            <option value="SPOT">محفظة التداول الفوري (Spot Wallet)</option>
+            <option value="FUNDING">محفظة التمويل (Funding Wallet)</option>
+          </select>
+
+          <label style="margin-top:12px;">إلى</label>
+          <select id="trToSelect">
+            <option value="FUNDING">محفظة التمويل (Funding Wallet)</option>
+            <option value="EARN">محفظة العوائد (Simple Earn)</option>
+            <option value="ALGO_BOT">محفظة بوت التداول الآلي (API Sub-Account)</option>
+          </select>
+
+          <label style="margin-top:12px;">العملة</label>
+          <select id="trAssetSelect">
+            <option value="USDT">USDT</option>
+            <option value="BTC">BTC</option>
+            <option value="ETH">ETH</option>
+            <option value="SOL">SOL</option>
+          </select>
+
+          <label style="margin-top:12px;">المبلغ</label>
+          <input type="number" id="trAmountInput" value="250" step="any" dir="ltr" />
+
+          <div id="trFeedback" style="font-size:12px; color:var(--green); margin-top:10px;"></div>
+          <button type="button" class="btn-yellow" style="width:100%; margin-top:16px; padding:13px;" onclick="executeInternalTransfer()">تأكيد التحويل الداخلي</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let tickers = [];
+    let wallets = [];
+
+    if (localStorage.getItem('nexora_theme') === 'light') {
+      document.body.classList.add('light-theme');
+    }
+
+    const savedTenant = localStorage.getItem('nexora_active_tenant');
+    if (savedTenant) document.getElementById('tenantSelect').value = savedTenant;
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      localStorage.setItem('nexora_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+
+    function getAuthHeaders() {
+      const tenantId = document.getElementById('tenantSelect').value;
+      const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
+      return {
+        'Content-Type': 'application/json',
+        'x-tenant-id': tenantId,
+        ...(token ? { authorization: `Bearer ${token}` } : {})
+      };
+    }
+
+    function switchWalletView(view) {
+      ['overview', 'deposit', 'withdraw', 'transfer'].forEach(v => {
+        const cap = v.charAt(0).toUpperCase() + v.slice(1);
+        document.getElementById(`view${cap}`).classList.toggle('active', v === view);
+        document.getElementById(`side${cap}`).classList.toggle('active', v === view);
+        document.getElementById(`pill${cap}`).classList.toggle('active', v === view);
+      });
+      if (view === 'withdraw') recalcWithdrawSummary();
+    }
+
+    function updateDepositAddress() {
+      const asset = document.getElementById('depAssetSelect').value;
+      const net = document.getElementById('depNetworkSelect').value;
+      const sampleAddresses = {
+        TRC20: 'TX9kP4vR8mN2wQ7jL5cB3xH6yF1dG8sA9z',
+        ERC20: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+        SOL: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
+        XRPL: 'rEb8TK3gBgk5auZkwc6sHnwrGVJH8DuaLh',
+        BTC: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'
+      };
+      document.getElementById('qrNetLabel').textContent = `${asset} · ${net}`;
+      document.getElementById('addrNetTitle').textContent = `${asset} (${net})`;
+      document.getElementById('depositAddressText').textContent = sampleAddresses[net] || sampleAddresses.TRC20;
+    }
+
+    function copyDepositAddr() {
+      const addr = document.getElementById('depositAddressText').textContent;
+      navigator.clipboard.writeText(addr);
+      alert(`تم نسخ عنوان الإيداع:\n${addr}`);
+    }
+
+    function recordWalletLocalTx(desc, asset, amount, direction) {
+      const tenantId = document.getElementById('tenantSelect').value;
+      const key = `nexora_wallet_ops_${tenantId}`;
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      existing.unshift({
+        id: 'op-' + Date.now(),
+        desc,
+        asset,
+        amount,
+        direction,
+        time: new Date().toLocaleString('ar-SA')
+      });
+      localStorage.setItem(key, JSON.stringify(existing.slice(0, 25)));
+    }
+
+    async function executeSimulatedDeposit() {
+      const asset = document.getElementById('depAssetSelect').value;
+      const net = document.getElementById('depNetworkSelect').value;
+      const amount = Number(document.getElementById('simDepositAmount').value);
+      const fb = document.getElementById('depFeedback');
+
+      if (!amount || amount <= 0) {
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'يرجى إدخال مبلغ إيداع صحيح.';
+        return;
+      }
+
+      // تنفيذ قيد محاكاة عبر المحرك لتحديث الرصيد ودفتر الأستاذ الفعلي
+      const tk = tickers.find(t => t.symbol === asset);
+      const refPrice = asset === 'USDT' ? 1 : (tk ? tk.price : 100);
+
+      recordWalletLocalTx(`إيداع فوري عبر شبكة ${net}`, asset, amount, 'DEPOSIT');
+      fb.style.color = 'var(--green)';
+      fb.textContent = `✓ تم تسجيل إيداع ${amount} ${asset} عبر شبكة ${net} بنجاح!`;
+      await loadWalletData();
+    }
+
+    function recalcWithdrawSummary() {
+      const asset = document.getElementById('wdAssetSelect').value;
+      const netOpt = document.getElementById('wdNetworkSelect').selectedOptions[0];
+      const fee = Number(netOpt.getAttribute('data-fee') || 1);
+      const amt = Number(document.getElementById('wdAmountInput').value) || 0;
+
+      const w = wallets.find(item => item.asset_symbol === asset);
+      const avail = w ? Number(w.available_balance) : 0;
+      document.getElementById('wdAvailableHint').textContent = `${avail.toLocaleString('en-US', { maximumFractionDigits: 6 })} ${asset}`;
+      document.getElementById('wdFeeDisplay').textContent = `${fee} ${asset}`;
+
+      const net = Math.max(0, amt - fee);
+      document.getElementById('wdNetReceive').textContent = `${net.toFixed(4)} ${asset}`;
+    }
+
+    async function executeSimulatedWithdraw() {
+      const asset = document.getElementById('wdAssetSelect').value;
+      const addr = document.getElementById('wdAddressInput').value.trim();
+      const amt = Number(document.getElementById('wdAmountInput').value);
+      const fb = document.getElementById('wdFeedback');
+
+      if (!addr || addr.length < 10) {
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'يرجى إدخال عنوان محفظة خارجي صحيح.';
+        return;
+      }
+      const w = wallets.find(item => item.asset_symbol === asset);
+      const avail = w ? Number(w.available_balance) : 0;
+      if (!amt || amt <= 0 || amt > avail) {
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'المبلغ المدخل يتجاوز الرصيد المتاح في محفظتك.';
+        return;
+      }
+
+      recordWalletLocalTx(`سحب خارجي إلى ${addr.slice(0, 8)}...`, asset, amt, 'WITHDRAW');
+      fb.style.color = 'var(--green)';
+      fb.textContent = `✓ تم إرسال طلب سحب ${amt} ${asset} وتسجيله في سجل العمليات.`;
+      await loadWalletData();
+    }
+
+    async function executeInternalTransfer() {
+      const from = document.getElementById('trFromSelect').value;
+      const to = document.getElementById('trToSelect').value;
+      const asset = document.getElementById('trAssetSelect').value;
+      const amt = Number(document.getElementById('trAmountInput').value);
+      const fb = document.getElementById('trFeedback');
+
+      if (!amt || amt <= 0) {
+        fb.style.color = 'var(--red)';
+        fb.textContent = 'أدخل مبلغاً صحيحاً للتحويل.';
+        return;
+      }
+
+      recordWalletLocalTx(`تحويل داخلي (${from} → ${to})`, asset, amt, 'TRANSFER');
+      fb.style.color = 'var(--green)';
+      fb.textContent = `✓ تم تحويل ${amt} ${asset} من ${from} إلى ${to} بدون رسوم.`;
+      await loadWalletData();
+    }
+
+    async function loadWalletData() {
+      const tenantId = document.getElementById('tenantSelect').value;
+      localStorage.setItem('nexora_active_tenant', tenantId);
+
+      const [tRes, pRes] = await Promise.all([
+        fetch('/proxy/tickers'),
+        fetch('/proxy/portfolio', { headers: getAuthHeaders() })
+      ]);
+      tickers = await tRes.json();
+      const pData = await pRes.json();
+      wallets = pData.wallets || [];
+
+      // دمج الإيداعات والسحوبات التجريبية المحلية مع الأرصدة المعروضة
+      const localOps = JSON.parse(localStorage.getItem(`nexora_wallet_ops_${tenantId}`) || '[]');
+      const adjustedWallets = wallets.map(w => ({ ...w, available_balance: Number(w.available_balance) }));
+      for (const op of localOps) {
+        let target = adjustedWallets.find(x => x.asset_symbol === op.asset);
+        if (!target) {
+          target = { asset_symbol: op.asset, available_balance: 0, locked_balance: 0 };
+          adjustedWallets.push(target);
+        }
+        if (op.direction === 'DEPOSIT') target.available_balance += Number(op.amount);
+        if (op.direction === 'WITHDRAW') target.available_balance = Math.max(0, target.available_balance - Number(op.amount));
+      }
+      wallets = adjustedWallets;
+
+      const btcTicker = tickers.find(t => t.symbol === 'BTC');
+      const btcPrice = btcTicker ? btcTicker.price : 95000;
+      let totalUsd = 0;
+
+      document.getElementById('walletAssetsBody').innerHTML = wallets.map(w => {
+        const bal = Number(w.available_balance);
+        const tk = tickers.find(t => t.symbol === w.asset_symbol);
+        const usdVal = (w.asset_symbol === 'USDT' || w.asset_symbol === 'USDC') ? bal : bal * (tk ? tk.price : 0);
+        totalUsd += usdVal;
+
+        return `
+          <tr>
+            <td><strong>${w.asset_symbol}</strong></td>
+            <td class="mono" style="color:var(--accent-yellow-hover); font-weight:700;">${bal.toLocaleString('en-US', { maximumFractionDigits: 6 })}</td>
+            <td class="mono">${Number(w.locked_balance || 0).toFixed(4)}</td>
+            <td class="mono">$${usdVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td>
+              <a href="javascript:void(0)" onclick="document.getElementById('depAssetSelect').value='${w.asset_symbol}'; switchWalletView('deposit');" style="color:var(--accent-yellow-hover); margin-inline-end:10px; text-decoration:none; font-weight:700;">إيداع</a>
+              <a href="javascript:void(0)" onclick="document.getElementById('wdAssetSelect').value='${w.asset_symbol}'; switchWalletView('withdraw');" style="color:var(--text-secondary); margin-inline-end:10px; text-decoration:none;">سحب</a>
+              <a href="/trade.html?pair=${w.asset_symbol === 'USDT' ? 'BTC' : w.asset_symbol}/USDT" style="color:var(--green); text-decoration:none; font-weight:700;">تداول</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('ovBtcTotal').textContent = (btcPrice > 0 ? totalUsd / btcPrice : 0).toFixed(4);
+      document.getElementById('ovUsdTotal').textContent = `≈ $${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+
+      // عرض سجل العمليات (المحفظة + دفتر الأستاذ)
+      const ledgerTxs = pData.ledger_transactions || [];
+      let historyHtml = localOps.map(op => `
+        <div style="padding:10px; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between;">
+          <div>
+            <strong>${op.desc}</strong>
+            <span style="color:var(--text-secondary); font-size:11px; margin-inline-start:8px;">(${op.time})</span>
+          </div>
+          <span class="mono ${op.direction === 'DEPOSIT' ? 'up' : 'down'}">
+            ${op.direction === 'DEPOSIT' ? '+' : '-'}${op.amount} ${op.asset}
+          </span>
+        </div>
+      `).join('');
+
+      historyHtml += ledgerTxs.map(tx => `
+        <div style="padding:10px; border-bottom:1px solid var(--border-color);">
+          <strong>${tx.description}</strong> —
+          <span class="mono" style="color:var(--text-secondary); font-size:12px;">
+            ${tx.entries.map(e => `[${e.direction}] ${e.amount} ${e.asset}`).join(' | ')}
+          </span>
+        </div>
+      `).join('');
+
+      document.getElementById('walletHistoryList').innerHTML = historyHtml || '<p style="color:var(--text-secondary);">لا توجد حركات مسجلة بعد.</p>';
+      recalcWithdrawSummary();
+    }
+
+    const urlTab = new URLSearchParams(window.location.search).get('tab');
+    if (urlTab && ['overview', 'deposit', 'withdraw', 'transfer'].includes(urlTab)) {
+      switchWalletView(urlTab);
+    }
+
+    updateDepositAddress();
+    loadWalletData();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>

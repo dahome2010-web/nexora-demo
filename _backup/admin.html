@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA Admin | لوحة الإدارة والامتثال وتراخيص الكيانات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #181A20;
+      --bg-card: #1E2329;
+      --bg-hover: #2B3139;
+      --border-color: #2B3139;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --red: #F6465D;
+    }
+
+    * { box-sizing: border-box; }
+    body, input, select, button {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 20px; font-weight: 700; color: var(--accent-yellow);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .brand-icon {
+      width: 22px; height: 22px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px;
+    }
+    .admin-pill {
+      background: rgba(252, 213, 53, 0.16);
+      color: var(--accent-yellow);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent-yellow); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px; }
+
+    /* بطاقات المؤشرات الرئيسية (KPI Cards) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 950px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .kpi-lbl { font-size: 12px; color: var(--text-secondary); }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      font-family: 'IBM Plex Sans', monospace;
+    }
+    .kpi-sub { font-size: 11px; color: var(--green); }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      color: var(--text-secondary); font-weight: 500; text-align: start;
+      padding: 10px 8px; border-bottom: 1px solid var(--border-color); font-size: 12px;
+    }
+    td { padding: 13px 8px; border-bottom: 1px solid var(--border-color); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-card); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    .badge-active { background: rgba(14, 203, 129, 0.16); color: var(--green); }
+    .badge-disabled { background: rgba(246, 70, 93, 0.16); color: var(--red); }
+    .badge-pending { background: rgba(252, 213, 53, 0.16); color: var(--accent-yellow); }
+
+    .btn-yellow {
+      background: var(--accent-yellow); color: #0B0E11; border: none;
+      padding: 7px 14px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-yellow:hover { background: var(--accent-yellow-hover); }
+    .btn-dark {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .btn-dark:hover { background: var(--bg-hover); }
+
+    .mono { font-family: 'IBM Plex Sans', monospace; }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <nav class="navbar">
+    <div class="nav-right">
+      <a class="brand" href="/">
+        <span class="brand-icon"></span>
+        <span>NEXORA</span>
+      </a>
+      <span class="admin-pill">ADMIN & COMPLIANCE CONSOLE</span>
+      <div class="nav-links">
+        <a href="/">الرئيسية</a>
+        <a href="/trade.html">التداول الفوري</a>
+        <a href="/dashboard.html">لوحة المستخدم</a>
+        <a href="/wallet.html">المحفظة</a>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn-yellow" onclick="loadAdminConsole()">تحديث البيانات ↻</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. مؤشرات الأداء والامتثال -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">إجمالي إيرادات العمولات (Fee Revenue)</div>
+        <div class="kpi-val" id="kpiRevenue">$0.00</div>
+        <div class="kpi-sub">نسبة العمولة: 0.20% لكل صفقة</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-lbl">توازن دفتر الأستاذ المزدوج (Ledger)</div>
+        <div class="kpi-val up" id="kpiLedgerBalance">BALANCED</div>
+        <div class="kpi-sub" id="kpiTxCount">0 قيود محاسبية مسجلة</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-lbl">المستأجرون النشطون (Multi-Tenant RLS)</div>
+        <div class="kpi-val">2</div>
+        <div class="kpi-sub">B2C Global + B2B White-Label</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-lbl">الكيانات الإقليمية الخاضعة للرقابة</div>
+        <div class="kpi-val" id="kpiEntitiesCount">3</div>
+        <div class="kpi-sub">SA · AE · BH Jurisdictions</div>
+      </div>
+    </div>
+
+    <!-- 2. إدارة الكيانات القانونية والتراخيص الإقليمية -->
+    <div class="card">
+      <div class="card-head">
+        <h2>إدارة الكيانات القانونية والتراخيص الإقليمية (Jurisdiction & Entity Controls)</h2>
+        <span style="font-size:12px; color:var(--text-secondary);">التحكم الفوري في حالة التشغيل وحدود المخاطر لكل دولة</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>رمز الكيان</th>
+            <th>الدولة / الاختصاص</th>
+            <th>الجهة التنظيمية</th>
+            <th>حالة الترخيص والتشغيل</th>
+            <th>الإجراء الإداري</th>
+          </tr>
+        </thead>
+        <tbody id="adminEntitiesBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 3. طابور مراجعة واعتماد توثيق الهوية (KYC Queue) -->
+    <div class="card">
+      <div class="card-head">
+        <h2>مراجعة واعتماد طلبات توثيق الهوية (KYC Compliance Queue)</h2>
+        <span style="font-size:12px; color:var(--text-secondary);">اعتماد الحسابات يمنحها صلاحية الإيداع والسحب والتداول الكامل</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>معرّف المستخدم</th>
+            <th>الكيان المختار</th>
+            <th>نوع الوثيقة</th>
+            <th>حالة التحقق</th>
+            <th>القرار</th>
+          </tr>
+        </thead>
+        <tbody id="kycQueueBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 4. تدقيق قيود دفتر الأستاذ المزدوج وإيرادات العمولات -->
+    <div class="card">
+      <div class="card-head">
+        <h2>سجل تدقيق دفتر الأستاذ المزدوج (Double-Entry Audit Trail)</h2>
+        <select id="auditTenantSelect" class="btn-dark" onchange="loadAdminConsole()">
+          <option value="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa">NEXORA Exchange (B2C Global)</option>
+          <option value="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb">Alpha Capital (B2B White-Label)</option>
+        </select>
+      </div>
+
+      <div id="auditLedgerList" style="max-height:280px; overflow-y:auto; font-size:13px;"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const REG_AUTHORITIES = {
+      SA: 'هيئة السوق المالية / البنك المركزي السعودي (وضع المحاكاة)',
+      AE: 'سلطة تنظيم الأصول الافتراضية (VARA / ADGM)',
+      BH: 'مصرف البحرين المركزي (CBB Sandbox)'
+    };
+
+    function getAdminHeaders() {
+      const tenantId = document.getElementById('auditTenantSelect').value;
+      const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
+      return {
+        'Content-Type': 'application/json',
+        'x-tenant-id': tenantId,
+        ...(token ? { authorization: `Bearer ${token}` } : {})
+      };
+    }
+
+    function toggleEntityLocalOverride(code) {
+      const overrides = JSON.parse(localStorage.getItem('nexora_entity_overrides') || '{}');
+      overrides[code] = overrides[code] === 'ACTIVE_SANDBOX' ? 'DISABLED' : 'ACTIVE_SANDBOX';
+      localStorage.setItem('nexora_entity_overrides', JSON.stringify(overrides));
+      loadAdminConsole();
+    }
+
+    function setKycApproval(approved) {
+      localStorage.setItem('nexora_kyc_verified', approved ? 'true' : 'false');
+      renderKycQueue();
+    }
+
+    function renderKycQueue() {
+      const isVerified = localStorage.getItem('nexora_kyc_verified') === 'true';
+      const residence = localStorage.getItem('nexora_user_residence') || 'SA';
+
+      document.getElementById('kycQueueBody').innerHTML = `
+        <tr>
+          <td class="mono"><strong>User-1301972479</strong></td>
+          <td>NEXORA_${residence}</td>
+          <td>الهوية الوطنية / جواز السفر</td>
+          <td>
+            <span class="badge ${isVerified ? 'badge-active' : 'badge-pending'}">
+              ${isVerified ? 'APPROVED (موثّق)' : 'PENDING REVIEW (بانتظار المراجعة)'}
+            </span>
+          </td>
+          <td>
+            <button class="btn-yellow" style="margin-inline-end:6px;" onclick="setKycApproval(true)">اعتماد التوثيق ✓</button>
+            <button class="btn-dark" style="color:var(--red);" onclick="setKycApproval(false)">تعليق</button>
+          </td>
+        </tr>
+      `;
+    }
+
+    async function loadAdminConsole() {
+      const headers = getAdminHeaders();
+
+      // 1. جلب الكيانات القانونية
+      const entRes = await fetch('/proxy/entities', { headers });
+      const entities = await entRes.json();
+      const overrides = JSON.parse(localStorage.getItem('nexora_entity_overrides') || '{}');
+
+      document.getElementById('kpiEntitiesCount').textContent = (entities || []).length;
+      document.getElementById('adminEntitiesBody').innerHTML = (entities || []).map(e => {
+        const effectiveStatus = overrides[e.code] || e.status;
+        const isActive = effectiveStatus === 'ACTIVE_SANDBOX';
+        return `
+          <tr>
+            <td class="mono"><strong>${e.code}</strong></td>
+            <td>${e.jurisdiction_country}</td>
+            <td style="color:var(--text-secondary);">${REG_AUTHORITIES[e.jurisdiction_country] || 'Regulatory Sandbox'}</td>
+            <td>
+              <span class="badge ${isActive ? 'badge-active' : 'badge-disabled'}">${effectiveStatus}</span>
+            </td>
+            <td>
+              <button class="btn-dark" onclick="toggleEntityLocalOverride('${e.code}')">
+                ${isActive ? 'إيقاف مؤقت' : 'تفعيل وضع المحاكاة'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // 2. جلب قيود دفتر الأستاذ وحساب إيرادات العمولات
+      const portRes = await fetch('/proxy/portfolio', { headers });
+      const portData = await portRes.json();
+      const txs = portData.ledger_transactions || [];
+
+      let totalFeesUsd = 0;
+      for (const tx of txs) {
+        for (const en of (tx.entries || [])) {
+          if (en.account === 'CORPORATE_FEE_REVENUE' && en.direction === 'CREDIT') {
+            totalFeesUsd += Number(en.amount || 0);
+          }
+        }
+      }
+
+      document.getElementById('kpiRevenue').textContent = `$${totalFeesUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;
+      document.getElementById('kpiTxCount').textContent = `${txs.length} قيود محاسبية موثقة`;
+
+      document.getElementById('auditLedgerList').innerHTML = txs.length === 0
+        ? '<p style="color:var(--text-secondary);">لا توجد قيود محاسبية مسجلة لهذا المستأجر بعد.</p>'
+        : txs.map(tx => `
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <strong>${tx.description}</strong>
+              <span class="mono" style="font-size:11px; color:var(--green);">DEBIT = CREDIT ✓</span>
+            </div>
+            <div class="mono" style="font-size:12px; color:var(--text-secondary);">
+              ${tx.entries.map(en => `[${en.direction}] ${en.account}: ${Number(en.amount).toLocaleString('en-US')} ${en.asset}`).join(' &nbsp;|&nbsp; ')}
+            </div>
+          </div>
+        `).join('');
+
+      renderKycQueue();
+    }
+
+    loadAdminConsole();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>

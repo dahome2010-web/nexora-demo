@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | إنشاء حساب والتحقق من الهوية</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #181A20;
+      --bg-card: #1E2329;
+      --border-color: #2B3139;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --red: #F6465D;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* شريط علوي */
+    .auth-nav {
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 22px; font-weight: 800; color: var(--accent-yellow);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .brand-icon {
+      width: 24px; height: 24px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px;
+    }
+    .back-link { color: var(--text-secondary); text-decoration: none; font-size: 14px; }
+    .back-link:hover { color: var(--accent-yellow); }
+
+    /* حاوية البطاقة المركزية (مطابقة لتصميم خطوات Binance) */
+    .center-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wizard-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 36px 32px;
+    }
+
+    .wizard-card.wide {
+      max-width: 560px;
+    }
+
+    .card-brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 18px; font-weight: 800; color: var(--accent-yellow);
+      margin-bottom: 24px; letter-spacing: 1px;
+    }
+    .card-brand-dot {
+      width: 18px; height: 18px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 3px;
+    }
+
+    .step-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 22px;
+    }
+
+    .mode-switch {
+      display: flex; gap: 20px; border-bottom: 1px solid var(--border-color);
+      margin-bottom: 22px;
+    }
+    .mode-tab {
+      padding-bottom: 10px; font-size: 16px; font-weight: 700;
+      color: var(--text-secondary); cursor: pointer; position: relative;
+    }
+    .mode-tab.active { color: var(--text-primary); }
+    .mode-tab.active::after {
+      content: ""; position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 3px; background: var(--accent-yellow);
+    }
+
+    label { display: block; font-size: 13px; color: var(--text-secondary); margin: 14px 0 6px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input, select {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent-yellow); }
+
+    .resend-btn {
+      position: absolute;
+      inset-inline-end: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .resend-btn.ready { color: var(--accent-yellow); font-weight: 700; }
+
+    .eye-btn {
+      position: absolute;
+      inset-inline-end: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* شروط كلمة المرور (الخطوة 2) */
+    .pwd-rules {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .pwd-rules li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pwd-rules li.valid { color: var(--green); }
+    .rule-circle {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 1px solid currentColor; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent-yellow);
+      color: #0B0E11;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    .primary-btn:hover { background: var(--accent-yellow-hover); }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .secondary-link {
+      display: block; text-align: center; margin-top: 16px;
+      color: var(--accent-yellow); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+
+    .err-msg { color: var(--red); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+    /* أيقونة النجاح في شاشة أهلاً وسهلاً (الخطوة 3) */
+    .success-badge {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(14, 203, 129, 0.14);
+      border: 2px solid var(--green);
+      color: var(--green);
+      font-size: 34px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 12px auto 20px;
+    }
+
+    /* شاشة اختيار الكيان والبلد (الخطوة 4) */
+    .progress-bar {
+      height: 4px; background: var(--border-color); border-radius: 4px;
+      margin-bottom: 24px; overflow: hidden;
+    }
+    .progress-fill { width: 25%; height: 100%; background: var(--accent-yellow); }
+
+    .platform-option {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.15s;
+    }
+    .platform-option:hover { border-color: #474D57; }
+    .platform-option.selected { border-color: var(--accent-yellow); }
+    .platform-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg-card); display: flex; align-items: center;
+      justify-content: center; color: var(--accent-yellow); flex-shrink: 0;
+    }
+    .platform-option ul {
+      margin: 6px 0 0; padding-inline-start: 18px;
+      color: var(--text-secondary); font-size: 12px; line-height: 1.6;
+    }
+
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+
+    .auth-footer {
+      text-align: center; padding: 18px; font-size: 12px;
+      color: var(--text-secondary);
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <nav class="auth-nav">
+    <a class="brand" href="/">
+      <span class="brand-icon"></span>
+      <span>NEXORA</span>
+    </a>
+    <a class="back-link" href="/">العودة إلى منصة التداول ←</a>
+  </nav>
+
+  <main class="center-stage">
+    <div class="wizard-card" id="wizardCard">
+      <div class="card-brand" id="cardHeaderBrand">
+        <span class="card-brand-dot"></span>
+        <span>NEXORA</span>
+      </div>
+
+      <!-- المرحلة 0: إدخال البريد الإلكتروني (أو تسجيل الدخول المباشر) -->
+      <div class="step-section active" id="step0">
+        <div class="mode-switch">
+          <div class="mode-tab active" id="tabReg" onclick="switchAuthMode('register')">إنشاء حساب</div>
+          <div class="mode-tab" id="tabLog" onclick="switchAuthMode('login')">تسجيل الدخول</div>
+        </div>
+
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="emailInput" placeholder="name@gmail.com" dir="ltr" />
+
+        <div id="loginPasswordWrap" style="display:none;">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPasswordInput" placeholder="••••••••" dir="ltr" />
+        </div>
+
+        <div id="refFieldSection">
+          <label>معرّف الإحالة (اختياري)</label>
+          <input type="text" id="refInput" value="RFV4I02O" dir="ltr" />
+        </div>
+
+        <div class="err-msg" id="err0"></div>
+        <button class="primary-btn" id="step0Btn" onclick="submitStep0()">متابعة</button>
+      </div>
+
+      <!-- المرحلة 1: تحقق من بريدك الإلكتروني (رمز من 6 أرقام + عداد 60 ثانية) -->
+      <div class="step-section" id="step1">
+        <h1 class="step-title">تحقق من بريدك الإلكتروني</h1>
+        <p class="step-desc">
+          تم إرسال رمز مكون من 6 أرقام إلى البريد الإلكتروني <strong id="maskedEmailText" style="color:var(--text-primary);" dir="ltr"></strong> (البريد الإلكتروني غير حساس لحالة الأحرف). يرجى إدخاله خلال 30 دقيقة القادمة.
+        </p>
+
+        <label>رمز التحقق</label>
+        <div class="input-wrap">
+          <input type="text" id="otpInput" maxlength="6" placeholder="أدخل الرمز المكون من 6 أرقام" dir="ltr" oninput="onOtpChange()" />
+          <button type="button" class="resend-btn" id="resendBtn" onclick="resendOtp()" disabled>إعادة الإرسال (60 ثانية)</button>
+        </div>
+        <div style="font-size:11px; color:var(--accent-yellow); margin-top:6px;">
+          رمز المحاكاة التجريبي: <strong id="demoOtpHint" dir="ltr">482910</strong>
+        </div>
+
+        <div class="err-msg" id="err1"></div>
+        <button class="primary-btn" id="step1Btn" onclick="submitOtp()" disabled>تابع</button>
+        <a class="secondary-link" onclick="alert('في بيئة المحاكاة يمكنك إدخال الرمز التجريبي الظاهر أسفل الحقل.')">ألم تستلم الرمز؟</a>
+      </div>
+
+      <!-- المرحلة 2: إنشاء كلمة مرور (مع التحقق المباشر من الشروط الثلاثة) -->
+      <div class="step-section" id="step2">
+        <h1 class="step-title">إنشاء كلمة مرور</h1>
+
+        <label>كلمة المرور</label>
+        <div class="input-wrap">
+          <input type="password" id="newPasswordInput" maxlength="128" dir="ltr" oninput="validatePasswordRules()" />
+          <button type="button" class="eye-btn" onclick="togglePwdVisibility()">👁</button>
+        </div>
+
+        <ul class="pwd-rules">
+          <li id="ruleLength"><span class="rule-circle">✓</span><span>من 8 إلى 128 حرفاً</span></li>
+          <li id="ruleNumber"><span class="rule-circle">✓</span><span>رقم واحد على الأقل</span></li>
+          <li id="ruleUpper"><span class="rule-circle">✓</span><span>حرف كبير واحد على الأقل</span></li>
+        </ul>
+
+        <div class="err-msg" id="err2"></div>
+        <button class="primary-btn" id="step2Btn" onclick="submitCreateAccount()" disabled>تابع</button>
+      </div>
+
+      <!-- المرحلة 3: أهلاً وسهلاً! (تأكيد الحساب وربط معرّف الإحالة) -->
+      <div class="step-section" id="step3" style="text-align:center;">
+        <div class="success-badge">✓</div>
+        <h1 class="step-title">أهلاً وسهلاً!</h1>
+        <p class="step-desc" style="text-align:center;">
+          تم إنشاء حسابك وربطه بمعرّف الإحالة <strong id="welcomeRefText" style="color:var(--text-primary);" dir="ltr">RFV4I02O</strong>.
+        </p>
+        <button class="primary-btn" onclick="goToStep(4)">التالي</button>
+      </div>
+
+      <!-- المرحلة 4: اختيار بلد الإقامة والمنصة التشغيلية (Let's Get You Verified) -->
+      <div class="step-section" id="step4">
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <h1 class="step-title">اختر منصة التداول والتحقق</h1>
+
+        <label>بلد الإقامة (Residence)</label>
+        <select id="residenceSelect" onchange="onCountryChange()">
+          <option value="SA">🇸🇦 المملكة العربية السعودية (Saudi Arabia)</option>
+          <option value="BH">🇧🇭 مملكة البحرين (Bahrain)</option>
+          <option value="AE">🇦🇪 الإمارات العربية المتحدة (UAE)</option>
+          <option value="KW">🇰🇼 دولة الكويت (Kuwait)</option>
+          <option value="QA">🇶🇦 دولة قطر (Qatar)</option>
+        </select>
+
+        <label style="margin-top:18px;">أي منصة ترغب في إكمال التسجيل عليها؟</label>
+
+        <div class="platform-option selected" id="optRegional" onclick="selectEntityPlatform('regional')">
+          <div class="platform-icon">📍</div>
+          <div>
+            <strong id="regionalTitle">NEXORA Bahrain / GCC</strong>
+            <ul>
+              <li>الإيداع والسحب النقدي عبر التحويل البنكي الإقليمي</li>
+              <li>خاضع لضوابط الكيانات الإقليمية (NEXORA_SA / BH / AE)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="platform-option" id="optGlobal" onclick="selectEntityPlatform('global')">
+          <div class="platform-icon">🌐</div>
+          <div>
+            <strong>NEXORA Global</strong>
+            <ul>
+              <li>الوصول الكامل لسوق التداول الفوري والموجّه الذكي (SOR)</li>
+              <li>تغطية أول 50 عملة رقمية وبوابة المؤسسات B2B</li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="finishOnboarding()">متابعة إلى المنصة</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    NEXORA © 2026 | Cookies · Terms · Privacy
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let authMode = params.get('mode') === 'login' ? 'login' : 'register';
+    const returnTo = params.get('return_to') || '/';
+    let generatedOtp = '482910';
+    let resendTimer = null;
+    let selectedPlatform = 'regional';
+
+    if (params.get('email')) {
+      document.getElementById('emailInput').value = params.get('email');
+    }
+    if (params.get('ref')) {
+      document.getElementById('refInput').value = params.get('ref');
+    }
+
+    switchAuthMode(authMode);
+
+    function goToStep(stepNum) {
+      document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+      document.getElementById(`step${stepNum}`).classList.add('active');
+      const card = document.getElementById('wizardCard');
+      card.className = stepNum === 4 ? 'wizard-card wide' : 'wizard-card';
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tabReg').className = mode === 'register' ? 'mode-tab active' : 'mode-tab';
+      document.getElementById('tabLog').className = mode === 'login' ? 'mode-tab active' : 'mode-tab';
+      document.getElementById('loginPasswordWrap').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('refFieldSection').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('step0Btn').textContent = mode === 'register' ? 'متابعة' : 'تسجيل الدخول';
+      document.getElementById('err0').textContent = '';
+    }
+
+    async function submitStep0() {
+      const email = document.getElementById('emailInput').value.trim().toLowerCase();
+      const err0 = document.getElementById('err0');
+      err0.textContent = '';
+
+      if (!email || !email.includes('@')) {
+        err0.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+        return;
+      }
+
+      if (authMode === 'login') {
+        const password = document.getElementById('loginPasswordInput').value;
+        if (!password) {
+          err0.textContent = 'يرجى إدخال كلمة المرور';
+          return;
+        }
+        const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+        const res = await fetch('/proxy/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-tenant-id': tenantId },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          err0.textContent = data.message || 'بيانات الدخول غير صحيحة';
+          return;
+        }
+        localStorage.setItem(`nexora_token_${tenantId}`, data.token);
+        window.location.href = returnTo.startsWith('/') ? returnTo : '/';
+        return;
+      }
+
+      // الانتقال إلى شاشة التحقق من البريد الإلكتروني (الخطوة 1)
+      document.getElementById('maskedEmailText').textContent = email;
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('demoOtpHint').textContent = generatedOtp;
+      document.getElementById('otpInput').value = '';
+      document.getElementById('step1Btn').disabled = true;
+      startResendCountdown();
+      goToStep(1);
+    }
+
+    function startResendCountdown() {
+      clearInterval(resendTimer);
+      let sec = 60;
+      const btn = document.getElementById('resendBtn');
+      btn.disabled = true;
+      btn.className = 'resend-btn';
+      btn.textContent = `إعادة الإرسال (${sec} ثانية)`;
+
+      resendTimer = setInterval(() => {
+        sec -= 1;
+        if (sec <= 0) {
+          clearInterval(resendTimer);
+          btn.disabled = false;
+          btn.className = 'resend-btn ready';
+          btn.textContent = 'إعادة إرسال الرمز';
+        } else {
+          btn.textContent = `إعادة الإرسال (${sec} ثانية)`;
+        }
+      }, 1000);
+    }
+
+    function resendOtp() {
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('demoOtpHint').textContent = generatedOtp;
+      startResendCountdown();
+    }
+
+    function onOtpChange() {
+      const val = document.getElementById('otpInput').value.trim();
+      document.getElementById('step1Btn').disabled = val.length !== 6;
+      document.getElementById('err1').textContent = '';
+    }
+
+    function submitOtp() {
+      const val = document.getElementById('otpInput').value.trim();
+      if (val !== generatedOtp) {
+        document.getElementById('err1').textContent = 'رمز التحقق غير مطابق، أدخل الرمز المكون من 6 أرقام';
+        return;
+      }
+      clearInterval(resendTimer);
+      goToStep(2);
+    }
+
+    function togglePwdVisibility() {
+      const inp = document.getElementById('newPasswordInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function validatePasswordRules() {
+      const pwd = document.getElementById('newPasswordInput').value;
+      const hasLen = pwd.length >= 8 && pwd.length <= 128;
+      const hasNum = /\d/.test(pwd);
+      const hasUpper = /[A-Z]/.test(pwd);
+
+      document.getElementById('ruleLength').className = hasLen ? 'valid' : '';
+      document.getElementById('ruleNumber').className = hasNum ? 'valid' : '';
+      document.getElementById('ruleUpper').className = hasUpper ? 'valid' : '';
+
+      document.getElementById('step2Btn').disabled = !(hasLen && hasNum && hasUpper);
+    }
+
+    async function submitCreateAccount() {
+      const email = document.getElementById('emailInput').value.trim().toLowerCase();
+      const password = document.getElementById('newPasswordInput').value;
+      const refCode = document.getElementById('refInput').value.trim() || 'RFV4I02O';
+      const err2 = document.getElementById('err2');
+      err2.textContent = '';
+
+      const btn = document.getElementById('step2Btn');
+      btn.disabled = true;
+      btn.textContent = 'جاري إنشاء الحساب...';
+
+      const defaultTenant = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+      const res = await fetch('/proxy/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-tenant-id': defaultTenant },
+        body: JSON.stringify({ email, password, locale: 'ar' })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        err2.textContent = data.message || 'تعذر إنشاء الحساب';
+        btn.disabled = false;
+        btn.textContent = 'تابع';
+        return;
+      }
+
+      localStorage.setItem(`nexora_token_${defaultTenant}`, data.token);
+      localStorage.setItem('nexora_active_tenant', defaultTenant);
+      document.getElementById('welcomeRefText').textContent = refCode;
+      goToStep(3);
+    }
+
+    function onCountryChange() {
+      const c = document.getElementById('residenceSelect').value;
+      const names = {
+        SA: 'NEXORA Saudi Arabia (NEXORA_SA)',
+        BH: 'NEXORA Bahrain (NEXORA_BH)',
+        AE: 'NEXORA UAE (NEXORA_AE)',
+        KW: 'NEXORA GCC Regional',
+        QA: 'NEXORA GCC Regional'
+      };
+      document.getElementById('regionalTitle').textContent = names[c] || 'NEXORA Regional';
+    }
+
+    function selectEntityPlatform(type) {
+      selectedPlatform = type;
+      document.getElementById('optRegional').className = type === 'regional' ? 'platform-option selected' : 'platform-option';
+      document.getElementById('optGlobal').className = type === 'global' ? 'platform-option selected' : 'platform-option';
+    }
+
+    function finishOnboarding() {window.location.href = '/dashboard.html';
+    }
+
+    onCountryChange();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>

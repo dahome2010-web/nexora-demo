@@ -215,7 +215,7 @@
     .faq-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--text-primary); }
     .faq-box ul { margin: 0; padding-inline-start: 18px; color: var(--text-secondary); line-height: 1.8; }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 </head>
 <body>
 
@@ -663,7 +663,7 @@
             <td>
               <a href="javascript:void(0)" onclick="document.getElementById('depAssetSelect').value='${w.asset_symbol}'; switchWalletView('deposit');" style="color:var(--accent-yellow-hover); margin-inline-end:10px; text-decoration:none; font-weight:700;">إيداع</a>
               <a href="javascript:void(0)" onclick="document.getElementById('wdAssetSelect').value='${w.asset_symbol}'; switchWalletView('withdraw');" style="color:var(--text-secondary); margin-inline-end:10px; text-decoration:none;">سحب</a>
-              <a href="/trade.html?pair=${w.asset_symbol === 'USDT' ? 'BTC' : w.asset_symbol}/USDT" style="color:var(--green); text-decoration:none; font-weight:700;">تداول</a>
+              <a href="./trade.html?pair=${w.asset_symbol === 'USDT' ? 'BTC' : w.asset_symbol}/USDT" style="color:var(--green); text-decoration:none; font-weight:700;">تداول</a>
             </td>
           </tr>
         `;
@@ -707,6 +707,6 @@
     updateDepositAddress();
     loadWalletData();
   </script>
-  <script src="/nav-sync.js"></script>
+  <script src="./nav-sync.js"></script>
 </body>
 </html>

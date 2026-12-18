@@ -237,7 +237,7 @@
       color: var(--text-secondary);
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 </head>
 <body>
 
@@ -429,7 +429,12 @@
           return;
         }
         const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
-        const res = await fetch('/proxy/auth/login', {
+        if (location.hostname.endsWith('github.io')) {
+        localStorage.setItem('nexora_demo_token', 'demo-session');
+        window.location.href = returnTo.replace(/^\/+/, '') || './dashboard.html';
+        return;
+      }
+      const res = await fetch('/proxy/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-tenant-id': tenantId },
           body: JSON.stringify({ email, password })
@@ -527,6 +532,11 @@
       btn.textContent = 'جاري إنشاء الحساب...';
 
       const defaultTenant = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+      if (location.hostname.endsWith('github.io')) {
+        localStorage.setItem('nexora_demo_token', 'demo-session');
+        window.location.href = './dashboard.html';
+        return;
+      }
       const res = await fetch('/proxy/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-tenant-id': defaultTenant },
@@ -570,6 +580,6 @@
 
     onCountryChange();
   </script>
-  <script src="/nav-sync.js"></script>
+  <script src="./nav-sync.js"></script>
 </body>
 </html>
