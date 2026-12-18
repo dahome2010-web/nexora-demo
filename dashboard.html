@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | لوحة المعلومات (Dashboard)</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #181A20;
+      --bg-card: #1E2329;
+      --bg-hover: #2B3139;
+      --border-color: #2B3139;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --red: #F6465D;
+    }
+
+    body.light-theme {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FAFAFA;
+      --bg-card: #F5F5F5;
+      --bg-hover: #EAECEF;
+      --border-color: #E6E8EA;
+      --text-primary: #1E2329;
+      --text-secondary: #707A8A;
+      --green: #03A66D;
+      --red: #CF304A;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-right { display: flex; align-items: center; gap: 22px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 21px; font-weight: 800; color: var(--accent-yellow);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    body.light-theme .brand { color: #1E2329; }
+    .brand-icon {
+      width: 22px; height: 22px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; cursor: pointer; }
+    .nav-links a:hover { color: var(--accent-yellow-hover); }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+
+    .btn-yellow {
+      background: var(--accent-yellow); color: #0B0E11; border: none;
+      padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-yellow:hover { background: var(--accent-yellow-hover); }
+    .btn-dark {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 7px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .btn-dark:hover { background: var(--bg-hover); }
+    .icon-btn {
+      background: transparent; border: none; color: var(--text-primary);
+      width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: var(--bg-card); color: var(--accent-yellow-hover); }
+
+    /* التخطيط الرئيسي: قائمة جانبية + محتوى لوحة المعلومات */
+    .dash-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    @media (max-width: 900px) { .dash-layout { grid-template-columns: 1fr; } }
+
+    /* القائمة الجانبية (Sidebar) */
+    .sidebar {
+      background: var(--bg-primary);
+      border-inline-end: 1px solid var(--border-color);
+      padding: 16px 10px;
+    }
+    .side-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 8px; color: var(--text-secondary);
+      font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 4px;
+      text-decoration: none;
+    }
+    .side-item:hover { background: var(--bg-card); color: var(--text-primary); }
+    .side-item.active { background: var(--bg-card); color: var(--text-primary); }
+    .side-sub { padding-inline-start: 28px; display: none; }
+    .side-sub.open { display: block; }
+    .side-sub a {
+      display: block; padding: 9px 12px; font-size: 13px; color: var(--text-secondary);
+      text-decoration: none; border-radius: 6px; cursor: pointer;
+    }
+    .side-sub a:hover { color: var(--accent-yellow-hover); background: var(--bg-secondary); }
+
+    /* منطقة المحتوى الرئيسية */
+    .dash-main {
+      padding: 28px 36px;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    /* رأس الملف الشخصي (User Profile Header) */
+    .profile-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color); margin-bottom: 28px;
+    }
+    .user-identity { display: flex; align-items: center; gap: 16px; }
+    .avatar-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-yellow), #F0B90B);
+      color: #0B0E11; font-size: 24px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .user-meta-grid { display: flex; gap: 32px; flex-wrap: wrap; }
+    .meta-col { font-size: 12px; color: var(--text-secondary); }
+    .meta-val { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-top: 4px; }
+
+    /* مسار البدء 1-2-3 (Onboarding Stepper) */
+    .stepper-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .step-line {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 850px) { .step-line { grid-template-columns: 1fr; } }
+
+    .step-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      position: relative;
+    }
+    .step-box.active-step {
+      border-color: var(--accent-yellow);
+      background: linear-gradient(180deg, rgba(252,213,53,0.06) 0%, var(--bg-secondary) 100%);
+    }
+    .step-num-badge {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--bg-card); color: var(--text-secondary);
+      font-size: 12px; font-weight: 800; display: inline-flex;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .active-step .step-num-badge { background: var(--accent-yellow); color: #0B0E11; }
+    .step-status { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+    .step-status.done { color: var(--green); font-weight: 700; }
+
+    /* بطاقة القيمة الإجمالية المقدّرة */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .balance-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .big-balance {
+      font-size: 32px; font-weight: 800; font-family: monospace; margin: 8px 0 4px;
+    }
+
+    /* قسم الأسواق */
+    .market-tabs {
+      display: flex; gap: 20px; border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px; margin: 14px 0; font-size: 14px; font-weight: 700;
+    }
+    .m-tab { color: var(--text-secondary); cursor: pointer; padding-bottom: 6px; }
+    .m-tab.active { color: var(--text-primary); border-bottom: 2px solid var(--accent-yellow); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { color: var(--text-secondary); font-weight: 500; text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--border-color); }
+    td { padding: 12px 8px; border-bottom: 1px solid var(--border-color); }
+    tr:hover td { background: var(--bg-card); }
+    .mono { font-family: monospace; }
+    .up { color: var(--green); font-weight: 700; }
+    .down { color: var(--red); font-weight: 700; }
+
+    /* قسم اكتشف (Earn & Announcements Grid) */
+    .discover-grid {
+      display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 20px; margin-bottom: 24px;
+    }
+    @media (max-width: 960px) { .discover-grid { grid-template-columns: 1fr; } }
+
+    /* قسم الأخبار (Square Feed) */
+    .news-item {
+      padding: 14px 0; border-bottom: 1px solid var(--border-color);
+    }
+    .news-item:last-child { border-bottom: none; }
+    .news-time { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .news-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .news-body { font-size: 13px; color: var(--text-secondary); }
+
+    /* التذييل الشامل */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 24px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+    .footer-grid {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px;
+    }
+    .footer h4 { color: var(--text-primary); margin: 0 0 12px; font-size: 14px; }
+    .footer ul { list-style: none; padding: 0; margin: 0; }
+    .footer li { margin-bottom: 8px; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- 1. الشريط العلوي -->
+  <nav class="navbar">
+    <div class="nav-right">
+      <a class="brand" href="/">
+        <span class="brand-icon"></span>
+        <span>NEXORA</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#spot-terminal">شراء العملات الرقمية</a>
+        <a href="/#spot-terminal">الأسواق</a>
+        <a href="/#spot-terminal">تداول</a>
+        <a href="/#b2b-gateway">الخدمات المؤسسية</a>
+        <a href="#square-feed">Square</a>
+      </div>
+    </div>
+
+    <div class="nav-left">
+      <button class="btn-yellow" onclick="window.location.href='/#spot-terminal'">↓ إيداع / تداول</button>
+      <button class="btn-dark" onclick="window.location.href='/'">الصفحة الرئيسية</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي / النهاري">🌓</button>
+      <button class="btn-dark" onclick="logoutUser()">خروج</button>
+    </div>
+  </nav>
+
+  <!-- 2. هيكل لوحة المعلومات -->
+  <div class="dash-layout">
+
+    <!-- القائمة الجانبية اليمنى (مطابقة لـ Binance) -->
+    <aside class="sidebar">
+      <a class="side-item active" href="#top"><span>🏠 لوحة المعلومات</span></a>
+      <a class="side-item" href="/#spot-terminal"><span>💼 الأصول والمحافظ</span><span>⌄</span></a>
+      <a class="side-item" href="/#spot-terminal"><span>📋 الطلبات ودفتر الأستاذ</span><span>⌄</span></a>
+      <a class="side-item" href="#discover-section"><span>🎁 قسم المُكافآت والـ Earn</span></a>
+      <a class="side-item" href="/auth.html?mode=register&ref=RFV4I02O"><span>👥 الإحالة</span></a>
+
+      <!-- قسم الحساب المنسدل (كما في الصورة السادسة) -->
+      <div class="side-item" onclick="document.getElementById('accountSubMenu').classList.toggle('open')">
+        <span>👤 الحساب</span><span>⌄</span>
+      </div>
+      <div class="side-sub open" id="accountSubMenu">
+        <a href="#kyc-section" style="color:var(--accent-yellow);">التحقق من الهوية (KYC)</a>
+        <a href="/#safu-section">الحماية والأمان</a>
+        <a href="/#spot-terminal">الدفع</a>
+        <a href="/#b2b-gateway">إدارة API</a>
+        <a href="/#spot-terminal">كشف الحساب</a>
+        <a href="/#spot-terminal">التقارير المالية</a>
+      </div>
+
+      <a class="side-item" href="/#b2b-gateway"><span>🏢 حسابات فرعية (B2B)</span></a>
+      <a class="side-item" href="/"><span>⚙️ الإعدادات</span></a>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="dash-main" id="top">
+
+      <!-- رأس الملف الشخصي -->
+      <div class="profile-bar">
+        <div class="user-identity">
+          <div class="avatar-circle" id="avatarInitial">N</div>
+          <div>
+            <div style="font-size:20px; font-weight:800;" id="displayUserName">User-NEXORA</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="displayUserEmail">guest@nexora.local</div>
+          </div>
+        </div>
+
+        <div class="user-meta-grid">
+          <div class="meta-col">
+            <div>UID</div>
+            <div class="meta-val mono" style="cursor:pointer;" onclick="copyUid()" title="نسخ UID">
+              <span id="userUidText">1301972479</span> 📋
+            </div>
+          </div>
+          <div class="meta-col">
+            <div>مستوى VIP</div>
+            <div class="meta-val" id="vipLevelText">مستخدم عادي (SIMULATION)</div>
+          </div>
+          <div class="meta-col">
+            <div>الكيان التنظيمي</div>
+            <div class="meta-val" id="entityRegionText">NEXORA_SA</div>
+          </div>
+          <div class="meta-col">
+            <div>المتابعون</div>
+            <div class="meta-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- مسار البدء 1-2-3 (توثيق الحساب -> الإيداع -> تداول) -->
+      <div id="kyc-section">
+        <div class="stepper-header">
+          <h2 style="margin:0; font-size:20px;">ابدأ</h2>
+          <span style="font-size:12px; color:var(--text-secondary);">أكمل الخطوات لتفعيل كافة مزايا المنصة</span>
+        </div>
+
+        <div class="step-line">
+          <!-- الخطوة 1: توثيق الحساب -->
+          <div class="step-box active-step" id="kycBox">
+            <div>
+              <span class="step-num-badge">1</span>
+              <div style="font-size:17px; font-weight:800; margin-bottom:6px;">توثيق الحساب</div>
+              <div style="font-size:13px; color:var(--text-secondary);" id="kycDescText">
+                أكمل التحقّق من الهوية للوصول إلى جميع خدمات NEXORA
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn-yellow" id="kycActionBtn" onclick="completeDemoKyc()">التحقّق الآن</button>
+            </div>
+          </div>
+
+          <!-- الخطوة 2: الإيداع / رصيد المحاكاة -->
+          <div class="step-box">
+            <div>
+              <span class="step-num-badge">2</span>
+              <div style="font-size:17px; font-weight:800; margin-bottom:6px;">الإيداع</div>
+              <div style="font-size:13px; color:var(--text-secondary);">تمويل المحفظة بالعملات الرقمية أو المستقرة</div>
+            </div>
+            <div class="step-status done" id="depositStepStatus">✓ متوفر (100,000 USDT محاكاة)</div>
+          </div>
+
+          <!-- الخطوة 3: تداول -->
+          <div class="step-box">
+            <div>
+              <span class="step-num-badge">3</span>
+              <div style="font-size:17px; font-weight:800; margin-bottom:6px;">تداول</div>
+              <div style="font-size:13px; color:var(--text-secondary);">نفّذ صفقاتك الفورية عبر الموجّه الذكي (SOR)</div>
+            </div>
+            <div class="step-status" id="tradeStepStatus">
+              <a href="/#spot-terminal" style="color:var(--accent-yellow); text-decoration:none; font-weight:700;">انتقل إلى التداول ←</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة القيمة الإجمالية المقدّرة -->
+      <div class="card">
+        <div class="balance-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text-secondary);">
+              <span>القيمة الإجمالية المُقدّرة</span>
+              <span style="cursor:pointer;" onclick="toggleHideBalance()" title="إظهار / إخفاء الرصيد">👁</span>
+            </div>
+            <div class="big-balance">
+              <span id="totalBtcVal">0.0000</span> <span style="font-size:15px; color:var(--text-secondary);">BTC</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-secondary);" id="totalUsdVal">≈ $0.00</div>
+            <div style="font-size:12px; color:var(--green); margin-top:4px;">أرباح وخسائر المحاكاة: +$0.00 (0.00%)</div>
+          </div>
+
+          <div style="display:flex; gap:10px;">
+            <button class="btn-yellow" onclick="window.location.href='/#spot-terminal'">إيداع</button>
+            <button class="btn-dark" onclick="window.location.href='/#spot-terminal'">سحب</button>
+            <button class="btn-dark" onclick="window.location.href='/#spot-terminal'">تداول فوري</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم الأسواق (Markets Table) -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; font-size:20px;">الأسواق</h2>
+          <a href="/#spot-terminal" style="color:var(--text-secondary); font-size:13px; text-decoration:none;">المزيد (50 عملة) ›</a>
+        </div>
+
+        <div class="market-tabs">
+          <div class="m-tab active" id="mTabHot" onclick="switchMarketTab('hot')">رائج</div>
+          <div class="m-tab" id="mTabBalances" onclick="switchMarketTab('balances')">الأرصدة</div>
+          <div class="m-tab" id="mTabGainers" onclick="switchMarketTab('gainers')">أبرز الرابحين</div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>العملة</th>
+              <th>سعر العملة</th>
+              <th>التغيّر 24س</th>
+              <th>التداول</th>
+            </tr>
+          </thead>
+          <tbody id="dashMarketsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- قسم اكتشف (Earn + الإعلانات) -->
+      <div class="discover-grid" id="discover-section">
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 style="margin:0; font-size:20px;">اكتشف (Simple Earn)</h2>
+            <span style="font-size:12px; color:var(--accent-yellow); font-weight:700;">Earn</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-secondary); margin:0 0 14px;">
+            بسيطة وآمنة. ابحث عن العملات الرائجة واستكشف عوائد التخزين المرنة والمحجوزة.
+          </p>
+          <table>
+            <thead>
+              <tr><th>العملة</th><th>مُعدّل النسبة السنوي التقديري</th><th>المُدّة</th><th>الإجراء</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>USDT</strong></td>
+                <td class="up">12.40%</td>
+                <td>مرنة</td>
+                <td><a href="/#spot-terminal" style="color:var(--accent-yellow); font-weight:700;">اشترك</a></td>
+              </tr>
+              <tr>
+                <td><strong>USDC</strong></td>
+                <td class="up">4.34%</td>
+                <td>مرنة</td>
+                <td><a href="/#spot-terminal" style="color:var(--accent-yellow); font-weight:700;">اشترك</a></td>
+              </tr>
+              <tr>
+                <td><strong>BTC</strong></td>
+                <td class="up">1.85%</td>
+                <td>محجوزة / مرنة</td>
+                <td><a href="/#spot-terminal" style="color:var(--accent-yellow); font-weight:700;">اشترك</a></td>
+              </tr>
+              <tr>
+                <td><strong>SOL</strong></td>
+                <td class="up">6.20%</td>
+                <td>مرنة</td>
+                <td><a href="/#spot-terminal" style="color:var(--accent-yellow); font-weight:700;">اشترك</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong>الإعلانات</strong>
+              <span style="font-size:12px; color:var(--text-secondary);">المزيد ›</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+              • تفعيل الموجّه الذكي للسيولة الخارجية (SOR) لأول 50 عملة رقمية.<br/>
+              • إطلاق بوابة مفاتيح المطورين B2B مع حماية معدل الطلبات عبر Redis.
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0; border-color:rgba(252,213,53,0.35);">
+            <div style="font-weight:800; margin-bottom:6px;">اكسبوا معاً</div>
+            <div style="font-size:13px; color:var(--accent-yellow); margin-bottom:10px;">
+              شارك رمز الإحالة الخاص بك RFV4I02O مع المؤسسات والأفراد
+            </div>
+            <button class="btn-dark" onclick="navigator.clipboard.writeText('RFV4I02O'); alert('تم نسخ رمز الإحالة RFV4I02O');">نسخ رمز الإحالة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم Square والأخبار -->
+      <div class="card" id="square-feed">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:20px;">Square | الأخبار والمواضيع الرائجة</h2>
+          <span style="font-size:12px; color:var(--accent-yellow); font-weight:700;">مُحدّث لحظياً</span>
+        </div>
+
+        <div style="background:var(--bg-card); padding:12px 16px; border-radius:10px; margin-bottom:14px; display:flex; gap:20px; flex-wrap:wrap; font-size:13px;">
+          <span><strong style="color:var(--accent-yellow);">#1</strong> CanBTCResumeItsUptrendNear$95K</span>
+          <span><strong style="color:var(--accent-yellow);">#2</strong> InstitutionalLiquidityRoutingSOR</span>
+          <span><strong style="color:var(--accent-yellow);">#3</strong> DoubleEntryLedgerTransparency</span>
+        </div>
+
+        <div class="news-item">
+          <div class="news-time">منذ 6 دقائق</div>
+          <div class="news-title">ارتفاع الطلب المؤسسي على البنية التحتية للتداول الفوري وربط API</div>
+          <div class="news-body">تشهد منصات البنية التحتية المالية نمواً في اعتماد التوجيه الهجين للسيولة لضمان أفضل تنفيذ للأوامر الكبيرة.</div>
+        </div>
+        <div class="news-item">
+          <div class="news-time">منذ 15 دقيقة</div>
+          <div class="news-title">تحديثات أمان الأصول: أهمية دفتر الأستاذ المزدوج وعزل بيانات المستأجرين</div>
+          <div class="news-body">تطبيق معايير التدقيق المحاسبي الصارمة يرفع موثوقية المنصات الرقمية أمام الجهات التنظيمية.</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- التذييل الشامل (مطابق لـ Binance) -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>حول NEXORA</h4>
+        <ul><li>حول المنصة</li><li>البنية التحتية</li><li>الأخبار</li><li>المجتمع</li></ul>
+      </div>
+      <div>
+        <h4>الشؤون القانونية والثقة</h4>
+        <ul><li>الشروط</li><li>الخصوصية</li><li>تحذير المخاطر</li><li>إثبات الاحتياطي</li></ul>
+      </div>
+      <div>
+        <h4>تداول واربح</h4>
+        <ul><li>منصة التداول الفوري</li><li>الرسوم</li><li>خدمات الصفقات الخارجية</li><li>Simple Earn</li></ul>
+      </div>
+      <div>
+        <h4>الأعمال والشركاء</h4>
+        <ul><li>خدمات المؤسسات وVIP</li><li>واجهات برمجة التطبيق API</li><li>بوابة White-Label</li><li>الإحالة</li></ul>
+      </div>
+      <div>
+        <h4>الدعم</h4>
+        <ul><li>مركز الدعم 24/7</li><li>كشف الحساب</li><li>التقارير المالية</li><li>التحقق من الهوية</li></ul>
+      </div>
+    </div>
+    <div style="max-width:1240px; margin:20px auto 0; padding-top:16px; border-top:1px solid var(--border-color); font-size:12px;">
+      NEXORA © 2026 | جميع الكيانات الإقليمية تعمل في وضع المحاكاة الآمن لحين استكمال التراخيص المعتمدة.
+    </div>
+  </footer>
+
+  <script>
+    let tickersCache = [];
+    let walletsCache = [];
+    let marketTab = 'hot';
+    let hideBalances = false;
+
+    if (localStorage.getItem('nexora_theme') === 'light') {
+      document.body.classList.add('light-theme');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      localStorage.setItem('nexora_theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+
+    function getAuthHeaders() {
+      const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+      const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
+      return {
+        'Content-Type': 'application/json',
+        'x-tenant-id': tenantId,
+        ...(token ? { authorization: `Bearer ${token}` } : {})
+      };
+    }
+
+    function logoutUser() {
+      const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+      localStorage.removeItem(`nexora_token_${tenantId}`);
+      window.location.href = '/';
+    }
+
+    function copyUid() {
+      const uid = document.getElementById('userUidText').textContent;
+      navigator.clipboard.writeText(uid);
+      alert(`تم نسخ معرف المستخدم UID: ${uid}`);
+    }
+
+    function completeDemoKyc() {
+      localStorage.setItem('nexora_kyc_verified', 'true');
+      renderKycState();
+    }
+
+    function renderKycState() {
+      const isVerified = localStorage.getItem('nexora_kyc_verified') === 'true';
+      const box = document.getElementById('kycBox');
+      const btn = document.getElementById('kycActionBtn');
+      const desc = document.getElementById('kycDescText');
+
+      if (isVerified) {
+        box.classList.remove('active-step');
+        desc.textContent = 'تم توثيق الحساب بنجاح في بيئة المحاكاة';
+        btn.textContent = '✓ تم التحقّق (Verified)';
+        btn.style.background = 'var(--green)';
+        btn.disabled = true;
+      }
+    }
+
+    function toggleHideBalance() {
+      hideBalances = !hideBalances;
+      updateTotalBalanceDisplay();
+    }
+
+    function updateTotalBalanceDisplay() {
+      if (hideBalances) {
+        document.getElementById('totalBtcVal').textContent = '******';
+        document.getElementById('totalUsdVal').textContent = '≈ ******';
+        return;
+      }
+      const btcTicker = tickersCache.find(t => t.symbol === 'BTC');
+      const btcPrice = btcTicker ? btcTicker.price : 95000;
+
+      let totalUsd = 0;
+      for (const w of walletsCache) {
+        const bal = Number(w.available_balance || 0);
+        if (w.asset_symbol === 'USDT' || w.asset_symbol === 'USDC') {
+          totalUsd += bal;
+        } else {
+          const tk = tickersCache.find(t => t.symbol === w.asset_symbol);
+          totalUsd += bal * (tk ? tk.price : 0);
+        }
+      }
+
+      const totalBtc = btcPrice > 0 ? totalUsd / btcPrice : 0;
+      document.getElementById('totalBtcVal').textContent = totalBtc.toFixed(4);
+      document.getElementById('totalUsdVal').textContent = `≈ $${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function switchMarketTab(tab) {
+      marketTab = tab;
+      document.getElementById('mTabHot').className = tab === 'hot' ? 'm-tab active' : 'm-tab';
+      document.getElementById('mTabBalances').className = tab === 'balances' ? 'm-tab active' : 'm-tab';
+      document.getElementById('mTabGainers').className = tab === 'gainers' ? 'm-tab active' : 'm-tab';
+      renderMarketsTable();
+    }
+
+    function renderMarketsTable() {
+      let rows = [];
+      if (marketTab === 'balances') {
+        rows = walletsCache.map(w => {
+          const tk = tickersCache.find(t => t.symbol === w.asset_symbol) || { symbol: w.asset_symbol, price: 1, change_24h: 0 };
+          return { ...tk, balance: Number(w.available_balance) };
+        });
+      } else if (marketTab === 'gainers') {
+        rows = [...tickersCache].sort((a, b) => b.change_24h - a.change_24h).slice(0, 6);
+      } else {
+        rows = tickersCache.slice(0, 6);
+      }
+
+      document.getElementById('dashMarketsBody').innerHTML = rows.map(r => {
+        const cls = r.change_24h >= 0 ? 'up' : 'down';
+        const sign = r.change_24h >= 0 ? '+' : '';
+        const priceStr = r.price >= 100 ? r.price.toLocaleString('en-US', { maximumFractionDigits: 2 }) : r.price.toFixed(4);
+        return `
+          <tr>
+            <td><strong>${r.symbol}</strong> ${r.balance !== undefined ? `<span style="color:var(--accent-yellow); font-size:11px;">(${r.balance})</span>` : ''}</td>
+            <td class="mono">$${priceStr}</td>
+            <td class="${cls}" dir="ltr">${sign}${r.change_24h}%</td>
+            <td><a href="/#spot-terminal" style="color:var(--accent-yellow); font-weight:700; text-decoration:none;">التداول</a></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function initDashboard() {
+      const residence = localStorage.getItem('nexora_user_residence') || 'SA';
+      document.getElementById('entityRegionText').textContent = `NEXORA_${residence}`;
+
+      try {
+        const [tRes, pRes] = await Promise.all([
+          fetch('/proxy/tickers'),
+          fetch('/proxy/portfolio', { headers: getAuthHeaders() })
+        ]);
+        tickersCache = await tRes.json();
+        const pData = await pRes.json();
+        walletsCache = pData.wallets || [];
+
+        if (pData.user_email) {
+          document.getElementById('displayUserEmail').textContent = pData.user_email;
+          const prefix = pData.user_email.split('@')[0];
+          document.getElementById('displayUserName').textContent = `User-${prefix}`;
+          document.getElementById('avatarInitial').textContent = prefix.charAt(0).toUpperCase();
+        }
+
+        updateTotalBalanceDisplay();
+        renderMarketsTable();
+      } catch (e) {}
+    }
+
+    renderKycState();
+    initDashboard();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>

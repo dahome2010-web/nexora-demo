@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA Spot Pro | التداول الفوري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #161A1E;
+      --bg-card: #1E2329;
+      --bg-input: #2B3139;
+      --bg-hover: #2B3139;
+      --border-color: #252930;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --green-bg: rgba(14, 203, 129, 0.14);
+      --red: #F6465D;
+      --red-bg: rgba(246, 70, 93, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body, input, select, button {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0 0 30px 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+    }
+
+    /* 1. الشريط العلوي */
+    .navbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      height: 54px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 20px; font-weight: 700; color: var(--accent-yellow);
+      text-decoration: none; letter-spacing: 1px;
+    }
+    .brand-icon {
+      width: 20px; height: 20px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px;
+    }
+    .nav-links { display: flex; gap: 15px; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent-yellow); }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+
+    .btn-yellow {
+      background: var(--accent-yellow); color: #0B0E11; border: none;
+      padding: 6px 14px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-dark {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color);
+      padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+
+    /* شريط الإشعارات العلوي الرفيع */
+    .sub-notice {
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 4px 18px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 2. الشبكة الرئيسية الثلاثية (يمين: قائمة الطلب | وسط: الشارت + التنفيذ | يسار: الأزواج + التداولات) */
+    .terminal-wrapper {
+      display: grid;
+      grid-template-columns: 285px 1fr 275px;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-primary);
+    }
+    @media (max-width: 1200px) {
+      .terminal-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* --- العمود الأيمن: قائمة الطلب (Order Book) --- */
+    .ob-controls {
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+    .ob-header-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 4px 12px;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+    .ob-list { padding: 2px 0; }
+    .ob-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 2.5px 12px;
+      font-family: 'IBM Plex Sans', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+      position: relative;
+    }
+    .ob-row:hover { background: var(--bg-hover); }
+    .depth-bar-ask {
+      position: absolute; top: 0; bottom: 0; inset-inline-end: 0;
+      background: var(--red-bg); pointer-events: none;
+    }
+    .depth-bar-bid {
+      position: absolute; top: 0; bottom: 0; inset-inline-end: 0;
+      background: var(--green-bg); pointer-events: none;
+    }
+    .ob-mid-ticker {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'IBM Plex Sans', monospace;
+    }
+    .ob-ratio-bar {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: 'IBM Plex Sans', monospace;
+    }
+    .ratio-track {
+      flex: 1; height: 4px; background: var(--red); border-radius: 2px; overflow: hidden; display: flex;
+    }
+    .ratio-buy-fill { width: 88%; background: var(--green); height: 100%; }
+
+    /* --- العمود الأوسط: شريط الزوج + الرسم البياني + لوحة التنفيذ المزدوجة --- */
+    .center-stack { display: flex; flex-direction: column; gap: 4px; }
+
+    .pair-header-bar {
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .pair-title-box { display: flex; align-items: center; gap: 8px; }
+    .coin-circle {
+      width: 24px; height: 24px; border-radius: 50%; background: #F7931A;
+      color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 12px;
+    }
+    .stat-col { display: flex; flex-direction: column; }
+    .stat-lbl { font-size: 11px; color: var(--text-secondary); }
+    .stat-num { font-size: 12px; font-weight: 600; font-family: 'IBM Plex Sans', monospace; }
+
+    .chart-tabs-bar {
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .c-tabs { display: flex; gap: 16px; font-weight: 600; color: var(--text-secondary); }
+    .c-tab { cursor: pointer; padding-bottom: 4px; }
+    .c-tab.active { color: var(--text-primary); border-bottom: 2px solid var(--accent-yellow); }
+
+    .tf-strip {
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+    .tf-btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tf-btn {
+      background: transparent; border: none; color: var(--text-secondary);
+      font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 6px; border-radius: 4px;
+    }
+    .tf-btn.active, .tf-btn:hover { color: var(--accent-yellow); background: var(--bg-card); }
+
+    .chart-stage {
+      position: relative;
+      height: 365px;
+      width: 100%;
+    }
+    #proChartCanvas { width: 100%; height: 100%; display: block; }
+
+    /* أزرار التداول الفوري العائمة فوق الرسم البياني */
+    .floating-quick-trade {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 10;
+    }
+    .fq-buy {
+      background: var(--green); color: #fff; border: none; padding: 5px 14px;
+      cursor: pointer; text-align: center; font-weight: 700;
+    }
+    .fq-mid {
+      padding: 4px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--bg-secondary); min-width: 85px;
+    }
+    .fq-mid input {
+      width: 70px; background: transparent; border: none; color: var(--text-primary);
+      text-align: center; font-size: 11px; font-family: 'IBM Plex Sans', monospace;
+    }
+    .fq-mid input:focus { outline: none; }
+    .fq-sell {
+      background: var(--red); color: #fff; border: none; padding: 5px 14px;
+      cursor: pointer; text-align: center; font-weight: 700;
+    }
+
+    /* لوحة تنفيذ الأوامر السفلية */
+    .order-mode-tabs {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 14px; border-bottom: 1px solid var(--border-color);
+    }
+    .mode-list { display: flex; gap: 18px; font-weight: 700; font-size: 13px; color: var(--text-secondary); }
+    .mode-item { cursor: pointer; padding-bottom: 4px; }
+    .mode-item.active { color: var(--text-primary); border-bottom: 2px solid var(--accent-yellow); }
+
+    .order-type-strip {
+      padding: 8px 14px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .otype-btns { display: flex; gap: 14px; }
+    .otype { cursor: pointer; }
+    .otype.active { color: var(--text-primary); }
+
+    .dual-forms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 10px 14px 14px;
+    }
+    @media (max-width: 760px) { .dual-forms { grid-template-columns: 1fr; } }
+
+    .bbo-input-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .bbo-field {
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-input); border: 1px solid transparent;
+      border-radius: 6px; padding: 7px 10px;
+    }
+    .bbo-field:focus-within { border-color: var(--accent-yellow); }
+    .bbo-field span { color: var(--text-secondary); font-size: 12px; }
+    .bbo-field input {
+      background: transparent; border: none; color: var(--text-primary);
+      text-align: left; font-weight: 600; font-size: 13px; width: 65%;
+      font-family: 'IBM Plex Sans', monospace;
+    }
+    .bbo-field input:focus { outline: none; }
+    .bbo-btn {
+      background: var(--bg-input); border: 1px solid var(--border-color);
+      color: var(--text-primary); padding: 7px 10px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .bbo-btn:hover { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+
+    .range-slider { width: 100%; accent-color: var(--accent-yellow); margin: 6px 0 10px; cursor: pointer; }
+
+    .avail-meta {
+      display: flex; justify-content: space-between; font-size: 11px;
+      color: var(--text-secondary); margin-bottom: 4px;
+    }
+
+    .btn-spot-buy {
+      width: 100%; background: var(--green); color: #fff; border: none;
+      padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+    .btn-spot-sell {
+      width: 100%; background: var(--red); color: #fff; border: none;
+      padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+
+    /* --- العمود الأيسر: قائمة الأزواج + تداولات السوق + الأكثر تحركاً --- */
+    .left-stack { display: flex; flex-direction: column; gap: 4px; }
+
+    .search-box-wrap { padding: 8px 10px; }
+    .search-input {
+      width: 100%; background: var(--bg-input); border: 1px solid transparent;
+      color: var(--text-primary); padding: 6px 10px; border-radius: 6px; font-size: 12px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent-yellow); }
+
+    .quote-tabs {
+      display: flex; gap: 10px; padding: 0 10px 6px;
+      border-bottom: 1px solid var(--border-color); font-size: 11px; font-weight: 700; color: var(--text-secondary);
+    }
+    .q-tab { cursor: pointer; padding-bottom: 3px; }
+    .q-tab.active { color: var(--accent-yellow); border-bottom: 2px solid var(--accent-yellow); }
+
+    .pair-list-scroll { max-height: 255px; overflow-y: auto; }
+    .pair-row {
+      display: grid; grid-template-columns: 1.2fr 0.9fr 0.8fr;
+      padding: 5px 10px; font-size: 11.5px; cursor: pointer;
+    }
+    .pair-row:hover { background: var(--bg-hover); }
+
+    .trades-scroll { max-height: 265px; overflow-y: auto; }
+
+    .movers-card {
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+    .movers-card:hover { background: var(--bg-hover); }
+
+    /* 3. الرصيف السفلي: الطلبات المفتوحة والأرصدة */
+    .bottom-orders-dock {
+      margin: 0 4px 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 10px 16px;
+      min-height: 150px;
+    }
+    .b-tabs {
+      display: flex; gap: 20px; border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--text-secondary);
+    }
+    .b-tab { cursor: pointer; padding-bottom: 4px; }
+    .b-tab.active { color: var(--text-primary); border-bottom: 2px solid var(--accent-yellow); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th { color: var(--text-secondary); text-align: start; padding: 6px; border-bottom: 1px solid var(--border-color); }
+    td { padding: 7px 6px; border-bottom: 1px solid var(--border-color); font-family: 'IBM Plex Sans', monospace; }
+
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+
+    /* 4. الشريط السفلي الثابت (Binance Bottom Status & Ticker Bar) */
+    .bottom-status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 11px;
+      z-index: 500;
+      user-select: none;
+    }
+    .conn-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 600;
+      white-space: nowrap;
+      padding-inline-end: 12px;
+      border-inline-end: 1px solid var(--border-color);
+    }
+    .signal-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .signal-bars span {
+      width: 2.5px;
+      background-color: var(--green);
+      border-radius: 1px;
+    }
+    .bottom-ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      margin: 0 12px;
+      direction: ltr;
+    }
+    .bottom-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      animation: bottomMarquee 65s linear infinite;
+    }
+    .bottom-ticker-viewport:hover .bottom-ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes bottomMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .b-tick-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'IBM Plex Sans', monospace;
+      color: var(--text-primary);
+    }
+    .b-tick-item:hover { color: var(--accent-yellow); }
+    .bottom-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      padding-inline-start: 12px;
+      border-inline-start: 1px solid var(--border-color);
+    }
+    .bottom-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bottom-links a:hover { color: var(--text-primary); }
+    .ann-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- 1. الشريط العلوي -->
+  <nav class="navbar">
+    <div class="nav-right">
+      <a class="brand" href="/">
+        <span class="brand-icon"></span>
+        <span>NEXORA</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">شراء العملات الرقمية</a>
+        <a href="/">الأسواق</a>
+        <a href="/trade.html" class="active">تداول ⌄</a>
+        <a href="/trade.html">العقود الآجلة ⌄</a>
+        <a href="/dashboard.html#discover-section">Earn ⌄</a>
+        <a href="/dashboard.html#square-feed">Square ⌄</a>
+        <a href="/#b2b-gateway">الخدمات المؤسسية ⌄</a>
+      </div>
+    </div>
+
+    <div class="nav-left">
+      <button class="btn-yellow" onclick="document.getElementById('buyPriceInput').focus()">↓ إيداع</button>
+      <a href="/dashboard.html" class="btn-dark" style="text-decoration:none;">لوحة المعلومات</a>
+      <span id="userStatusTag" style="color:var(--accent-yellow); font-weight:600;">SIMULATION</span>
+    </div>
+  </nav>
+
+  <div class="sub-notice">
+    <span>إشعار بإضافة أزواج التداول الفوري مع التوجيه الذكي للسيولة (SOR) — وضع المحاكاة النشط</span>
+    <span style="font-family:'IBM Plex Sans', monospace;">NEXORA Spot Engine v2.6</span>
+  </div>
+
+  <!-- 2. الشبكة الرئيسية الثلاثية -->
+  <div class="terminal-wrapper">
+
+    <!-- [اليمين] قائمة الطلب (Order Book) -->
+    <div class="panel-box">
+      <div class="panel-head">
+        <span>قائمة الطلب</span>
+        <span style="color:var(--text-secondary); font-size:11px;">•••</span>
+      </div>
+
+      <div class="ob-controls">
+        <span>تجميع:</span>
+        <select class="btn-dark" style="padding:2px 6px; font-size:11px;">
+          <option>0.01</option>
+          <option>0.1</option>
+          <option>1.0</option>
+        </select>
+      </div>
+
+      <div class="ob-header-cols">
+        <span>السعر (USDT)</span>
+        <span style="text-align:left;">المبلغ (<span class="baseSym">BTC</span>)</span>
+        <span style="text-align:left;">الإجمالي</span>
+      </div>
+
+      <div class="ob-list" id="asksContainer"></div>
+
+      <div class="ob-mid-ticker">
+        <div>
+          <strong id="obMidPrice" class="up" style="font-size:16px;">46,759.11</strong>
+          <span style="font-size:11px; color:var(--text-secondary); margin-inline-start:6px;" id="obMidUsd">$46,759.11</span>
+        </div>
+        <span style="color:var(--text-secondary);">‹</span>
+      </div>
+
+      <div class="ob-list" id="bidsContainer"></div>
+
+      <div class="ob-ratio-bar">
+        <span class="up">B 88.04%</span>
+        <div class="ratio-track"><div class="ratio-buy-fill"></div></div>
+        <span class="down">11.95% S</span>
+      </div>
+    </div>
+
+    <!-- [الوسط] شريط الزوج + المخطط البياني + لوحة الشراء والبيع -->
+    <div class="center-stack">
+
+      <div class="panel-box">
+        <div class="pair-header-bar">
+          <div class="pair-title-box">
+            <div class="coin-circle" id="pairBadgeIcon">₿</div>
+            <div>
+              <div style="font-size:16px; font-weight:700;" id="mainPairHeading">BTC/USDT</div>
+              <div style="font-size:11px; color:var(--text-secondary);" id="mainPairSub">Bitcoin سعر</div>
+            </div>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-num up" id="topLivePrice" style="font-size:16px;">46,759.11</span>
+            <span class="stat-lbl" id="topLiveUsd">$46,759.11</span>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-lbl">التغيّر خلال 24 س</span>
+            <span class="stat-num down" id="topChange24">-1.29%</span>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-lbl">ارتفاع خلال 24 س</span>
+            <span class="stat-num" id="topHigh24">47,662.48</span>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-lbl">انخفاض خلال 24 س</span>
+            <span class="stat-num" id="topLow24">45,649.23</span>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-lbl">الحجم خلال 24 س (<span class="baseSym">BTC</span>)</span>
+            <span class="stat-num" id="topVolBase">29,189.39</span>
+          </div>
+
+          <div class="stat-col">
+            <span class="stat-lbl">الحجم خلال 24 س (USDT)</span>
+            <span class="stat-num" id="topVolQuote">1,364,580,418.41</span>
+          </div>
+        </div>
+
+        <div class="chart-tabs-bar">
+          <div class="c-tabs">
+            <span class="c-tab active">الرسم البياني</span>
+            <span class="c-tab">المعلومات</span>
+            <span class="c-tab">البيانات</span>
+            <span class="c-tab">تحليل التداول</span>
+            <span class="c-tab">Square</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:11px; color:var(--text-secondary);">
+            <span style="color:var(--text-primary); font-weight:700;">الأصلي</span>
+            <span>Trading View</span>
+            <span>مخطط الطلبات</span>
+          </div>
+        </div>
+
+        <div class="tf-strip">
+          <div class="tf-btns">
+            <span>الوقت</span>
+            <button class="tf-btn" onclick="changeTf(this, '1s')">1 ثانية</button>
+            <button class="tf-btn active" onclick="changeTf(this, '15m')">15 دقيقة</button>
+            <button class="tf-btn" onclick="changeTf(this, '1H')">1 ساعة</button>
+            <button class="tf-btn" onclick="changeTf(this, '4H')">4 ساعة</button>
+            <button class="tf-btn" onclick="changeTf(this, '1D')">1 يوم</button>
+            <button class="tf-btn" onclick="changeTf(this, '1W')">1 أسبوع</button>
+            <button class="tf-btn" onclick="changeTf(this, '1M')">1 شهر</button>
+          </div>
+          <div style="font-family:'IBM Plex Sans', monospace; font-size:11px;" id="ohlcBanner">
+            MA(7): <span style="color:#FCD535;">46,910.85</span> &nbsp; Vol: <span class="up">24.233K</span>
+          </div>
+        </div>
+
+        <div class="chart-stage">
+          <div class="floating-quick-trade">
+            <button class="fq-buy" onclick="quickMarketOrder('BUY')">
+              <div style="font-size:11px;">شراء السوق</div>
+              <div style="font-size:11px; font-family:'IBM Plex Sans', monospace;" id="fqBuyPrice">46,759.11</div>
+            </button>
+            <div class="fq-mid">
+              <span style="font-size:10px; color:var(--text-secondary);">المبلغ (<span class="baseSym">BTC</span>)</span>
+              <input type="number" id="fqAmountInput" value="0.05" step="any" />
+            </div>
+            <button class="fq-sell" onclick="quickMarketOrder('SELL')">
+              <div style="font-size:11px;">بيع سوق</div>
+              <div style="font-size:11px; font-family:'IBM Plex Sans', monospace;" id="fqSellPrice">46,759.10</div>
+            </button>
+          </div>
+
+          <canvas id="proChartCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- لوحة تنفيذ الأوامر السفلية -->
+      <div class="panel-box" style="flex:1;">
+        <div class="order-mode-tabs">
+          <div class="mode-list">
+            <span class="mode-item active">فوري</span>
+            <span class="mode-item">متبادل</span>
+            <span class="mode-item">المعزول</span>
+            <span class="mode-item">الشبكة</span>
+          </div>
+          <span style="font-size:11px; color:var(--text-secondary);">% مستوى الرسوم (0.20%)</span>
+        </div>
+
+        <div class="order-type-strip">
+          <div class="otype-btns">
+            <span class="otype active" onclick="selectOrderType(this, 'LIMIT')">الحد</span>
+            <span class="otype" onclick="selectOrderType(this, 'MARKET')">السوق</span>
+            <span class="otype" onclick="selectOrderType(this, 'STOP')">إيقاف حدّي ▾</span>
+          </div>
+          <label style="display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer;">
+            <input type="checkbox" id="sorToggle" checked />
+            <span>تفعيل الموجّه الذكي للسيولة (SOR)</span>
+          </label>
+        </div>
+
+        <div class="dual-forms">
+          <div>
+            <div class="bbo-input-row">
+              <div class="bbo-field">
+                <span>السعر</span>
+                <input type="number" id="buyPriceInput" step="any" oninput="calcBuyFromQty()" />
+                <span>USDT</span>
+              </div>
+              <button type="button" class="bbo-btn" onclick="applyBbo('BUY')">طلب أفضل عرض (BBO)</button>
+            </div>
+
+            <div class="bbo-field" style="margin-bottom:8px;">
+              <span>المبلغ</span>
+              <input type="number" id="buyQtyInput" placeholder="0.00" step="any" oninput="calcBuyFromQty()" />
+              <span class="baseSym">BTC</span>
+            </div>
+
+            <input type="range" class="range-slider" min="0" max="100" value="0" oninput="onBuySlider(this.value)" />
+
+            <div class="bbo-field" style="margin-bottom:8px;">
+              <span>الإجمالي</span>
+              <input type="number" id="buyTotalInput" placeholder="الحد الأدنى 5" step="any" oninput="calcBuyFromTotal()" />
+              <span>USDT</span>
+            </div>
+
+            <div class="avail-meta">
+              <span>متاح</span>
+              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="buyAvailUsdt">0.00000000 USDT</strong>
+            </div>
+            <div class="avail-meta">
+              <span>الحد الأقصى للشراء</span>
+              <span style="font-family:'IBM Plex Sans', monospace;" id="maxBuyBase">0 BTC</span>
+            </div>
+
+            <button type="button" class="btn-spot-buy" onclick="submitSpotOrder('BUY')">شراء <span class="baseSym">BTC</span></button>
+          </div>
+
+          <div>
+            <div class="bbo-input-row">
+              <div class="bbo-field">
+                <span>السعر</span>
+                <input type="number" id="sellPriceInput" step="any" oninput="calcSellFromQty()" />
+                <span>USDT</span>
+              </div>
+              <button type="button" class="bbo-btn" onclick="applyBbo('SELL')">طلب أفضل عرض (BBO)</button>
+            </div>
+
+            <div class="bbo-field" style="margin-bottom:8px;">
+              <span>المبلغ</span>
+              <input type="number" id="sellQtyInput" placeholder="0.00" step="any" oninput="calcSellFromQty()" />
+              <span class="baseSym">BTC</span>
+            </div>
+
+            <input type="range" class="range-slider" min="0" max="100" value="0" oninput="onSellSlider(this.value)" />
+
+            <div class="bbo-field" style="margin-bottom:8px;">
+              <span>الإجمالي</span>
+              <input type="number" id="sellTotalInput" placeholder="الحد الأدنى 5" step="any" oninput="calcSellFromTotal()" />
+              <span>USDT</span>
+            </div>
+
+            <div class="avail-meta">
+              <span>متاح</span>
+              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="sellAvailBase">0.00000000 <span class="baseSym">BTC</span></strong>
+            </div>
+            <div class="avail-meta">
+              <span>الحد الأقصى للبيع</span>
+              <span style="font-family:'IBM Plex Sans', monospace;" id="maxSellUsdt">0 USDT</span>
+            </div>
+
+            <button type="button" class="btn-spot-sell" onclick="submitSpotOrder('SELL')">بيع <span class="baseSym">BTC</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- [اليسار] قائمة الأزواج + تداولات السوق + الأكثر تحركاً -->
+    <div class="left-stack">
+
+      <div class="panel-box">
+        <div class="search-box-wrap">
+          <input type="text" class="search-input" id="pairSearchInput" placeholder="🔍 بحث عن عملة..." oninput="renderPairsSidebar()" />
+        </div>
+        <div class="quote-tabs">
+          <span class="q-tab active" onclick="filterQuote(this, 'ALL')">الكل</span>
+          <span class="q-tab" onclick="filterQuote(this, 'USDT')">USDT</span>
+          <span class="q-tab" onclick="filterQuote(this, 'GAIN')">جديد / رائج</span>
+        </div>
+        <div class="ob-header-cols" style="padding:4px 10px;">
+          <span>الاسم</span>
+          <span style="text-align:left;">السعر الأخير</span>
+          <span style="text-align:left;">التغيّر 24س</span>
+        </div>
+        <div class="pair-list-scroll" id="pairsSidebarList"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-head" style="font-size:12px;">
+          <div style="display:flex; gap:14px;">
+            <span style="color:var(--text-primary); border-bottom:2px solid var(--accent-yellow); padding-bottom:2px;">تداولات السوق</span>
+            <span style="color:var(--text-secondary);">تداولاتي</span>
+          </div>
+        </div>
+        <div class="ob-header-cols" style="padding:4px 10px;">
+          <span>السعر (USDT)</span>
+          <span style="text-align:left;">المبلغ (<span class="baseSym">BTC</span>)</span>
+          <span style="text-align:left;">الوقت</span>
+        </div>
+        <div class="trades-scroll" id="marketTradesList"></div>
+      </div>
+
+      <div class="panel-box" style="flex:1;">
+        <div class="panel-head" style="font-size:12px;">
+          <span>الأكثر تحركاً</span>
+          <span style="font-size:10px; color:var(--text-secondary);">أمثلة الأكثر تغيراً</span>
+        </div>
+        <div id="topMoversList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. الرصيف السفلي: الطلبات المفتوحة والأرصدة -->
+  <div class="bottom-orders-dock">
+    <div class="b-tabs">
+      <span class="b-tab active" id="btabBalances" onclick="switchDock('balances')">الأرصدة والمحافظ (<span id="walletCountSpan">0</span>)</span>
+      <span class="b-tab" id="btabLedger" onclick="switchDock('ledger')">سجل التداول ودفتر الأستاذ</span>
+      <span class="b-tab" id="btabLog" onclick="switchDock('log')">سجل التنفيذ الأخير (SOR)</span>
+    </div>
+
+    <div id="dockBalances">
+      <table>
+        <thead>
+          <tr><th>الأصل</th><th>الرصيد المتاح</th><th>الرصيد المحجوز</th><th>الحالة</th></tr>
+        </thead>
+        <tbody id="dockWalletsBody"></tbody>
+      </table>
+    </div>
+
+    <div id="dockLedger" style="display:none; max-height:140px; overflow-y:auto;"></div>
+    <pre id="dockLog" style="display:none; background:var(--bg-card); padding:10px; border-radius:6px; color:var(--green); direction:ltr; text-align:left; margin:0;">Ready...</pre>
+  </div>
+
+  <!-- 4. الشريط السفلي الثابت لحالة الاتصال والأسعار المتحركة -->
+  <div class="bottom-status-bar">
+    <div class="conn-status">
+      <span class="signal-bars">
+        <span style="height:4px;"></span>
+        <span style="height:6px;"></span>
+        <span style="height:8px;"></span>
+        <span style="height:11px;"></span>
+      </span>
+      <span>اتصال مستقر</span>
+    </div>
+
+    <div class="bottom-ticker-viewport" title="اضغط على أي زوج للتبديل الفوري">
+      <div class="bottom-ticker-track" id="bottomTickerTrack">
+        <span style="color:var(--text-secondary);">Loading market stream...</span>
+      </div>
+    </div>
+
+    <div class="bottom-links">
+      <a href="/dashboard.html#square-feed"><span class="ann-dot"></span><span>الإعلانات</span></a>
+      <a onclick="alert('إعدادات ملفات تعريف الارتباط الأساسية مفعّلة لبيئة المحاكاة.')">تفضيلات ملفات تعريف الارتباط</a>
+      <a href="/dashboard.html#square-feed">🎧 دعم عبر الإنترنت</a>
+    </div>
+  </div>
+
+  <script>
+    let tickers = [];
+    let wallets = [];
+    let activePair = new URLSearchParams(window.location.search).get('pair') || 'BTC/USDT';
+    let activeTf = '15m';
+    let quoteFilter = 'ALL';
+
+    const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+
+    function getAuthHeaders() {
+      const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
+      return {
+        'Content-Type': 'application/json',
+        'x-tenant-id': tenantId,
+        ...(token ? { authorization: `Bearer ${token}` } : {})
+      };
+    }
+
+    function fmtNum(n) {
+      if (n >= 100) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (n >= 1) return n.toFixed(4);
+      return n.toFixed(6);
+    }
+
+    function selectTradingPair(pair) {
+      activePair = pair;
+      const base = pair.split('/')[0];
+      document.querySelectorAll('.baseSym').forEach(el => el.textContent = base);
+      document.getElementById('mainPairHeading').textContent = pair;
+      document.getElementById('mainPairSub').textContent = `${base} سعر`;
+      document.getElementById('pairBadgeIcon').textContent = base.charAt(0);
+      refreshTickerUI(true);
+      updateAvailableBalances();
+    }
+
+    function applyBbo(side) {
+      const tk = tickers.find(t => t.pair === activePair);
+      if (!tk) return;
+      if (side === 'BUY') {
+        document.getElementById('buyPriceInput').value = tk.best_ask;
+        calcBuyFromQty();
+      } else {
+        document.getElementById('sellPriceInput').value = tk.best_bid;
+        calcSellFromQty();
+      }
+    }
+
+    function calcBuyFromQty() {
+      const p = Number(document.getElementById('buyPriceInput').value);
+      const q = Number(document.getElementById('buyQtyInput').value);
+      document.getElementById('buyTotalInput').value = (p > 0 && q > 0) ? Number((p * q).toFixed(4)) : '';
+    }
+    function calcBuyFromTotal() {
+      const p = Number(document.getElementById('buyPriceInput').value);
+      const t = Number(document.getElementById('buyTotalInput').value);
+      document.getElementById('buyQtyInput').value = (p > 0 && t > 0) ? Number((t / p).toFixed(6)) : '';
+    }
+    function onBuySlider(pct) {
+      const usdtW = wallets.find(w => w.asset_symbol === 'USDT');
+      const avail = usdtW ? Number(usdtW.available_balance) : 0;
+      const val = (pct == 100 ? avail * 0.997 : avail * (pct / 100));
+      document.getElementById('buyTotalInput').value = Number(val.toFixed(2));
+      calcBuyFromTotal();
+    }
+
+    function calcSellFromQty() {
+      const p = Number(document.getElementById('sellPriceInput').value);
+      const q = Number(document.getElementById('sellQtyInput').value);
+      document.getElementById('sellTotalInput').value = (p > 0 && q > 0) ? Number((p * q).toFixed(4)) : '';
+    }
+    function calcSellFromTotal() {
+      const p = Number(document.getElementById('sellPriceInput').value);
+      const t = Number(document.getElementById('sellTotalInput').value);
+      document.getElementById('sellQtyInput').value = (p > 0 && t > 0) ? Number((t / p).toFixed(6)) : '';
+    }
+    function onSellSlider(pct) {
+      const base = activePair.split('/')[0];
+      const baseW = wallets.find(w => w.asset_symbol === base);
+      const avail = baseW ? Number(baseW.available_balance) : 0;
+      document.getElementById('sellQtyInput').value = Number((avail * (pct / 100)).toFixed(6));
+      calcSellFromQty();
+    }
+
+    function updateAvailableBalances() {
+      const base = activePair.split('/')[0];
+      const usdtW = wallets.find(w => w.asset_symbol === 'USDT');
+      const baseW = wallets.find(w => w.asset_symbol === base);
+      const availUsdt = usdtW ? Number(usdtW.available_balance) : 0;
+      const availBase = baseW ? Number(baseW.available_balance) : 0;
+
+      document.getElementById('buyAvailUsdt').textContent = `${availUsdt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} USDT`;
+      document.getElementById('sellAvailBase').textContent = `${availBase.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })} ${base}`;
+
+      const tk = tickers.find(t => t.pair === activePair);
+      if (tk && tk.price > 0) {
+        document.getElementById('maxBuyBase').textContent = `${(availUsdt / tk.price).toFixed(4)} ${base}`;
+        document.getElementById('maxSellUsdt').textContent = `${(availBase * tk.price).toFixed(2)} USDT`;
+      }
+    }
+
+    function refreshTickerUI(resetFields = false) {
+      const tk = tickers.find(t => t.pair === activePair);
+      if (!tk) return;
+
+      const isUp = tk.change_24h >= 0;
+      const pStr = fmtNum(tk.price);
+
+      const topP = document.getElementById('topLivePrice');
+      topP.textContent = pStr;
+      topP.className = `stat-num ${isUp ? 'up' : 'down'}`;
+      document.getElementById('topLiveUsd').textContent = `$${pStr}`;
+
+      const chg = document.getElementById('topChange24');
+      chg.textContent = `${isUp ? '+' : ''}${tk.change_24h}%`;
+      chg.className = `stat-num ${isUp ? 'up' : 'down'}`;
+
+      document.getElementById('topHigh24').textContent = fmtNum(tk.price * 1.028);
+      document.getElementById('topLow24').textContent = fmtNum(tk.price * 0.972);
+      document.getElementById('topVolBase').textContent = (29189.39).toLocaleString('en-US');
+      document.getElementById('topVolQuote').textContent = (tk.price * 29189.39).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+      document.getElementById('obMidPrice').textContent = pStr;
+      document.getElementById('obMidPrice').className = isUp ? 'up' : 'down';
+      document.getElementById('obMidUsd').textContent = `$${pStr}`;
+
+      document.getElementById('fqBuyPrice').textContent = fmtNum(tk.best_ask);
+      document.getElementById('fqSellPrice').textContent = fmtNum(tk.best_bid);
+
+      if (resetFields || !document.getElementById('buyPriceInput').value) {
+        document.getElementById('buyPriceInput').value = tk.best_ask;
+        document.getElementById('sellPriceInput').value = tk.best_bid;
+      }
+
+      renderOrderBookRows(tk.price);
+      renderMarketTradesRows(tk.price);
+      drawProChart(tk.price);
+    }
+
+    function renderOrderBookRows(mid) {
+      let asks = '';
+      for (let i = 10; i >= 1; i--) {
+        const p = mid * (1 + i * 0.0003);
+        const amt = (Math.random() * 0.8 + 0.0001).toFixed(5);
+        const tot = (p * amt).toFixed(5);
+        const w = Math.min(92, i * 9);
+        asks += `
+          <div class="ob-row" onclick="document.getElementById('buyPriceInput').value=${p.toFixed(2)}; calcBuyFromQty();">
+            <div class="depth-bar-ask" style="width:${w}%;"></div>
+            <span class="down">${fmtNum(p)}</span>
+            <span style="text-align:left;">${amt}</span>
+            <span style="text-align:left; color:var(--text-secondary);">${tot}</span>
+          </div>
+        `;
+      }
+      document.getElementById('asksContainer').innerHTML = asks;
+
+      let bids = '';
+      for (let i = 1; i <= 10; i++) {
+        const p = mid * (1 - i * 0.0003);
+        const amt = (Math.random() * 0.8 + 0.0001).toFixed(5);
+        const tot = (p * amt).toFixed(5);
+        const w = Math.min(92, i * 9);
+        bids += `
+          <div class="ob-row" onclick="document.getElementById('sellPriceInput').value=${p.toFixed(2)}; calcSellFromQty();">
+            <div class="depth-bar-bid" style="width:${w}%;"></div>
+            <span class="up">${fmtNum(p)}</span>
+            <span style="text-align:left;">${amt}</span>
+            <span style="text-align:left; color:var(--text-secondary);">${tot}</span>
+          </div>
+        `;
+      }
+      document.getElementById('bidsContainer').innerHTML = bids;
+    }
+
+    function renderMarketTradesRows(mid) {
+      const now = new Date();
+      let html = '';
+      for (let i = 0; i < 14; i++) {
+        const up = Math.random() > 0.45;
+        const p = mid * (1 + (Math.random() - 0.5) * 0.001);
+        const amt = (Math.random() * 0.02 + 0.0001).toFixed(5);
+        const tm = new Date(now.getTime() - i * 2000).toTimeString().slice(0, 8);
+        html += `
+          <div class="ob-row">
+            <span class="${up ? 'up' : 'down'}">${fmtNum(p)}</span>
+            <span style="text-align:left;">${amt}</span>
+            <span style="text-align:left; color:var(--text-secondary);">${tm}</span>
+          </div>
+        `;
+      }
+      document.getElementById('marketTradesList').innerHTML = html;
+    }
+
+    function renderBottomTickerBar() {
+      if (!tickers.length) return;
+      const itemsHtml = () => tickers.map(t => {
+        const cls = t.change_24h >= 0 ? 'up' : 'down';
+        const sign = t.change_24h >= 0 ? '+' : '';
+        return `
+          <span class="b-tick-item" onclick="selectTradingPair('${t.pair}')">
+            <strong>${t.pair}</strong>
+            <span class="${cls}">${sign}${t.change_24h}%</span>
+            <span style="color:var(--text-secondary);">${fmtNum(t.price)}</span>
+          </span>
+        `;
+      }).join('');
+      document.getElementById('bottomTickerTrack').innerHTML = itemsHtml() + itemsHtml();
+    }
+
+    function filterQuote(el, q) {
+      quoteFilter = q;
+      document.querySelectorAll('.q-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderPairsSidebar();
+    }
+
+    function renderPairsSidebar() {
+      const query = (document.getElementById('pairSearchInput').value || '').toLowerCase();
+      let list = tickers.filter(t => t.pair.toLowerCase().includes(query));
+      if (quoteFilter === 'GAIN') {
+        list = [...list].sort((a, b) => b.change_24h - a.change_24h);
+      }
+
+      document.getElementById('pairsSidebarList').innerHTML = list.map(t => {
+        const cls = t.change_24h >= 0 ? 'up' : 'down';
+        const sign = t.change_24h >= 0 ? '+' : '';
+        return `
+          <div class="pair-row" onclick="selectTradingPair('${t.pair}')">
+            <div><span style="color:var(--accent-yellow);">★</span> <strong>${t.symbol}</strong><span style="color:var(--text-secondary);">/USDT</span></div>
+            <div style="text-align:left; font-family:'IBM Plex Sans', monospace;">${fmtNum(t.price)}</div>
+            <div class="${cls}" style="text-align:left; font-family:'IBM Plex Sans', monospace;" dir="ltr">${sign}${t.change_24h}%</div>
+          </div>
+        `;
+      }).join('');
+
+      const movers = [...tickers].sort((a, b) => Math.abs(b.change_24h) - Math.abs(a.change_24h)).slice(0, 3);
+      document.getElementById('topMoversList').innerHTML = movers.map(m => {
+        const cls = m.change_24h >= 0 ? 'up' : 'down';
+        const sign = m.change_24h >= 0 ? '+' : '';
+        return `
+          <div class="movers-card" onclick="selectTradingPair('${m.pair}')">
+            <div>
+              <strong>${m.pair}</strong>
+              <div style="font-size:10px; color:var(--text-secondary);">ارتفاع / تقلب 24س</div>
+            </div>
+            <div class="${cls}" style="font-family:'IBM Plex Sans', monospace; font-weight:700;" dir="ltr">${sign}${m.change_24h}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeTf(btn, tf) {
+      activeTf = tf;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tk = tickers.find(t => t.pair === activePair);
+      drawProChart(tk ? tk.price : 46759.11);
+    }
+
+    function selectOrderType(el, type) {
+      document.querySelectorAll('.otype').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function drawProChart(basePrice = 46759.11) {
+      const canvas = document.getElementById('proChartCanvas');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 680;
+      canvas.height = rect.height || 365;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const tfVol = { '1s': 0.002, '15m': 0.012, '1H': 0.024, '4H': 0.045, '1D': 0.08, '1W': 0.16, '1M': 0.28 };
+      const vol = tfVol[activeTf] || 0.012;
+
+      const count = 48;
+      const candles = [];
+      let prev = basePrice * (1 + vol * 0.9);
+      for (let i = 0; i < count; i++) {
+        const open = prev;
+        const close = i === count - 1 ? basePrice : open * (1 + (Math.random() - 0.51) * vol);
+        const high = Math.max(open, close) * (1 + Math.random() * (vol * 0.3));
+        const low = Math.min(open, close) * (1 - Math.random() * (vol * 0.3));
+        const volume = Math.random() * 100 + 20;
+        candles.push({ open, close, high, low, volume });
+        prev = close;
+      }
+
+      const chartH = canvas.height * 0.76;
+      const volTop = canvas.height * 0.80;
+      const volH = canvas.height * 0.17;
+      const rightAxisW = 68;
+      const plotW = canvas.width - rightAxisW;
+
+      const maxP = Math.max(...candles.map(c => c.high));
+      const minP = Math.min(...candles.map(c => c.low));
+      const range = maxP - minP || 1;
+      const pad = 28;
+      const toY = p => pad + ((maxP - p) / range) * (chartH - pad * 1.5);
+
+      ctx.strokeStyle = 'rgba(132, 142, 156, 0.1)';
+      ctx.fillStyle = '#848E9C';
+      ctx.font = '11px "IBM Plex Sans", monospace';
+      for (let g = 0; g <= 4; g++) {
+        const y = pad + (g / 4) * (chartH - pad * 1.5);
+        const priceTick = maxP - (g / 4) * range;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(plotW, y);
+        ctx.stroke();
+        ctx.fillText(fmtNum(priceTick), plotW + 6, y + 4);
+      }
+
+      ctx.fillStyle = 'rgba(132, 142, 156, 0.08)';
+      ctx.font = '700 26px "IBM Plex Sans", sans-serif';
+      ctx.fillText('NEXORA', 24, chartH - 16);
+
+      const step = plotW / count;
+      const maPoints = [];
+
+      candles.forEach((c, idx) => {
+        const x = idx * step + step * 0.5;
+        const isGreen = c.close >= c.open;
+        const color = isGreen ? '#0ECB81' : '#F6465D';
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
+        ctx.beginPath();
+        ctx.moveTo(x, toY(c.high));
+        ctx.lineTo(x, toY(c.low));
+        ctx.stroke();
+
+        const yO = toY(c.open);
+        const yC = toY(c.close);
+        ctx.fillRect(x - step * 0.32, Math.min(yO, yC), step * 0.64, Math.max(2, Math.abs(yC - yO)));
+
+        const barH = (c.volume / 120) * volH;
+        ctx.fillStyle = isGreen ? 'rgba(14, 203, 129, 0.45)' : 'rgba(246, 70, 93, 0.45)';
+        ctx.fillRect(x - step * 0.32, volTop + (volH - barH), step * 0.64, barH);
+
+        const slice = candles.slice(Math.max(0, idx - 6), idx + 1);
+        const avg = slice.reduce((s, item) => s + item.close, 0) / slice.length;
+        maPoints.push({ x, y: toY(avg) });
+      });
+
+      ctx.strokeStyle = '#FCD535';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      maPoints.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      const lastY = toY(basePrice);
+      ctx.fillStyle = '#F6465D';
+      ctx.fillRect(plotW + 2, lastY - 9, rightAxisW - 4, 18);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 10px "IBM Plex Sans", monospace';
+      ctx.fillText(fmtNum(basePrice), plotW + 6, lastY + 3);
+
+      document.getElementById('ohlcBanner').innerHTML =
+        `TF: <span style="color:#EAECEF;">${activeTf}</span> &nbsp; MA(7): <span style="color:#FCD535;">${fmtNum(basePrice * 1.002)}</span> &nbsp; Vol: <span class="up">24.233K</span>`;
+    }
+
+    function switchDock(tab) {
+      document.getElementById('btabBalances').className = tab === 'balances' ? 'b-tab active' : 'b-tab';
+      document.getElementById('btabLedger').className = tab === 'ledger' ? 'b-tab active' : 'b-tab';
+      document.getElementById('btabLog').className = tab === 'log' ? 'b-tab active' : 'b-tab';
+
+      document.getElementById('dockBalances').style.display = tab === 'balances' ? 'block' : 'none';
+      document.getElementById('dockLedger').style.display = tab === 'ledger' ? 'block' : 'none';
+      document.getElementById('dockLog').style.display = tab === 'log' ? 'block' : 'none';
+    }
+
+    async function loadTickers() {
+      try {
+        const res = await fetch('/proxy/tickers');
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+        const first = tickers.length === 0;
+        tickers = data;
+        renderPairsSidebar();
+        renderBottomTickerBar();
+        if (first) selectTradingPair(activePair);
+        else refreshTickerUI(false);
+      } catch (e) {}
+    }
+
+    async function loadAccount() {
+      const res = await fetch('/proxy/portfolio', { headers: getAuthHeaders() });
+      const data = await res.json();
+      wallets = data.wallets || [];
+      updateAvailableBalances();
+
+      if (data.user_email) {
+        document.getElementById('userStatusTag').textContent = data.user_email;
+      }
+
+      document.getElementById('walletCountSpan').textContent = wallets.length;
+      document.getElementById('dockWalletsBody').innerHTML = wallets.map(w => `
+        <tr>
+          <td><strong>${w.asset_symbol}</strong></td>
+          <td style="color:var(--accent-yellow); font-weight:700;">${Number(w.available_balance).toLocaleString('en-US', { maximumFractionDigits: 6 })}</td>
+          <td>${Number(w.locked_balance).toFixed(4)}</td>
+          <td class="up">ACTIVE</td>
+        </tr>
+      `).join('');
+
+      const txs = data.ledger_transactions || [];
+      document.getElementById('dockLedger').innerHTML = txs.length === 0
+        ? '<p style="color:var(--text-secondary);">لا توجد قيود مسجلة بعد.</p>'
+        : txs.map(tx => `
+          <div style="padding:6px 0; border-bottom:1px solid var(--border-color);">
+            <strong>${tx.description}</strong> — <span style="color:var(--text-secondary);">${tx.entries.map(e => `[${e.direction}] ${e.amount} ${e.asset}`).join(' | ')}</span>
+          </div>
+        `).join('');
+    }
+
+    async function submitSpotOrder(side) {
+      const price = Number(document.getElementById(side === 'BUY' ? 'buyPriceInput' : 'sellPriceInput').value);
+      const quantity = Number(document.getElementById(side === 'BUY' ? 'buyQtyInput' : 'sellQtyInput').value);
+      if (!price || !quantity || quantity <= 0) {
+        alert('يرجى إدخال السعر والمبلغ الصحيح');
+        return;
+      }
+      await sendOrderToEngine(side, price, quantity);
+    }
+
+    async function quickMarketOrder(side) {
+      const tk = tickers.find(t => t.pair === activePair);
+      const qty = Number(document.getElementById('fqAmountInput').value) || 0.05;
+      if (!tk) return;
+      const price = side === 'BUY' ? tk.best_ask : tk.best_bid;
+      await sendOrderToEngine(side, price, qty);
+    }
+
+    async function sendOrderToEngine(side, price, quantity) {
+      const payload = {
+        id: 'ord-' + Date.now(),
+        pair: activePair,
+        side,
+        price,
+        quantity,
+        enable_sor: document.getElementById('sorToggle').checked
+      };
+      const res = await fetch('/proxy/orders', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      document.getElementById('dockLog').textContent = JSON.stringify(result, null, 2);
+      switchDock('log');
+      await loadAccount();
+    }
+
+    loadTickers();
+    setInterval(loadTickers, 5000);
+    loadAccount();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>

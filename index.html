@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | منصة تداول الأصول الرقمية والبنية التحتية المالية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0E11;
+      --bg-secondary: #181A20;
+      --bg-card: #1E2329;
+      --bg-hover: #2B3139;
+      --border-color: #2B3139;
+      --text-primary: #EAECEF;
+      --text-secondary: #848E9C;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #0ECB81;
+      --red: #F6465D;
+      --popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.82);
+    }
+
+    body.light-theme {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FAFAFA;
+      --bg-card: #F5F5F5;
+      --bg-hover: #EAECEF;
+      --border-color: #E6E8EA;
+      --text-primary: #1E2329;
+      --text-secondary: #707A8A;
+      --accent-yellow: #FCD535;
+      --accent-yellow-hover: #F0B90B;
+      --green: #03A66D;
+      --red: #CF304A;
+      --popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body, input, select, button {
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* الشريط العلوي (Navbar) */
+    .navbar {
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-right { display: flex; align-items: center; gap: 20px; height: 100%; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 22px; font-weight: 700; color: var(--accent-yellow);
+      letter-spacing: 1px; text-decoration: none;
+    }
+    body.light-theme .brand { color: #1E2329; }
+    .brand-icon {
+      width: 24px; height: 24px; background: var(--accent-yellow);
+      transform: rotate(45deg); border-radius: 4px; display: inline-block;
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 500; height: 100%; }
+    .nav-link-plain { color: var(--text-primary); text-decoration: none; cursor: pointer; }
+    .nav-link-plain:hover { color: var(--accent-yellow-hover); }
+
+    /* حاويات القوائم التي تفتح بمجرد تمرير الماوس (Hover Dropdown Wrappers) */
+    .hover-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 64px;
+    }
+    .hover-menu-wrap::after {
+      content: "";
+      position: absolute;
+      top: 46px;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 22px;
+    }
+
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 4px;
+    }
+    .hover-menu-wrap:hover .nav-trigger {
+      color: var(--accent-yellow-hover);
+    }
+    .nav-chevron {
+      font-size: 11px;
+      transition: transform 0.15s;
+    }
+    .hover-menu-wrap:hover .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* القوائم المنسدلة العملاقة (Mega Menus - مطابقة لصور Binance) */
+    .mega-popover {
+      display: none;
+      position: absolute;
+      top: 60px;
+      inset-inline-start: 0;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--popover-shadow);
+      z-index: 400;
+      padding: 20px;
+    }
+    .hover-menu-wrap:hover .mega-popover {
+      display: block;
+    }
+    .mega-two-col {
+      width: 660px;
+      max-width: 92vw;
+    }
+    .hover-menu-wrap:hover .mega-popover.mega-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .mega-single-col {
+      width: 390px;
+      max-width: 92vw;
+    }
+    .mega-compact-two {
+      width: 500px;
+      max-width: 92vw;
+    }
+    .hover-menu-wrap:hover .mega-popover.mega-compact-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mega-col-header {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-inline-start: 10px;
+    }
+
+    .mega-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.12s;
+      margin-bottom: 4px;
+    }
+    .mega-item:hover {
+      background-color: var(--bg-hover);
+    }
+    .mega-item.compact {
+      align-items: center;
+      padding: 11px 12px;
+    }
+    .mega-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-yellow-hover);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .mega-item.compact .mega-icon-box {
+      margin-top: 0;
+      width: 30px;
+      height: 30px;
+    }
+    .mega-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mega-item:hover .mega-item-title {
+      color: var(--accent-yellow-hover);
+    }
+    .mega-item-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+    .tag-pill {
+      background-color: var(--accent-yellow);
+      color: #0B0E11;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    /* الجانب الأيسر من الشريط العلوي */
+    .nav-left { display: flex; align-items: center; gap: 6px; position: relative; }
+
+    .btn-yellow {
+      background-color: var(--accent-yellow);
+      color: #0B0E11;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-yellow:hover { background-color: var(--accent-yellow-hover); }
+    .btn-dark {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background-color: var(--bg-hover); }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+    }
+    .hover-menu-wrap:hover .icon-btn,
+    .icon-btn:hover {
+      background-color: var(--bg-card);
+      color: var(--accent-yellow-hover);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      inset-inline-end: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+    }
+
+    .nav-popover {
+      display: none;
+      position: absolute;
+      top: 58px;
+      inset-inline-end: 0;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--popover-shadow);
+      z-index: 350;
+      overflow: hidden;
+    }
+    .hover-menu-wrap:hover .nav-popover,
+    .nav-popover.open {
+      display: block;
+    }
+
+    .pop-menu-list { padding: 10px 0; width: 265px; }
+    .pop-menu-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 20px;
+      color: var(--text-primary); text-decoration: none; font-size: 14px;
+      font-weight: 500; cursor: pointer; transition: background 0.12s;
+    }
+    .pop-menu-item:hover { background-color: var(--bg-hover); color: var(--accent-yellow-hover); }
+    .pop-menu-item svg { color: var(--text-secondary); flex-shrink: 0; }
+    .pop-menu-item:hover svg { color: var(--accent-yellow-hover); }
+
+    /* قائمة الرسائل والدعم */
+    .msg-popover { width: 340px; padding: 14px 0; }
+    .msg-top-link {
+      display: flex; justify-content: flex-end; padding: 0 18px 8px;
+      font-size: 12px; color: var(--text-secondary); text-decoration: none;
+    }
+    .msg-top-link:hover { color: var(--accent-yellow-hover); }
+    .msg-item {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; padding: 13px 20px; text-decoration: none;
+      color: var(--text-primary); cursor: pointer;
+    }
+    .msg-item:hover { background-color: var(--bg-hover); }
+    .msg-badge-count {
+      background-color: var(--accent-yellow); color: #0B0E11; font-size: 11px;
+      font-weight: 700; min-width: 20px; height: 20px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+    }
+
+    /* قائمة الملف الشخصي */
+    .profile-popover { width: 310px; }
+    .profile-pop-header { padding: 20px 18px 16px; border-bottom: 1px solid var(--border-color); }
+    .profile-top-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .pop-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-yellow), #F0B90B);
+      color: #0B0E11; font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pop-username { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .pop-uid {
+      font-size: 12px; color: var(--text-secondary); font-family: 'IBM Plex Sans', monospace;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pop-uid:hover { color: var(--accent-yellow-hover); }
+    .pop-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge-gray {
+      background: var(--bg-card); color: var(--text-secondary);
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px;
+    }
+    .badge-warn {
+      background: rgba(252, 213, 53, 0.16); color: var(--accent-yellow-hover);
+      font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-decoration: none;
+    }
+    .badge-verified {
+      background: rgba(14, 203, 129, 0.16); color: var(--green);
+      font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px;
+    }
+    .pop-logout-row { border-top: 1px solid var(--border-color); padding: 6px 0; }
+
+    /* القائمة المزدوجة للغة والعملة المصرفية */
+    .locale-popover { width: 440px; max-width: 92vw; }
+    .hover-menu-wrap:hover .locale-popover,
+    .locale-popover.open { display: grid; grid-template-columns: 1fr 1fr; }
+    .popover-col { padding: 14px; max-height: 380px; display: flex; flex-direction: column; }
+    .popover-col:first-child { border-inline-end: 1px solid var(--border-color); }
+    .popover-title { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 600; }
+    .popover-search {
+      width: 100%; background-color: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-primary); padding: 7px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 10px;
+    }
+    .popover-search:focus { outline: none; border-color: var(--accent-yellow); }
+    .popover-list { overflow-y: auto; flex: 1; }
+    .popover-item {
+      padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 13px;
+      display: flex; flex-direction: column; margin-bottom: 2px;
+    }
+    .popover-item:hover { background-color: var(--bg-hover); }
+    .popover-item.active { color: var(--accent-yellow-hover); font-weight: 700; background-color: var(--bg-card); }
+    .popover-sub { font-size: 11px; color: var(--text-secondary); font-weight: 400; }
+
+    /* شريط الأسعار المتحرك لأول 50 عملة */
+    .marquee-wrapper {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      direction: ltr;
+    }
+    .marquee-track { display: inline-flex; gap: 24px; animation: tickerScroll 70s linear infinite; }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+    @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; cursor: pointer; padding: 3px 10px; border-radius: 4px;
+    }
+    .ticker-chip:hover { background: var(--bg-card); }
+    .up { color: var(--green); font-weight: 600; }
+    .down { color: var(--red); font-weight: 600; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* القسم الرئيسي (Hero Section) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      padding: 52px 0 40px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero-stats-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--accent-yellow-hover);
+      margin-bottom: 18px; font-weight: 600;
+    }
+    .hero-title {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+    }
+    @media (max-width: 640px) { .hero-title { font-size: 36px; } }
+    .hero-title span { color: var(--accent-yellow); }
+    .hero-sub { color: var(--text-secondary); font-size: 16px; margin-bottom: 28px; max-width: 560px; font-weight: 400; }
+
+    .quick-signup-box { display: flex; gap: 10px; max-width: 480px; margin-bottom: 32px; }
+    .quick-signup-box input {
+      flex: 1; background: var(--bg-secondary); border: 1px solid var(--border-color);
+      color: var(--text-primary); padding: 12px 16px; border-radius: 8px; font-size: 14px;
+    }
+    .quick-signup-box input:focus { outline: none; border-color: var(--accent-yellow); }
+
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      border-top: 1px solid var(--border-color); padding-top: 24px;
+    }
+    .metric-val { font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: 'IBM Plex Sans', sans-serif; }
+    .metric-lbl { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* بطاقة الأسواق الرائجة */
+    .market-widget {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .widget-tabs {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .widget-tab-group { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    .widget-tab { cursor: pointer; color: var(--text-secondary); padding-bottom: 4px; }
+    .widget-tab.active { color: var(--text-primary); border-bottom: 2px solid var(--accent-yellow); }
+    .market-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 8px; border-radius: 8px; cursor: pointer; font-size: 14px;
+    }
+    .market-row:hover { background: var(--bg-card); }
+
+    /* محطة التداول الفوري */
+    .section-title {
+      font-size: 28px; font-weight: 700; margin: 40px 0 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .terminal-grid {
+      display: grid; grid-template-columns: 360px 1fr 360px; gap: 16px; margin-bottom: 24px;
+    }
+    @media (max-width: 1100px) { .terminal-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h3 {
+      margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color); padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .side-tab {
+      padding: 9px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer;
+      background: var(--bg-card); color: var(--text-secondary);
+    }
+    .side-tab.buy.active { background: var(--green); color: #0B0E11; }
+    .side-tab.sell.active { background: var(--red); color: #fff; }
+
+    .field-label {
+      display: flex; justify-content: space-between; font-size: 12px;
+      color: var(--text-secondary); margin: 10px 0 4px; font-weight: 500;
+    }
+    .field-input, .field-select {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border-color);
+      color: var(--text-primary); padding: 10px 12px; border-radius: 6px; font-size: 14px;
+    }
+    .field-input:focus, .field-select:focus { outline: none; border-color: var(--accent-yellow); }
+
+    .pct-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .pct-chip {
+      background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+      padding: 4px; border-radius: 4px; font-size: 11px; cursor: pointer; text-align: center; font-weight: 600;
+    }
+    .pct-chip:hover { border-color: var(--accent-yellow); color: var(--text-primary); }
+
+    .exec-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700;
+      font-size: 15px; cursor: pointer; margin-top: 16px;
+    }
+    .exec-btn.buy { background: var(--green); color: #0B0E11; }
+    .exec-btn.sell { background: var(--red); color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { color: var(--text-secondary); font-weight: 500; text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--border-color); }
+    td { padding: 9px 6px; border-bottom: 1px solid var(--border-color); }
+    .mono { font-family: 'IBM Plex Sans', monospace; }
+
+    pre {
+      background: var(--bg-card); border: 1px solid var(--border-color); padding: 12px;
+      border-radius: 8px; font-size: 12px; color: var(--green); direction: ltr;
+      text-align: left; overflow-x: auto; max-height: 270px; margin: 0;
+    }
+
+    /* قسم الأمان */
+    .safu-banner {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 32px 0;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 850px) { .safu-banner { grid-template-columns: 1fr; } }
+    .safu-tag { color: var(--accent-yellow-hover); font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+    .safu-box {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 18px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      margin-top: 48px;
+      padding: 36px 24px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .risk-note { max-width: 1280px; margin: 0 auto; font-size: 12px; line-height: 1.7; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+
+  <!-- 1. الشريط العلوي (Navbar + Mega Menus) -->
+  <nav class="navbar">
+    <div class="nav-right">
+      <a class="brand" href="#">
+        <span class="brand-icon"></span>
+        <span>NEXORA</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link-plain" href="#spot-terminal" data-i18n="nav_buy">شراء العملات الرقمية</a>
+        <a class="nav-link-plain" href="#spot-terminal" data-i18n="nav_markets">الأسواق</a>
+
+        <!-- قائمة "تداول" العملاقة بعمودين (أساسي + متقدم - مطابقة للصورة 1) -->
+        <div class="hover-menu-wrap">
+          <a class="nav-trigger" href="#spot-terminal">
+            <span data-i18n="nav_trade">تداول</span>
+            <span class="nav-chevron">⌄</span>
+          </a>
+
+          <div class="mega-popover mega-two-col">
+            <!-- العمود الأول: أساسي -->
+            <div>
+              <div class="mega-col-header">أساسي</div>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle><path d="M9 12h6M12 9v6"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">التداول الفوري</div>
+                  <div class="mega-item-desc">قُم بالشراء والبيع على السوق الفورية باستخدام الأدوات المُتقدّمة</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">التداول الاقتراضي</div>
+                  <div class="mega-item-desc">قُم بالتداول الاقتراضي باستخدام الرافعة المالية</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">P2P</div>
+                  <div class="mega-item-desc">اشترِ وبع العملات الرقمية عبر التحويلات البنكية وأكثر من 800 خيار دفع</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">تحويل العملة والصفقات الخاصّة</div>
+                  <div class="mega-item-desc">أسهل طريقة للتداول بجميع الأحجام</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">التداول التجريبي (Simulation)</div>
+                  <div class="mega-item-desc">استخدم أموال افتراضية لتجربة تداول حقيقية دون أي مخاطر.</div>
+                </div>
+              </a>
+            </div>
+
+            <!-- العمود الثاني: متقدم -->
+            <div>
+              <div class="mega-col-header">متقدم</div>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M16 12h.01"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">DEX <span class="tag-pill">Beta</span></div>
+                  <div class="mega-item-desc">التداول على السلسلة باستخدام محفظة NEXORA Web3</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle><path d="M10 15l2-6 2 6M10.5 13.5h3"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">Alpha</div>
+                  <div class="mega-item-desc">تمتّع بوصول سريع إلى Web3 من خلال تداول Alpha</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">تنبّؤ <span class="tag-pill">New</span></div>
+                  <div class="mega-item-desc">تنبّأ بالنتائج، وتداول المستقبل</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#b2b-gateway">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 2v6"></path>
+                    <circle cx="9" cy="14" r="1"></circle><circle cx="15" cy="14" r="1"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">بوتات التداول</div>
+                  <div class="mega-item-desc">تداول بذكاء باستخدام استراتيجياتنا الآلية المُتنوّعة</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="/dashboard.html#discover-section">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">تداول النسخ</div>
+                  <div class="mega-item-desc">تابع أبرز المُتداولين أداءً</div>
+                </div>
+              </a>
+
+              <a class="mega-item" href="#b2b-gateway">
+                <div class="mega-icon-box">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="mega-item-title">واجهات برمجة التطبيق (API)</div>
+                  <div class="mega-item-desc">فرص غير محدودة في مفتاحٍ واحد</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a class="nav-link-plain" href="#spot-terminal">العقود الآجلة</a>
+        <a class="nav-link-plain" href="/dashboard.html#discover-section">Earn</a>
+        <a class="nav-link-plain" href="/dashboard.html#square-feed">Square</a>
+
+        <!-- قائمة "الخدمات المؤسسية" (مطابقة للصورة 2) -->
+        <div class="hover-menu-wrap">
+          <a class="nav-trigger" href="#b2b-gateway">
+            <span data-i18n="nav_inst">الخدمات المؤسسية</span>
+            <span class="nav-chevron">⌄</span>
+          </a>
+
+          <div class="mega-popover mega-single-col">
+            <a class="mega-item" href="#b2b-gateway">
+              <div class="mega-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 22 9 12 22 2 9 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="mega-item-title">خدمات المؤسسات وVIP</div>
+                <div class="mega-item-desc">منصّتك الموثوقة للأصول الرقمية لخدمات المؤسسات وعملاء VIP</div>
+              </div>
+            </a>
+
+            <a class="mega-item" href="#b2b-gateway">
+              <div class="mega-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Capital Connect</div>
+                <div class="mega-item-desc">استثمر في استراتيجيات عملات رقمية وTradFi تُديرها فرق تداول مرخصة</div>
+              </div>
+            </a>
+
+            <a class="mega-item" href="#spot-terminal">
+              <div class="mega-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="8" cy="15" r="4"></circle><circle cx="16" cy="9" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="mega-item-title">خدمات الصفقات الخارجية والتنفيذ (SOR / OTC)</div>
+                <div class="mega-item-desc">تداول الصفقات الخارجية مع أكبر شبكة سيولة في القطّاع</div>
+              </div>
+            </a>
+
+            <a class="mega-item" href="#b2b-gateway">
+              <div class="mega-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 10 10 13 7 16"></polyline><line x1="13" y1="16" x2="17" y2="16"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="mega-item-title">العملات الرقمية كخدمة (CaaS / White-Label)</div>
+                <div class="mega-item-desc">ادمج بنية تحتيّة عالمية المستوى لخدمات العملات الرقمية في منصتك</div>
+              </div>
+            </a>
+
+            <a class="mega-item" href="#safu-section">
+              <div class="mega-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="6" r="3"></circle><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="mega-item-title">خدمات مصرفية ثلاثية الأطراف</div>
+                <div class="mega-item-desc">تخزين موثوق للضمانات مع شركاء مصرفيين خاضعين للرقابة التنظيمية</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- قائمة "الذكاء الاصطناعي والمزيد" (مطابقة للصورة 3) -->
+        <div class="hover-menu-wrap">
+          <a class="nav-trigger" href="#safu-section">
+            <span data-i18n="nav_ai_more">الذكاء الاصطناعي والمزيد</span>
+            <span class="nav-chevron">⌄</span>
+          </a>
+
+          <div class="mega-popover mega-compact-two">
+            <div>
+              <a class="mega-item compact" href="/dashboard.html#square-feed">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect>
+                  </svg>
+                </div>
+                <div class="mega-item-title">Agent OS</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html#square-feed">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+                  </svg>
+                </div>
+                <div class="mega-item-title">NEXORA Ai Pro</div>
+              </a>
+
+              <a class="mega-item compact" href="/auth.html?mode=register&ref=RFV4I02O">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="mega-item-title">المسوق بالعمولة</div>
+              </a>
+
+              <a class="mega-item compact" href="/auth.html?mode=register&ref=RFV4I02O">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="mega-item-title">الإحالة</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html#discover-section">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">مُجمّع الإطلاق</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html#discover-section">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">Megadrop</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="mega-item-title">Pay</div>
+              </a>
+            </div>
+
+            <div>
+              <a class="mega-item compact" href="/dashboard.html">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22v-7"></path><path d="M7 10c0-3 5-6 5-6s5 3 5 6a5 5 0 0 1-10 0z"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">NEXORA Junior</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M16 12h.01"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">محفظة NEXORA</div>
+              </a>
+
+              <a class="mega-item compact" href="#spot-terminal">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                  </svg>
+                </div>
+                <div class="mega-item-title">سلسلة البلوكشين</div>
+              </a>
+
+              <a class="mega-item compact" href="/dashboard.html#square-feed">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">أكاديمية NEXORA</div>
+              </a>
+
+              <a class="mega-item compact" href="#safu-section">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">الأعمال الخيرية</div>
+              </a>
+
+              <a class="mega-item compact" href="#safu-section">
+                <div class="mega-icon-box">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                  </svg>
+                </div>
+                <div class="mega-item-title">قاعدة السفر (Travel Rule)</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-left">
+      <button class="btn-dark" id="loginNavBtn" onclick="goToAuth('login')" data-i18n="btn_login">تسجيل الدخول</button>
+      <button class="btn-yellow" id="registerNavBtn" onclick="goToAuth('register')" data-i18n="btn_register">أنشئ حسابك</button>
+
+      <button class="btn-yellow" id="depositNavBtn" style="display:none; margin-inline-end:4px;" onclick="document.getElementById('spot-terminal').scrollIntoView({behavior:'smooth'})">↓ إيداع</button>
+
+      <!-- 1. أيقونة الملف الشخصي -->
+      <div class="hover-menu-wrap" id="profileMenuWrap" style="display:none;">
+        <button class="icon-btn" title="حسابي">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="10" r="3"></circle>
+            <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+          </svg>
+        </button>
+
+        <div class="nav-popover profile-popover">
+          <div class="profile-pop-header">
+            <div class="profile-top-row">
+              <div class="pop-avatar" id="popAvatarLetter">U</div>
+              <div>
+                <div class="pop-username" id="popUserName">User-NEXORA</div>
+                <div class="pop-uid" onclick="copyPopUid()" title="نسخ معرف المستخدم">
+                  <span>ID: <span id="popUidVal">1301972479</span></span>
+                  <span>📋</span>
+                </div>
+              </div>
+            </div>
+            <div class="pop-badges">
+              <span class="badge-gray">مستخدم عادي</span>
+              <a href="/dashboard.html#kyc-section" id="popKycBadge" class="badge-warn">لم يتم التحقق منه ›</a>
+              <span class="badge-gray" id="popTenantBadge">B2C</span>
+            </div>
+          </div>
+
+          <div class="pop-menu-list" style="width:100%;">
+            <a class="pop-menu-item" href="/dashboard.html">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>لوحة المعلومات</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html#top">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M16 12h.01"></path>
+              </svg>
+              <span>الأصول</span>
+            </a>
+            <a class="pop-menu-item" href="#spot-terminal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <span>الطلبات</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html#kyc-section">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>الحساب</span>
+            </a>
+            <a class="pop-menu-item" href="/auth.html?mode=register&ref=RFV4I02O">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle>
+              </svg>
+              <span>الإحالة</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html#discover-section">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect>
+              </svg>
+              <span>قسم المُكافآت</span>
+            </a>
+            <a class="pop-menu-item" href="#b2b-gateway">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline>
+              </svg>
+              <span>بوابة VIP والمؤسسات</span>
+            </a>
+          </div>
+
+          <div class="pop-logout-row">
+            <div class="pop-menu-item" style="color:var(--red);" onclick="logoutUser()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--red);">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>تسجيل الخروج</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. أيقونة المحفظة -->
+      <div class="hover-menu-wrap" id="walletMenuWrap" style="display:none;">
+        <button class="icon-btn" onclick="window.location.href='/dashboard.html'" title="المحفظة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <path d="M16 12h.01"></path>
+          </svg>
+        </button>
+
+        <div class="nav-popover">
+          <div class="pop-menu-list">
+            <a class="pop-menu-item" href="/dashboard.html">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>نظرة عامة على المحفظة</span>
+            </a>
+            <a class="pop-menu-item" href="#spot-terminal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>
+              </svg>
+              <span>فوري (Spot)</span>
+            </a>
+            <a class="pop-menu-item" href="#spot-terminal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+              <span>التداول الاقتراضي</span>
+            </a>
+            <a class="pop-menu-item" href="#spot-terminal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line>
+              </svg>
+              <span>حساب العقود الآجلة</span>
+            </a>
+            <a class="pop-menu-item" href="#spot-terminal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              </svg>
+              <span>الخيارات</span>
+            </a>
+            <a class="pop-menu-item" href="#b2b-gateway">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M12 2v6"></path>
+              </svg>
+              <span>بوتات التداول (API)</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html#discover-section">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              <span>Earn</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>التمويل</span>
+            </a>
+            <a class="pop-menu-item" href="#ledgerList">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              </svg>
+              <span>سجل الأصول</span>
+            </a>
+            <a class="pop-menu-item" href="#ledgerList">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+              </svg>
+              <span>كشف الحساب</span>
+            </a>
+            <a class="pop-menu-item" href="/dashboard.html#kyc-section">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>التحقّق</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. أيقونة الرسائل والدعم الذكي -->
+      <div class="hover-menu-wrap">
+        <button class="icon-btn" title="الرسائل والإشعارات">
+          <span class="notif-dot"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="9" x2="16" y2="9"></line>
+            <line x1="8" y1="13" x2="13" y2="13"></line>
+          </svg>
+        </button>
+
+        <div class="nav-popover msg-popover">
+          <a class="msg-top-link" href="/dashboard.html#square-feed">عرض الكل ›</a>
+
+          <a class="msg-item" href="/dashboard.html#square-feed">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-secondary);">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <strong style="font-size:14px;">الدردشة</strong>
+            </div>
+          </a>
+
+          <a class="msg-item" href="/dashboard.html#square-feed">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-yellow-hover);">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+              </svg>
+              <strong style="font-size:14px;">NEXORA Ai Pro</strong>
+            </div>
+          </a>
+
+          <a class="msg-item" href="/dashboard.html#discover-section">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-secondary); margin-top:2px;">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <div>
+                <div style="font-size:14px; font-weight:700;">التسويق والأنشطة</div>
+                <div style="font-size:11px; color:var(--text-secondary); margin-top:3px;" dir="ltr">
+                  Hold USDT and Earn Up to 35% Bonus APR
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+              <span class="msg-badge-count">2</span>
+              <span style="font-size:11px; color:var(--text-secondary);">08:40</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. أيقونة تحميل التطبيق -->
+      <div class="hover-menu-wrap">
+        <button class="icon-btn" title="تحميل تطبيق NEXORA">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+        <div class="nav-popover" style="width:230px; padding:18px; text-align:center;">
+          <div style="font-size:13px; font-weight:700; margin-bottom:10px;">امسح لتحميل تطبيق iOS و Android</div>
+          <div style="background:#fff; color:#000; padding:14px; border-radius:10px; font-family:'IBM Plex Sans', monospace; font-size:11px; font-weight:700; margin-bottom:10px;">
+            [ NEXORA APP QR ]<br/>iOS & Android Sandbox
+          </div>
+          <a href="/dashboard.html" class="btn-yellow" style="display:block; text-decoration:none; font-size:12px;">المزيد من الخيارات</a>
+        </div>
+      </div>
+
+      <!-- 5. أيقونة الكرة الأرضية -->
+      <div class="hover-menu-wrap">
+        <button class="icon-btn" title="اللغة والعملة المصرفية">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        <div class="nav-popover locale-popover" id="localePopover">
+          <div class="popover-col">
+            <div class="popover-title" data-i18n="lbl_lang">اللغة</div>
+            <input type="text" class="popover-search" id="langSearch" placeholder="بحث..." oninput="renderLocaleLists()" />
+            <div class="popover-list" id="langList"></div>
+          </div>
+          <div class="popover-col">
+            <div class="popover-title" data-i18n="lbl_fiat">العملة المصرفية</div>
+            <input type="text" class="popover-search" id="fiatSearch" placeholder="بحث..." oninput="renderLocaleLists()" />
+            <div class="popover-list" id="fiatList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. أيقونة التشغيل الليلي / النهاري -->
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="التشغيل الليلي / النهاري">
+        <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="sunIcon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 2. شريط الأسعار المتحرك لأول 50 عملة -->
+  <div class="marquee-wrapper" title="اضغط على أي عملة لاختيارها للتداول الفوري">
+    <div class="marquee-track" id="tickerTrack">
+      <span style="color:var(--text-secondary); padding: 0 20px;">Loading live tickers...</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 3. القسم الرئيسي (Hero Section) -->
+    <section class="hero">
+      <div>
+        <div class="hero-stats-badge">
+          <span>●</span>
+          <span data-i18n="hero_badge">بنية تداول فوري + موجّه سيولة هجين (SOR) + دفتر أستاذ مزدوج</span>
+        </div>
+        <h1 class="hero-title" id="heroMainHeading" data-i18n="hero_title">
+          منصّتك الموثوقة لتداول <span>الأصول الرقمية</span> والبنية المالية المؤسسية
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          تداول أول 50 عملة رقمية في بيئة محاكاة متكاملة مدعومة بمحرك مطابقة فائق السرعة، تسوية محاسبية مزدوجة، وربط مؤسسي عبر API.
+        </p>
+
+        <div class="quick-signup-box" id="heroAuthBox">
+          <input type="email" id="heroEmailInput" data-i18n-placeholder="hero_email_ph" placeholder="أدخل البريد الإلكتروني لإنشاء محفظتك فوراً" />
+          <button class="btn-yellow" style="padding: 12px 24px; white-space:nowrap;" onclick="quickStartRegister()" data-i18n="btn_start">ابدأ الآن</button>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">1:1</div>
+            <div class="metric-lbl" data-i18n="metric_1">تغطية الأصول بدفتر أستاذ مزدوج</div>
+          </div>
+          <div>
+            <div class="metric-val">50+</div>
+            <div class="metric-lbl" data-i18n="metric_2">زوج تداول حي وموجّه سيولة ذكي</div>
+          </div>
+          <div>
+            <div class="metric-val" id="activeFiatDisplay">USD ($)</div>
+            <div class="metric-lbl" data-i18n="metric_3">العملة المصرفية المعروضة حالياً</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة الأسواق الرائجة -->
+      <div class="market-widget">
+        <div class="widget-tabs">
+          <div class="widget-tab-group">
+            <span class="widget-tab active" id="tabHot" onclick="switchWidgetTab('hot')" data-i18n="tab_hot">الرائجة</span>
+            <span class="widget-tab" id="tabGainers" onclick="switchWidgetTab('gainers')" data-i18n="tab_gainers">الأكثر ارتفاعاً</span>
+          </div>
+          <a href="#spot-terminal" style="color:var(--text-secondary); font-size:12px; text-decoration:none;" data-i18n="view_all">عرض الـ 50 عملة ←</a>
+        </div>
+        <div id="heroMarketList"></div>
+      </div>
+    </section>
+
+    <!-- 4. محطة التداول الفوري والحاسبة المتبادلة -->
+    <div class="section-title" id="spot-terminal">
+      <span><span data-i18n="spot_heading">محطة التداول الفوري</span> (<span id="selectedPairTitle" style="color:var(--accent-yellow-hover);">BTC/USDT</span>)</span>
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+        <span style="color:var(--text-secondary);" data-i18n="lbl_tenant">المستأجر:</span>
+        <select id="tenantId" class="field-select" style="width:auto; padding:6px 12px;" onchange="refreshAll()">
+          <option value="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa">NEXORA Exchange (B2C Global)</option>
+          <option value="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb">Alpha Capital (B2B White-Label)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="terminal-grid">
+      <div class="panel">
+        <h3>
+          <span data-i18n="exec_title">تنفيذ صفقة فورية</span>
+          <span style="font-size:12px; color:var(--accent-yellow-hover); cursor:pointer;" onclick="resetToMarketPrice()" data-i18n="live_price_btn">السعر الحي ↻</span>
+        </h3>
+
+        <div class="side-tabs">
+          <button type="button" class="side-tab buy active" id="buyTabBtn" onclick="setOrderSide('BUY')" data-i18n="side_buy">شراء (BUY)</button>
+          <button type="button" class="side-tab sell" id="sellTabBtn" onclick="setOrderSide('SELL')" data-i18n="side_sell">بيع (SELL)</button>
+        </div>
+
+        <div class="field-label"><span data-i18n="lbl_pair">زوج التداول (أول 50 عملة)</span></div>
+        <select id="pairSelect" class="field-select" onchange="selectCoin(this.value)"></select>
+
+        <div class="field-label">
+          <span><span data-i18n="lbl_unit_price">السعر</span> (<span id="unitPriceAsset">BTC</span> / USDT)</span>
+          <span id="fiatUnitHint" style="color:var(--text-secondary); font-size:11px;"></span>
+        </div>
+        <input type="number" id="price" class="field-input" value="95000" step="any" oninput="onPriceInput()" />
+
+        <div class="field-label">
+          <span><span data-i18n="lbl_qty">الكمية</span> (<span id="qtyAssetLabel">BTC</span>)</span>
+          <span id="availBaseHint"></span>
+        </div>
+        <input type="number" id="quantity" class="field-input" placeholder="0.00" step="any" oninput="onQuantityInput()" />
+
+        <div class="field-label">
+          <span><span data-i18n="lbl_total">الإجمالي</span> (USDT)</span>
+          <span id="availUsdtHint"></span>
+        </div>
+        <input type="number" id="totalUsdt" class="field-input" placeholder="500" step="any" oninput="onTotalInput()" />
+
+        <div class="pct-bar">
+          <div class="pct-chip" onclick="applyPercentage(0.25)">25%</div>
+          <div class="pct-chip" onclick="applyPercentage(0.50)">50%</div>
+          <div class="pct-chip" onclick="applyPercentage(0.75)">75%</div>
+          <div class="pct-chip" onclick="applyPercentage(1.00)">100%</div>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:var(--text-secondary); cursor:pointer;">
+          <input type="checkbox" id="enableSor" checked />
+          <span data-i18n="lbl_sor">تفعيل التوجيه الذكي للسيولة الخارجية (Smart Order Router)</span>
+        </label>
+
+        <button type="button" class="exec-btn buy" id="submitBtn" onclick="sendOrder()">شراء BTC</button>
+      </div>
+
+      <div class="panel">
+        <h3><span data-i18n="wallets_title">المحافظ والأرصدة اللحظية (Wallets)</span><span style="font-size:11px; color:var(--green);">SIMULATION</span></h3>
+        <table>
+          <thead>
+            <tr><th data-i18n="th_asset">الأصل</th><th data-i18n="th_avail">الرصيد المتاح</th><th data-i18n="th_fiat_val">القيمة التقديرية</th></tr>
+          </thead>
+          <tbody id="walletsBody"></tbody>
+        </table>
+
+        <h3 style="margin-top:20px;"><span data-i18n="ledger_title">سجل دفتر الأستاذ المزدوج (Immutable Ledger)</span></h3>
+        <div id="ledgerList" style="max-height:220px; overflow-y:auto; font-size:12px;"></div>
+      </div>
+
+      <div class="panel">
+        <h3><span data-i18n="log_title">سجل التنفيذ والمطابقة اللحظي</span></h3>
+        <pre id="tradeLog">Ready...</pre>
+
+        <h3 style="margin-top:18px;"><span data-i18n="entities_title">الكيانات القانونية والتراخيص</span></h3>
+        <table>
+          <thead>
+            <tr><th data-i18n="th_code">الرمز</th><th data-i18n="th_country">الدولة</th><th data-i18n="th_status">الحالة</th></tr>
+          </thead>
+          <tbody id="entitiesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. بوابة مفاتيح المطورين B2B API Gateway -->
+    <div class="panel" id="b2b-gateway" style="margin-bottom:28px;">
+      <h3><span data-i18n="api_title">بوابة الربط المؤسسي ومفاتيح المطورين (B2B API Keys + Redis Rate Limiting)</span></h3>
+      <div style="display:grid; grid-template-columns: 2fr 1fr auto; gap:12px; align-items:end; margin-bottom:14px;">
+        <div>
+          <div class="field-label"><span data-i18n="api_name_lbl">اسم النظام أو البوت المؤسسي</span></div>
+          <input type="text" id="apiKeyName" class="field-input" placeholder="Alpha Institutional Algo" />
+        </div>
+        <div>
+          <div class="field-label"><span data-i18n="api_rate_lbl">حد الطلبات (طلب / دقيقة)</span></div>
+          <input type="number" id="apiKeyRate" class="field-input" value="20" min="1" max="1000" />
+        </div>
+        <button class="btn-yellow" style="padding:10px 20px;" onclick="createApiKey()" data-i18n="btn_create_key">إصدار مفتاح API</button>
+      </div>
+      <div id="newSecretContainer" style="display:none; background:var(--bg-card); border:1px solid var(--accent-yellow); padding:12px; border-radius:8px; margin-bottom:12px; font-family:'IBM Plex Sans', monospace; direction:ltr; text-align:left; color:var(--accent-yellow-hover);"></div>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Prefix</th><th>Rate / min</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="apiKeysBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 6. قسم الأمان -->
+    <section class="safu-banner" id="safu-section">
+      <div>
+        <div class="safu-tag" data-i18n="safu_tag">أمانك أولويتنا في NEXORA</div>
+        <h2 style="margin:0 0 12px; font-size:28px; font-weight:700;" data-i18n="safu_title">حماية الأصول عبر دفتر الأستاذ المزدوج وعزل المستأجرين</h2>
+        <p style="color:var(--text-secondary); font-size:14px; margin:0 0 16px;" data-i18n="safu_desc">
+          تعمل البنية المالية للمنصة بنظام قيود مزدوجة غير قابلة للتعديل (Immutable Double-Entry Ledger) مع عزل كامل لبيانات كل مؤسسة على مستوى قاعدة البيانات (PostgreSQL RLS) وضوابط امتثال مستقلة لكل دولة.
+        </p>
+        <div style="display:flex; gap:24px; font-size:13px;">
+          <div><strong style="color:var(--accent-yellow-hover);">1:1</strong> Double-Entry</div>
+          <div><strong style="color:var(--accent-yellow-hover);">SHA-256</strong> API Security</div>
+          <div><strong style="color:var(--accent-yellow-hover);">RLS</strong> Tenant Isolation</div>
+        </div>
+      </div>
+      <div class="safu-box">
+        <div style="font-size:12px; color:var(--text-secondary);">Audit & Compliance Status</div>
+        <div style="font-size:20px; font-weight:700; color:var(--green); margin:6px 0;">VERIFIED SIMULATION MODE</div>
+        <div style="font-size:12px; color:var(--text-secondary); font-family:'IBM Plex Sans', monospace;">
+          Ledger Integrity: BALANCED (DEBIT = CREDIT)<br/>
+          Jurisdictions: SA / AE / BH Controlled
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="risk-note">
+      NEXORA © 2026 | Multi-Tenant FinTech & Digital Asset Infrastructure
+    </div>
+  </footer>
+
+  <script>
+    const LANGUAGES = [
+      { code: 'ar', label: 'العربية', sub: 'Arabic', dir: 'rtl' },
+      { code: 'ar-BH', label: 'العربية (البحرين)', sub: 'Arabic (Bahrain)', dir: 'rtl' },
+      { code: 'ar-SA', label: 'العربية (السعودية)', sub: 'Arabic (Saudi Arabia)', dir: 'rtl' },
+      { code: 'en', label: 'English', sub: 'الإنجليزية', dir: 'ltr' },
+      { code: 'en-AE', label: 'English (UAE)', sub: 'الإنجليزية (الإمارات)', dir: 'ltr' },
+      { code: 'fr', label: 'Français', sub: 'الفرنسية', dir: 'ltr' },
+      { code: 'tr', label: 'Türkçe', sub: 'التركية', dir: 'ltr' },
+    ];
+
+    const FIAT_CURRENCIES = [
+      { code: 'USD', symbol: '$', rate: 1, name: 'US Dollar' },
+      { code: 'SAR', symbol: 'ر.س', rate: 3.75, name: 'Saudi Riyal' },
+      { code: 'AED', symbol: 'د.إ', rate: 3.6725, name: 'UAE Dirham' },
+      { code: 'BHD', symbol: 'د.ب', rate: 0.376, name: 'Bahraini Dinar' },
+      { code: 'KWD', symbol: 'د.ك', rate: 0.307, name: 'Kuwaiti Dinar' },
+      { code: 'QAR', symbol: 'ر.ق', rate: 3.64, name: 'Qatari Riyal' },
+      { code: 'OMR', symbol: 'ر.ع', rate: 0.385, name: 'Omani Rial' },
+      { code: 'EGP', symbol: 'E£', rate: 49.5, name: 'Egyptian Pound' },
+      { code: 'EUR', symbol: '€', rate: 0.92, name: 'Euro' },
+      { code: 'GBP', symbol: '£', rate: 0.79, name: 'British Pound' },
+    ];
+
+    const I18N = {
+      ar: {
+        nav_buy: 'شراء العملات الرقمية',
+        nav_markets: 'الأسواق',
+        nav_trade: 'تداول',
+        nav_inst: 'الخدمات المؤسسية',
+        nav_ai_more: 'الذكاء الاصطناعي والمزيد',
+        btn_login: 'تسجيل الدخول',
+        btn_register: 'أنشئ حسابك',
+        lbl_lang: 'اللغة',
+        lbl_fiat: 'العملة المصرفية',
+        hero_badge: 'بنية تداول فوري + موجّه سيولة هجين (SOR) + دفتر أستاذ مزدوج',
+        hero_title: 'منصّتك الموثوقة لتداول <span>الأصول الرقمية</span> والبنية المالية المؤسسية',
+        hero_sub: 'تداول أول 50 عملة رقمية في بيئة محاكاة متكاملة مدعومة بمحرك مطابقة فائق السرعة، تسوية محاسبية مزدوجة، وربط مؤسسي عبر API.',
+        hero_email_ph: 'أدخل البريد الإلكتروني لإنشاء محفظتك فوراً',
+        btn_start: 'ابدأ الآن',
+        metric_1: 'تغطية الأصول بدفتر أستاذ مزدوج',
+        metric_2: 'زوج تداول حي وموجّه سيولة ذكي',
+        metric_3: 'العملة المصرفية المعروضة حالياً',
+        tab_hot: 'الرائجة',
+        tab_gainers: 'الأكثر ارتفاعاً',
+        view_all: 'عرض الـ 50 عملة ←',
+        spot_heading: 'محطة التداول الفوري',
+        lbl_tenant: 'المستأجر:',
+        exec_title: 'تنفيذ صفقة فورية',
+        live_price_btn: 'السعر الحي ↻',
+        side_buy: 'شراء (BUY)',
+        side_sell: 'بيع (SELL)',
+        lbl_pair: 'زوج التداول (أول 50 عملة)',
+        lbl_unit_price: 'السعر',
+        lbl_qty: 'الكمية',
+        lbl_total: 'الإجمالي',
+        lbl_sor: 'تفعيل التوجيه الذكي للسيولة الخارجية (Smart Order Router)',
+        wallets_title: 'المحافظ والأرصدة اللحظية (Wallets)',
+        th_asset: 'الأصل',
+        th_avail: 'الرصيد المتاح',
+        th_fiat_val: 'القيمة التقديرية',
+        ledger_title: 'سجل دفتر الأستاذ المزدوج (Immutable Ledger)',
+        log_title: 'سجل التنفيذ والمطابقة اللحظي',
+        entities_title: 'الكيانات القانونية والتراخيص',
+        th_code: 'الرمز',
+        th_country: 'الدولة',
+        th_status: 'الحالة',
+        api_title: 'بوابة الربط المؤسسي ومفاتيح المطورين (B2B API Keys + Redis Rate Limiting)',
+        api_name_lbl: 'اسم النظام أو البوت المؤسسي',
+        api_rate_lbl: 'حد الطلبات (طلب / دقيقة)',
+        btn_create_key: 'إصدار مفتاح API',
+        safu_tag: 'أمانك أولويتنا في NEXORA',
+        safu_title: 'حماية الأصول عبر دفتر الأستاذ المزدوج وعزل المستأجرين',
+        safu_desc: 'تعمل البنية المالية للمنصة بنظام قيود مزدوجة غير قابلة للتعديل مع عزل كامل لبيانات كل مؤسسة على مستوى قاعدة البيانات وضوابط امتثال مستقلة لكل دولة.'
+      },
+      en: {
+        nav_buy: 'Buy Crypto',
+        nav_markets: 'Markets',
+        nav_trade: 'Trade',
+        nav_inst: 'Institutional',
+        nav_ai_more: 'AI & More',
+        btn_login: 'Log In',
+        btn_register: 'Sign Up',
+        lbl_lang: 'Language',
+        lbl_fiat: 'Currency',
+        hero_badge: 'Spot Engine + Hybrid Smart Order Router (SOR) + Double-Entry Ledger',
+        hero_title: 'Your Trusted Infrastructure for <span>Digital Assets</span> & Institutional Trading',
+        hero_sub: 'Trade the top 50 cryptocurrencies in a full simulation sandbox powered by a Go matching engine, double-entry accounting, and B2B APIs.',
+        hero_email_ph: 'Enter email to provision your instant wallet',
+        btn_start: 'Get Started',
+        metric_1: 'Double-Entry Ledger Coverage',
+        metric_2: 'Live Trading Pairs with SOR',
+        metric_3: 'Active Display Fiat Currency',
+        tab_hot: 'Popular',
+        tab_gainers: 'Top Gainers',
+        view_all: 'View All 50 Coins →',
+        spot_heading: 'Spot Trading Terminal',
+        lbl_tenant: 'Tenant:',
+        exec_title: 'Place Spot Order',
+        live_price_btn: 'Live Price ↻',
+        side_buy: 'Buy',
+        side_sell: 'Sell',
+        lbl_pair: 'Trading Pair (Top 50)',
+        lbl_unit_price: 'Price',
+        lbl_qty: 'Amount',
+        lbl_total: 'Total',
+        lbl_sor: 'Enable External Smart Order Router (SOR)',
+        wallets_title: 'Live Wallets & Balances',
+        th_asset: 'Asset',
+        th_avail: 'Available',
+        th_fiat_val: 'Est. Value',
+        ledger_title: 'Immutable Double-Entry Ledger',
+        log_title: 'Execution & Routing Log',
+        entities_title: 'Legal Entities & Compliance',
+        th_code: 'Code',
+        th_country: 'Country',
+        th_status: 'Status',
+        api_title: 'Institutional B2B API Gateway & Redis Rate Limiter',
+        api_name_lbl: 'System or Algo Bot Name',
+        api_rate_lbl: 'Rate Limit (req / min)',
+        btn_create_key: 'Create API Key',
+        safu_tag: 'Your Security is Our Priority',
+        safu_title: 'Asset Protection via Double-Entry Ledger & Tenant Isolation',
+        safu_desc: 'Powered by an immutable double-entry ledger, PostgreSQL Row-Level Security tenant isolation, and jurisdiction-level compliance controls.'
+      }
+    };
+
+    let currentLang = localStorage.getItem('nexora_lang') || 'ar';
+    let currentFiat = localStorage.getItem('nexora_fiat') || 'USD';
+    let currentTheme = localStorage.getItem('nexora_theme') || 'dark';
+
+    let tickersCache = [];
+    let walletsCache = [];
+    let selectedPair = 'BTC/USDT';
+    let currentSide = 'BUY';
+    let widgetTab = 'hot';
+    let lastEditedField = 'total';
+
+    function copyPopUid() {
+      const uid = document.getElementById('popUidVal').textContent;
+      navigator.clipboard.writeText(uid);
+      alert(`تم نسخ معرف الحساب ID: ${uid}`);
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme;
+      localStorage.setItem('nexora_theme', theme);
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        document.getElementById('moonIcon').style.display = 'none';
+        document.getElementById('sunIcon').style.display = 'block';
+      } else {
+        document.body.classList.remove('light-theme');
+        document.getElementById('moonIcon').style.display = 'block';
+        document.getElementById('sunIcon').style.display = 'none';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    function renderLocaleLists() {
+      const lq = (document.getElementById('langSearch').value || '').toLowerCase();
+      const fq = (document.getElementById('fiatSearch').value || '').toLowerCase();
+
+      document.getElementById('langList').innerHTML = LANGUAGES
+        .filter(l => l.label.toLowerCase().includes(lq) || l.sub.toLowerCase().includes(lq))
+        .map(l => `
+          <div class="popover-item ${l.code === currentLang ? 'active' : ''}" onclick="setLanguage('${l.code}')">
+            <span>${l.label}</span>
+            <span class="popover-sub">${l.sub}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('fiatList').innerHTML = FIAT_CURRENCIES
+        .filter(f => f.code.toLowerCase().includes(fq) || f.name.toLowerCase().includes(fq))
+        .map(f => `
+          <div class="popover-item ${f.code === currentFiat ? 'active' : ''}" onclick="setFiatCurrency('${f.code}')">
+            <span>${f.code}-${f.symbol}</span>
+            <span class="popover-sub">${f.name}</span>
+          </div>
+        `).join('');
+    }
+
+    function setLanguage(code) {
+      currentLang = code;
+      localStorage.setItem('nexora_lang', code);
+      const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+      document.documentElement.lang = code;
+      document.documentElement.dir = langObj.dir;
+
+      const dict = code.startsWith('ar') ? I18N.ar : I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      const baseAsset = selectedPair.split('/')[0];
+      const buyWord = code.startsWith('ar') ? 'شراء' : 'Buy';
+      const sellWord = code.startsWith('ar') ? 'بيع' : 'Sell';
+      document.getElementById('submitBtn').textContent = currentSide === 'BUY' ? `${buyWord} ${baseAsset}` : `${sellWord} ${baseAsset}`;
+
+      renderLocaleLists();
+    }
+
+    function getFiatObj() {
+      return FIAT_CURRENCIES.find(f => f.code === currentFiat) || FIAT_CURRENCIES[0];
+    }
+
+    function formatFiat(usdAmount) {
+      const f = getFiatObj();
+      const val = usdAmount * f.rate;
+      if (val >= 100) return `${f.symbol}${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (val >= 1) return `${f.symbol}${val.toFixed(3)}`;
+      return `${f.symbol}${val.toFixed(5)}`;
+    }
+
+    function setFiatCurrency(code) {
+      currentFiat = code;
+      localStorage.setItem('nexora_fiat', code);
+      const f = getFiatObj();
+      document.getElementById('activeFiatDisplay').textContent = `${f.code} (${f.symbol})`;
+      renderLocaleLists();
+      renderTickerBar();
+      renderHeroWidget();
+      updateFiatUnitHint();
+      loadPortfolio();
+    }
+
+    function updateFiatUnitHint() {
+      const priceUsd = Number(document.getElementById('price').value) || 0;
+      if (currentFiat === 'USD' || priceUsd <= 0) {
+        document.getElementById('fiatUnitHint').textContent = '';
+      } else {
+        document.getElementById('fiatUnitHint').textContent = `≈ ${formatFiat(priceUsd)}`;
+      }
+    }
+
+    const savedTenant = localStorage.getItem('nexora_active_tenant');
+    if (savedTenant) document.getElementById('tenantId').value = savedTenant;
+
+    function getAuthHeaders() {
+      const tenantId = document.getElementById('tenantId').value;
+      const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
+      return {
+        'Content-Type': 'application/json',
+        'x-tenant-id': tenantId,
+        ...(token ? { authorization: `Bearer ${token}` } : {})
+      };
+    }
+
+    function goToAuth(mode = 'register') {
+      const returnTo = encodeURIComponent('/dashboard.html');
+      window.location.href = `/auth.html?mode=${mode}&ref=RFV4I02O&return_to=${returnTo}`;
+    }
+
+    function quickStartRegister() {
+      const heroEmail = encodeURIComponent(document.getElementById('heroEmailInput').value.trim());
+      const returnTo = encodeURIComponent('/dashboard.html');
+      window.location.href = `/auth.html?mode=register&ref=RFV4I02O&email=${heroEmail}&return_to=${returnTo}`;
+    }
+
+    function logoutUser() {
+      const tenantId = document.getElementById('tenantId').value;
+      localStorage.removeItem(`nexora_token_${tenantId}`);
+      refreshAll();
+    }
+
+    function setOrderSide(side) {
+      currentSide = side;
+      const baseAsset = selectedPair.split('/')[0];
+      document.getElementById('buyTabBtn').className = side === 'BUY' ? 'side-tab buy active' : 'side-tab buy';
+      document.getElementById('sellTabBtn').className = side === 'SELL' ? 'side-tab sell active' : 'side-tab sell';
+      const btn = document.getElementById('submitBtn');
+      const buyWord = currentLang.startsWith('ar') ? 'شراء' : 'Buy';
+      const sellWord = currentLang.startsWith('ar') ? 'بيع' : 'Sell';
+      btn.textContent = side === 'BUY' ? `${buyWord} ${baseAsset}` : `${sellWord} ${baseAsset}`;
+      btn.className = side === 'BUY' ? 'exec-btn buy' : 'exec-btn sell';
+      resetToMarketPrice();
+    }
+
+    function onQuantityInput() {
+      lastEditedField = 'quantity';
+      const price = Number(document.getElementById('price').value);
+      const qty = Number(document.getElementById('quantity').value);
+      document.getElementById('totalUsdt').value = (price > 0 && qty > 0) ? Number((qty * price).toFixed(4)) : '';
+    }
+
+    function onTotalInput() {
+      lastEditedField = 'total';
+      const price = Number(document.getElementById('price').value);
+      const total = Number(document.getElementById('totalUsdt').value);
+      if (price > 0 && total > 0) {
+        const calcQty = total / price;
+        document.getElementById('quantity').value = calcQty >= 1 ? Number(calcQty.toFixed(4)) : Number(calcQty.toFixed(8));
+      } else {
+        document.getElementById('quantity').value = '';
+      }
+    }
+
+    function onPriceInput() {
+      updateFiatUnitHint();
+      if (lastEditedField === 'total') onTotalInput();
+      else onQuantityInput();
+    }
+
+    function applyPercentage(pct) {
+      const baseAsset = selectedPair.split('/')[0];
+      if (currentSide === 'BUY') {
+        const usdtWallet = walletsCache.find(w => w.asset_symbol === 'USDT');
+        const availUsdt = usdtWallet ? Number(usdtWallet.available_balance) : 0;
+        const usableUsdt = pct === 1 ? availUsdt * 0.997 : availUsdt * pct;
+        document.getElementById('totalUsdt').value = Number(usableUsdt.toFixed(2));
+        onTotalInput();
+      } else {
+        const baseWallet = walletsCache.find(w => w.asset_symbol === baseAsset);
+        const availBase = baseWallet ? Number(baseWallet.available_balance) : 0;
+        document.getElementById('quantity').value = Number((availBase * pct).toFixed(6));
+        onQuantityInput();
+      }
+    }
+
+    function resetToMarketPrice() {
+      const found = tickersCache.find(t => t.pair === selectedPair);
+      if (!found) return;
+      document.getElementById('price').value = currentSide === 'BUY' ? found.best_ask : found.best_bid;
+      onPriceInput();
+    }
+
+    function selectCoin(pair) {
+      selectedPair = pair;
+      const baseAsset = pair.split('/')[0];
+      document.getElementById('pairSelect').value = pair;
+      document.getElementById('selectedPairTitle').textContent = pair;
+      document.getElementById('qtyAssetLabel').textContent = baseAsset;
+      document.getElementById('unitPriceAsset').textContent = baseAsset;
+      const buyWord = currentLang.startsWith('ar') ? 'شراء' : 'Buy';
+      const sellWord = currentLang.startsWith('ar') ? 'بيع' : 'Sell';
+      document.getElementById('submitBtn').textContent = currentSide === 'BUY' ? `${buyWord} ${baseAsset}` : `${sellWord} ${baseAsset}`;
+
+      resetToMarketPrice();
+      if (!document.getElementById('totalUsdt').value) {
+        document.getElementById('totalUsdt').value = 500;
+        onTotalInput();
+      }
+      updateBalanceHints();
+    }
+
+    function updateBalanceHints() {
+      const baseAsset = selectedPair.split('/')[0];
+      const usdtW = walletsCache.find(w => w.asset_symbol === 'USDT');
+      const baseW = walletsCache.find(w => w.asset_symbol === baseAsset);
+      document.getElementById('availUsdtHint').textContent = usdtW ? `${Number(usdtW.available_balance).toLocaleString('en-US', { maximumFractionDigits: 2 })} USDT` : '';
+      document.getElementById('availBaseHint').textContent = baseW ? `${Number(baseW.available_balance).toLocaleString('en-US', { maximumFractionDigits: 6 })} ${baseAsset}` : '';
+    }
+
+    function switchWidgetTab(tab) {
+      widgetTab = tab;
+      document.getElementById('tabHot').className = tab === 'hot' ? 'widget-tab active' : 'widget-tab';
+      document.getElementById('tabGainers').className = tab === 'gainers' ? 'widget-tab active' : 'widget-tab';
+      renderHeroWidget();
+    }
+
+    function renderHeroWidget() {
+      if (!tickersCache.length) return;
+      const list = widgetTab === 'hot'
+        ? tickersCache.slice(0, 5)
+        : [...tickersCache].sort((a, b) => b.change_24h - a.change_24h).slice(0, 5);
+
+      document.getElementById('heroMarketList').innerHTML = list.map(t => {
+        const cls = t.change_24h >= 0 ? 'up' : 'down';
+        const sign = t.change_24h >= 0 ? '+' : '';
+        return `
+          <div class="market-row" onclick="selectCoin('${t.pair}'); document.getElementById('spot-terminal').scrollIntoView({behavior:'smooth'});">
+            <div><strong>${t.symbol}</strong> <span style="color:var(--text-secondary); font-size:12px;">/ USDT</span></div>
+            <div class="mono">${formatFiat(t.price)}</div>
+            <div class="${cls}" dir="ltr">${sign}${t.change_24h}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTickerBar() {
+      if (!tickersCache.length) return;
+      const buildChips = () => tickersCache.map(t => {
+        const cls = t.change_24h >= 0 ? 'up' : 'down';
+        const sign = t.change_24h >= 0 ? '+' : '';
+        return `
+          <div class="ticker-chip" onclick="selectCoin('${t.pair}')">
+            <strong style="color:var(--text-primary);">${t.symbol}</strong>
+            <span class="mono" style="color:var(--text-secondary);">${formatFiat(t.price)}</span>
+            <span class="${cls}">${sign}${t.change_24h}%</span>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('tickerTrack').innerHTML = buildChips() + buildChips();
+    }
+
+    async function loadTickers() {
+      try {
+        const res = await fetch('/proxy/tickers');
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+        const isFirstLoad = tickersCache.length === 0;
+        tickersCache = data;
+        if (isFirstLoad) {
+          document.getElementById('pairSelect').innerHTML = data.map(t => `<option value="${t.pair}">${t.pair} ($${t.price})</option>`).join('');
+          selectCoin(selectedPair);
+        }
+        renderTickerBar();
+        renderHeroWidget();
+      } catch (e) {}
+    }
+
+    async function loadEntities() {
+      const res = await fetch('/proxy/entities', { headers: getAuthHeaders() });
+      const data = await res.json();
+      document.getElementById('entitiesBody').innerHTML = (data || []).map(e => `
+        <tr>
+          <td><strong>${e.code}</strong></td>
+          <td>${e.jurisdiction_country}</td>
+          <td style="color:var(--red); font-weight:700;">${e.status}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadApiKeys() {
+      const res = await fetch('/proxy/api-keys', { headers: getAuthHeaders() });
+      const data = await res.json();
+      document.getElementById('apiKeysBody').innerHTML = (data || []).map(k => `
+        <tr>
+          <td>${k.name}</td>
+          <td class="mono" style="direction:ltr; text-align:left;">${k.key_prefix}...</td>
+          <td>${k.rate_limit_per_min} req/m</td>
+          <td style="color:${k.is_active ? 'var(--green)' : 'var(--red)'}; font-weight:700;">${k.is_active ? 'ACTIVE' : 'REVOKED'}</td>
+          <td>${k.is_active ? `<button class="btn-dark" style="padding:4px 10px; font-size:12px; color:var(--red);" onclick="revokeApiKey('${k.id}')">Revoke</button>` : '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function createApiKey() {
+      const name = document.getElementById('apiKeyName').value || 'Institutional Bot';
+      const rate_limit_per_min = Number(document.getElementById('apiKeyRate').value) || 20;
+      const res = await fetch('/proxy/api-keys', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify({ name, rate_limit_per_min })
+      });
+      const data = await res.json();
+      if (data.secret_key) {
+        const box = document.getElementById('newSecretContainer');
+        box.style.display = 'block';
+        box.innerHTML = `API Key (Shown once): <strong>${data.secret_key}</strong>`;
+      }
+      await loadApiKeys();
+    }
+
+    async function revokeApiKey(id) {
+      await fetch(`/proxy/api-keys/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
+      await loadApiKeys();
+    }
+
+    async function loadPortfolio() {
+      const tenantId = document.getElementById('tenantId').value;
+      const hasToken = Boolean(localStorage.getItem(`nexora_token_${tenantId}`));
+      const res = await fetch('/proxy/portfolio', { headers: getAuthHeaders() });
+      const data = await res.json();
+      walletsCache = data.wallets || [];
+      updateBalanceHints();
+
+      const loginBtn = document.getElementById('loginNavBtn');
+      const regBtn = document.getElementById('registerNavBtn');
+      const depositBtn = document.getElementById('depositNavBtn');
+      const walletWrap = document.getElementById('walletMenuWrap');
+      const profileWrap = document.getElementById('profileMenuWrap');
+      const heroAuthBox = document.getElementById('heroAuthBox');
+      const heroHeading = document.getElementById('heroMainHeading');
+
+      if (hasToken && data.user_email) {
+        const prefix = data.user_email.split('@')[0];
+        document.getElementById('popUserName').textContent = `User-${prefix}`;
+        document.getElementById('popAvatarLetter').textContent = prefix.charAt(0).toUpperCase();
+        document.getElementById('popTenantBadge').textContent =
+          tenantId === 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb' ? 'VIP / B2B' : 'B2C Global';
+
+        const isKycDone = localStorage.getItem('nexora_kyc_verified') === 'true';
+        const kycBadge = document.getElementById('popKycBadge');
+        if (isKycDone) {
+          kycBadge.className = 'badge-verified';
+          kycBadge.textContent = '✓ موثّق (Verified)';
+        } else {
+          kycBadge.className = 'badge-warn';
+          kycBadge.textContent = 'لم يتم التحقق منه ›';
+        }
+
+        if (currentLang.startsWith('ar') && heroHeading) {
+          heroHeading.innerHTML = '<span>وثّق حسابك</span> واحصل على محفظة محاكاة بقيمة 100,000 USDT';
+        }
+
+        loginBtn.style.display = 'none';
+        regBtn.style.display = 'none';
+        depositBtn.style.display = 'inline-block';
+        walletWrap.style.display = 'inline-flex';
+        profileWrap.style.display = 'inline-flex';
+        if (heroAuthBox) heroAuthBox.style.display = 'none';
+      } else {
+        loginBtn.style.display = 'inline-block';
+        regBtn.style.display = 'inline-block';
+        depositBtn.style.display = 'none';
+        walletWrap.style.display = 'none';
+        profileWrap.style.display = 'none';
+        if (heroAuthBox) heroAuthBox.style.display = 'flex';
+      }
+
+      document.getElementById('walletsBody').innerHTML = walletsCache.map(w => {
+        const bal = Number(w.available_balance);
+        const tickerObj = tickersCache.find(t => t.symbol === w.asset_symbol);
+        const usdVal = w.asset_symbol === 'USDT' ? bal : (tickerObj ? bal * tickerObj.price : 0);
+        return `
+          <tr>
+            <td><strong>${w.asset_symbol}</strong></td>
+            <td class="mono" style="color:var(--accent-yellow-hover); font-weight:700;">${bal.toLocaleString('en-US', { maximumFractionDigits: 6 })}</td>
+            <td class="mono" style="color:var(--text-secondary);">${formatFiat(usdVal)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const txs = data.ledger_transactions || [];
+      document.getElementById('ledgerList').innerHTML = txs.length === 0
+        ? '<p style="color:var(--text-secondary);">No ledger entries yet.</p>'
+        : txs.map(tx => `
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:10px; border-radius:8px; margin-bottom:8px;">
+            <div><strong>${tx.description}</strong></div>
+            <div style="color:var(--text-secondary); font-size:11px; margin-top:4px;">
+              ${tx.entries.map(en => `[${en.direction}] ${en.account}: ${Number(en.amount).toLocaleString('en-US')} ${en.asset}`).join(' | ')}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    async function sendOrder() {
+      const payload = {
+        id: 'ord-' + Date.now(),
+        pair: selectedPair,
+        side: currentSide,
+        price: Number(document.getElementById('price').value),
+        quantity: Number(document.getElementById('quantity').value),
+        enable_sor: document.getElementById('enableSor').checked
+      };
+      const res = await fetch('/proxy/orders', {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      document.getElementById('tradeLog').textContent = JSON.stringify(result, null, 2);
+      await loadPortfolio();
+    }
+
+    function refreshAll() {
+      localStorage.setItem('nexora_active_tenant', document.getElementById('tenantId').value);
+      loadEntities();
+      loadPortfolio();
+      loadApiKeys();
+    }
+
+    applyTheme(currentTheme);
+    setLanguage(currentLang);
+    renderLocaleLists();
+    const initFiat = getFiatObj();
+    document.getElementById('activeFiatDisplay').textContent = `${initFiat.code} (${initFiat.symbol})`;
+
+    loadTickers();
+    setInterval(loadTickers, 8000);
+    refreshAll();
+  </script>
+  <script src="/nav-sync.js"></script>
+</body>
+</html>
