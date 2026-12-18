@@ -7,18 +7,18 @@
     document.querySelectorAll('a').forEach(a => {
       const txt = (a.textContent || '').trim();
       if (txt === 'تداول' || txt === 'التداول الفوري' || txt.startsWith('تداول ⌄')) {
-        if (!path.endsWith('trade.html')) a.setAttribute('href', '/trade.html');
+        if (!path.endsWith('trade.html')) a.setAttribute('href', './trade.html');
       } else if (txt === 'المحفظة' || txt === 'الأصول' || txt === 'نظرة عامة على المحفظة') {
-        a.setAttribute('href', '/wallet.html');
+        a.setAttribute('href', './wallet.html');
       } else if (txt === 'الإدارة' || txt === 'بوابة VIP والمؤسسات') {
-        a.setAttribute('href', '/admin.html');
+        a.setAttribute('href', './admin.html');
       }
     });
 
     // توجيه زر "↓ إيداع" الأصفر في الشريط العلوي إلى صفحة الإيداع المخصصة
     const depBtn = document.getElementById('depositNavBtn');
     if (depBtn) {
-      depBtn.onclick = () => { window.location.href = '/funds.html?mode=deposit'; };
+      depBtn.onclick = () => { window.location.href = './funds.html?mode=deposit'; };
     }
 
     // التحقق من حالة الكيان الإقليمي (NEXORA_SA / AE / BH) وتنبيه المستخدم عند محاولة السحب إذا كان الكيان معلقاً
@@ -40,7 +40,7 @@
               الكيان الإقليمي لدولة (${residence}) في وضع الإيقاف التنظيمي الافتراضي. يمكنك تفعيله من لوحة الإدارة لاختبار السحب والإيداع الكامل.
             </div>
           </div>
-          <button class="btn-yellow" onclick="window.location.href='/admin.html'">فتح لوحة الإدارة للتفعيل</button>
+          <button class="btn-yellow" onclick="window.location.href='./admin.html'">فتح لوحة الإدارة للتفعيل</button>
         `;
       }
     }

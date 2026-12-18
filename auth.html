@@ -242,11 +242,11 @@
 <body>
 
   <nav class="auth-nav">
-    <a class="brand" href="/">
+    <a class="brand" href="./index.html">
       <span class="brand-icon"></span>
       <span>NEXORA</span>
     </a>
-    <a class="back-link" href="/">العودة إلى منصة التداول ←</a>
+    <a class="back-link" href="./index.html">العودة إلى منصة التداول ←</a>
   </nav>
 
   <main class="center-stage">
@@ -440,7 +440,7 @@
           return;
         }
         localStorage.setItem(`nexora_token_${tenantId}`, data.token);
-        window.location.href = returnTo.startsWith('/') ? returnTo : '/';
+        window.location.href = returnTo.replace(/^\/+/, '') || './index.html';
         return;
       }
 
@@ -565,7 +565,7 @@
       document.getElementById('optGlobal').className = type === 'global' ? 'platform-option selected' : 'platform-option';
     }
 
-    function finishOnboarding() {window.location.href = '/dashboard.html';
+    function finishOnboarding() {window.location.href = './dashboard.html';
     }
 
     onCountryChange();
