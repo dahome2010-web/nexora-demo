@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXORA Spot Pro | التداول الفوري</title>
+  <title>NEXORA Spot Pro | Spot Trading</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +27,7 @@
 
     * { box-sizing: border-box; }
     body, input, select, button {
-      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, sans-serif;
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', -apple-system, sans-serif;
     }
     body {
       background-color: var(--bg-primary);
@@ -40,7 +40,6 @@
       font-size: 12px;
     }
 
-    /* 1. الشريط العلوي */
     .navbar {
       background: var(--bg-secondary);
       border-bottom: 1px solid var(--border-color);
@@ -49,8 +48,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .brand {
       display: flex; align-items: center; gap: 8px;
       font-size: 20px; font-weight: 700; color: var(--accent-yellow);
@@ -60,7 +60,7 @@
       width: 20px; height: 20px; background: var(--accent-yellow);
       transform: rotate(45deg); border-radius: 4px;
     }
-    .nav-links { display: flex; gap: 15px; font-size: 13px; font-weight: 500; }
+    .nav-links { display: flex; gap: 15px; font-size: 13px; font-weight: 500; flex-wrap: wrap; }
     .nav-links a { color: var(--text-primary); text-decoration: none; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent-yellow); }
     .nav-left { display: flex; align-items: center; gap: 10px; }
@@ -74,7 +74,6 @@
       padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;
     }
 
-    /* شريط الإشعارات العلوي الرفيع */
     .sub-notice {
       background: var(--bg-primary);
       border-bottom: 1px solid var(--border-color);
@@ -84,9 +83,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* 2. الشبكة الرئيسية الثلاثية (يمين: قائمة الطلب | وسط: الشارت + التنفيذ | يسار: الأزواج + التداولات) */
     .terminal-wrapper {
       display: grid;
       grid-template-columns: 285px 1fr 275px;
@@ -117,7 +117,6 @@
       align-items: center;
     }
 
-    /* --- العمود الأيمن: قائمة الطلب (Order Book) --- */
     .ob-controls {
       padding: 6px 12px;
       display: flex;
@@ -174,7 +173,6 @@
     }
     .ratio-buy-fill { width: 88%; background: var(--green); height: 100%; }
 
-    /* --- العمود الأوسط: شريط الزوج + الرسم البياني + لوحة التنفيذ المزدوجة --- */
     .center-stack { display: flex; flex-direction: column; gap: 4px; }
 
     .pair-header-bar {
@@ -225,14 +223,9 @@
     }
     .tf-btn.active, .tf-btn:hover { color: var(--accent-yellow); background: var(--bg-card); }
 
-    .chart-stage {
-      position: relative;
-      height: 365px;
-      width: 100%;
-    }
+    .chart-stage { position: relative; height: 365px; width: 100%; }
     #proChartCanvas { width: 100%; height: 100%; display: block; }
 
-    /* أزرار التداول الفوري العائمة فوق الرسم البياني */
     .floating-quick-trade {
       position: absolute;
       top: 10px;
@@ -253,10 +246,10 @@
     }
     .fq-mid {
       padding: 4px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: var(--bg-secondary); min-width: 85px;
+      background: var(--bg-secondary); min-width: 90px;
     }
     .fq-mid input {
-      width: 70px; background: transparent; border: none; color: var(--text-primary);
+      width: 74px; background: transparent; border: none; color: var(--text-primary);
       text-align: center; font-size: 11px; font-family: 'IBM Plex Sans', monospace;
     }
     .fq-mid input:focus { outline: none; }
@@ -265,7 +258,6 @@
       cursor: pointer; text-align: center; font-weight: 700;
     }
 
-    /* لوحة تنفيذ الأوامر السفلية */
     .order-mode-tabs {
       display: flex; justify-content: space-between; align-items: center;
       padding: 8px 14px; border-bottom: 1px solid var(--border-color);
@@ -282,6 +274,8 @@
       color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .otype-btns { display: flex; gap: 14px; }
     .otype { cursor: pointer; }
@@ -305,7 +299,7 @@
     .bbo-field span { color: var(--text-secondary); font-size: 12px; }
     .bbo-field input {
       background: transparent; border: none; color: var(--text-primary);
-      text-align: left; font-weight: 600; font-size: 13px; width: 65%;
+      text-align: end; font-weight: 600; font-size: 13px; width: 62%;
       font-family: 'IBM Plex Sans', monospace;
     }
     .bbo-field input:focus { outline: none; }
@@ -332,7 +326,6 @@
       padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
     }
 
-    /* --- العمود الأيسر: قائمة الأزواج + تداولات السوق + الأكثر تحركاً --- */
     .left-stack { display: flex; flex-direction: column; gap: 4px; }
 
     .search-box-wrap { padding: 8px 10px; }
@@ -368,7 +361,6 @@
     }
     .movers-card:hover { background: var(--bg-hover); }
 
-    /* 3. الرصيف السفلي: الطلبات المفتوحة والأرصدة */
     .bottom-orders-dock {
       margin: 0 4px 6px;
       background: var(--bg-secondary);
@@ -391,7 +383,6 @@
     .up { color: var(--green); }
     .down { color: var(--red); }
 
-    /* 4. الشريط السفلي الثابت (Binance Bottom Status & Ticker Bar) */
     .bottom-status-bar {
       position: fixed;
       bottom: 0;
@@ -471,7 +462,6 @@
       color: var(--text-secondary);
       text-decoration: none;
       cursor: pointer;
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -488,7 +478,6 @@
 </head>
 <body>
 
-  <!-- 1. الشريط العلوي -->
   <nav class="navbar">
     <div class="nav-right">
       <a class="brand" href="./index.html">
@@ -496,40 +485,40 @@
         <span>NEXORA</span>
       </a>
       <div class="nav-links">
-        <a href="./index.html">شراء العملات الرقمية</a>
-        <a href="./index.html">الأسواق</a>
-        <a href="./trade.html" class="active">تداول ⌄</a>
-        <a href="./trade.html">العقود الآجلة ⌄</a>
+        <a href="./index.html" data-i18n="navBuy">Buy Crypto</a>
+        <a href="./index.html" data-i18n="navMarkets">Markets</a>
+        <a href="./trade.html" class="active" data-i18n="navTrade">Trade ⌄</a>
+        <a href="./trade.html" data-i18n="navFutures">Futures ⌄</a>
         <a href="./dashboard.html#discover-section">Earn ⌄</a>
         <a href="./dashboard.html#square-feed">Square ⌄</a>
-        <a href="./index.html#b2b-gateway">الخدمات المؤسسية ⌄</a>
+        <a href="./index.html#b2b-gateway" data-i18n="navInstitutional">Institutional ⌄</a>
       </div>
     </div>
 
     <div class="nav-left">
-      <button class="btn-yellow" onclick="document.getElementById('buyPriceInput').focus()">↓ إيداع</button>
-      <a href="./dashboard.html" class="btn-dark" style="text-decoration:none;">لوحة المعلومات</a>
+      <button class="btn-yellow" type="button" onclick="document.getElementById('buyPriceInput').focus()" data-i18n="depositBtn">↓ Deposit</button>
+      <a href="./dashboard.html" class="btn-dark" style="text-decoration:none;" data-i18n="dashboardBtn">Dashboard</a>
+      <button class="btn-dark" type="button" id="langToggleBtn" onclick="toggleLanguage()">العربية</button>
       <span id="userStatusTag" style="color:var(--accent-yellow); font-weight:600;">SIMULATION</span>
     </div>
   </nav>
 
   <div class="sub-notice">
-    <span>إشعار بإضافة أزواج التداول الفوري مع التوجيه الذكي للسيولة (SOR) — وضع المحاكاة النشط</span>
+    <span data-i18n="subNotice">Spot pairs announcement with Smart Order Routing (SOR) — Interactive Simulation Mode</span>
     <span style="font-family:'IBM Plex Sans', monospace;">NEXORA Spot Engine v2.6</span>
   </div>
 
-  <!-- 2. الشبكة الرئيسية الثلاثية -->
   <div class="terminal-wrapper">
 
-    <!-- [اليمين] قائمة الطلب (Order Book) -->
+    <!-- Order Book -->
     <div class="panel-box">
       <div class="panel-head">
-        <span>قائمة الطلب</span>
+        <span data-i18n="orderBookTitle">Order Book</span>
         <span style="color:var(--text-secondary); font-size:11px;">•••</span>
       </div>
 
       <div class="ob-controls">
-        <span>تجميع:</span>
+        <span data-i18n="groupingLabel">Grouping:</span>
         <select class="btn-dark" style="padding:2px 6px; font-size:11px;">
           <option>0.01</option>
           <option>0.1</option>
@@ -538,9 +527,9 @@
       </div>
 
       <div class="ob-header-cols">
-        <span>السعر (USDT)</span>
-        <span style="text-align:left;">المبلغ (<span class="baseSym">BTC</span>)</span>
-        <span style="text-align:left;">الإجمالي</span>
+        <span data-i18n="priceUsdt">Price (USDT)</span>
+        <span style="text-align:end;"><span data-i18n="amountCol">Amount</span> (<span class="baseSym">BTC</span>)</span>
+        <span style="text-align:end;" data-i18n="totalCol">Total</span>
       </div>
 
       <div class="ob-list" id="asksContainer"></div>
@@ -562,7 +551,7 @@
       </div>
     </div>
 
-    <!-- [الوسط] شريط الزوج + المخطط البياني + لوحة الشراء والبيع -->
+    <!-- Center Stack -->
     <div class="center-stack">
 
       <div class="panel-box">
@@ -571,7 +560,7 @@
             <div class="coin-circle" id="pairBadgeIcon">₿</div>
             <div>
               <div style="font-size:16px; font-weight:700;" id="mainPairHeading">BTC/USDT</div>
-              <div style="font-size:11px; color:var(--text-secondary);" id="mainPairSub">Bitcoin سعر</div>
+              <div style="font-size:11px; color:var(--text-secondary);" id="mainPairSub">Bitcoin Price</div>
             </div>
           </div>
 
@@ -581,56 +570,56 @@
           </div>
 
           <div class="stat-col">
-            <span class="stat-lbl">التغيّر خلال 24 س</span>
+            <span class="stat-lbl" data-i18n="change24h">24h Change</span>
             <span class="stat-num down" id="topChange24">-1.29%</span>
           </div>
 
           <div class="stat-col">
-            <span class="stat-lbl">ارتفاع خلال 24 س</span>
+            <span class="stat-lbl" data-i18n="high24h">24h High</span>
             <span class="stat-num" id="topHigh24">47,662.48</span>
           </div>
 
           <div class="stat-col">
-            <span class="stat-lbl">انخفاض خلال 24 س</span>
+            <span class="stat-lbl" data-i18n="low24h">24h Low</span>
             <span class="stat-num" id="topLow24">45,649.23</span>
           </div>
 
           <div class="stat-col">
-            <span class="stat-lbl">الحجم خلال 24 س (<span class="baseSym">BTC</span>)</span>
+            <span class="stat-lbl"><span data-i18n="vol24h">24h Volume</span> (<span class="baseSym">BTC</span>)</span>
             <span class="stat-num" id="topVolBase">29,189.39</span>
           </div>
 
           <div class="stat-col">
-            <span class="stat-lbl">الحجم خلال 24 س (USDT)</span>
+            <span class="stat-lbl"><span data-i18n="vol24h">24h Volume</span> (USDT)</span>
             <span class="stat-num" id="topVolQuote">1,364,580,418.41</span>
           </div>
         </div>
 
         <div class="chart-tabs-bar">
           <div class="c-tabs">
-            <span class="c-tab active">الرسم البياني</span>
-            <span class="c-tab">المعلومات</span>
-            <span class="c-tab">البيانات</span>
-            <span class="c-tab">تحليل التداول</span>
+            <span class="c-tab active" data-i18n="tabChart">Chart</span>
+            <span class="c-tab" data-i18n="tabInfo">Info</span>
+            <span class="c-tab" data-i18n="tabData">Data</span>
+            <span class="c-tab" data-i18n="tabAnalytics">Trading Analysis</span>
             <span class="c-tab">Square</span>
           </div>
           <div style="display:flex; gap:12px; font-size:11px; color:var(--text-secondary);">
-            <span style="color:var(--text-primary); font-weight:700;">الأصلي</span>
-            <span>Trading View</span>
-            <span>مخطط الطلبات</span>
+            <span style="color:var(--text-primary); font-weight:700;" data-i18n="originalChart">Original</span>
+            <span>TradingView</span>
+            <span data-i18n="depthChart">Depth</span>
           </div>
         </div>
 
         <div class="tf-strip">
           <div class="tf-btns">
-            <span>الوقت</span>
-            <button class="tf-btn" onclick="changeTf(this, '1s')">1 ثانية</button>
-            <button class="tf-btn active" onclick="changeTf(this, '15m')">15 دقيقة</button>
-            <button class="tf-btn" onclick="changeTf(this, '1H')">1 ساعة</button>
-            <button class="tf-btn" onclick="changeTf(this, '4H')">4 ساعة</button>
-            <button class="tf-btn" onclick="changeTf(this, '1D')">1 يوم</button>
-            <button class="tf-btn" onclick="changeTf(this, '1W')">1 أسبوع</button>
-            <button class="tf-btn" onclick="changeTf(this, '1M')">1 شهر</button>
+            <span data-i18n="timeLabel">Time</span>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '1s')">1s</button>
+            <button class="tf-btn active" type="button" onclick="changeTf(this, '15m')">15m</button>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '1H')">1H</button>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '4H')">4H</button>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '1D')">1D</button>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '1W')">1W</button>
+            <button class="tf-btn" type="button" onclick="changeTf(this, '1M')">1M</button>
           </div>
           <div style="font-family:'IBM Plex Sans', monospace; font-size:11px;" id="ohlcBanner">
             MA(7): <span style="color:#FCD535;">46,910.85</span> &nbsp; Vol: <span class="up">24.233K</span>
@@ -639,16 +628,16 @@
 
         <div class="chart-stage">
           <div class="floating-quick-trade">
-            <button class="fq-buy" onclick="quickMarketOrder('BUY')">
-              <div style="font-size:11px;">شراء السوق</div>
+            <button class="fq-buy" type="button" onclick="quickMarketOrder('BUY')">
+              <div style="font-size:11px;" data-i18n="marketBuy">Market Buy</div>
               <div style="font-size:11px; font-family:'IBM Plex Sans', monospace;" id="fqBuyPrice">46,759.11</div>
             </button>
             <div class="fq-mid">
-              <span style="font-size:10px; color:var(--text-secondary);">المبلغ (<span class="baseSym">BTC</span>)</span>
+              <span style="font-size:10px; color:var(--text-secondary);"><span data-i18n="amountCol">Amount</span> (<span class="baseSym">BTC</span>)</span>
               <input type="number" id="fqAmountInput" value="0.05" step="any" />
             </div>
-            <button class="fq-sell" onclick="quickMarketOrder('SELL')">
-              <div style="font-size:11px;">بيع سوق</div>
+            <button class="fq-sell" type="button" onclick="quickMarketOrder('SELL')">
+              <div style="font-size:11px;" data-i18n="marketSell">Market Sell</div>
               <div style="font-size:11px; font-family:'IBM Plex Sans', monospace;" id="fqSellPrice">46,759.10</div>
             </button>
           </div>
@@ -657,27 +646,27 @@
         </div>
       </div>
 
-      <!-- لوحة تنفيذ الأوامر السفلية -->
+      <!-- Order Execution -->
       <div class="panel-box" style="flex:1;">
         <div class="order-mode-tabs">
           <div class="mode-list">
-            <span class="mode-item active">فوري</span>
-            <span class="mode-item">متبادل</span>
-            <span class="mode-item">المعزول</span>
-            <span class="mode-item">الشبكة</span>
+            <span class="mode-item active" data-i18n="modeSpot">Spot</span>
+            <span class="mode-item" data-i18n="modeCross">Cross</span>
+            <span class="mode-item" data-i18n="modeIsolated">Isolated</span>
+            <span class="mode-item" data-i18n="modeGrid">Grid</span>
           </div>
-          <span style="font-size:11px; color:var(--text-secondary);">% مستوى الرسوم (0.20%)</span>
+          <span style="font-size:11px; color:var(--text-secondary);" data-i18n="feeTier">Fee Tier (0.20%)</span>
         </div>
 
         <div class="order-type-strip">
           <div class="otype-btns">
-            <span class="otype active" onclick="selectOrderType(this, 'LIMIT')">الحد</span>
-            <span class="otype" onclick="selectOrderType(this, 'MARKET')">السوق</span>
-            <span class="otype" onclick="selectOrderType(this, 'STOP')">إيقاف حدّي ▾</span>
+            <span class="otype active" onclick="selectOrderType(this, 'LIMIT')" data-i18n="typeLimit">Limit</span>
+            <span class="otype" onclick="selectOrderType(this, 'MARKET')" data-i18n="typeMarket">Market</span>
+            <span class="otype" onclick="selectOrderType(this, 'STOP')" data-i18n="typeStop">Stop Limit ▾</span>
           </div>
           <label style="display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer;">
             <input type="checkbox" id="sorToggle" checked />
-            <span>تفعيل الموجّه الذكي للسيولة (SOR)</span>
+            <span data-i18n="sorLabel">Enable Smart Order Routing (SOR)</span>
           </label>
         </div>
 
@@ -685,15 +674,15 @@
           <div>
             <div class="bbo-input-row">
               <div class="bbo-field">
-                <span>السعر</span>
+                <span data-i18n="priceLabel">Price</span>
                 <input type="number" id="buyPriceInput" step="any" oninput="calcBuyFromQty()" />
                 <span>USDT</span>
               </div>
-              <button type="button" class="bbo-btn" onclick="applyBbo('BUY')">طلب أفضل عرض (BBO)</button>
+              <button type="button" class="bbo-btn" onclick="applyBbo('BUY')" data-i18n="bboBtn">BBO</button>
             </div>
 
             <div class="bbo-field" style="margin-bottom:8px;">
-              <span>المبلغ</span>
+              <span data-i18n="amountCol">Amount</span>
               <input type="number" id="buyQtyInput" placeholder="0.00" step="any" oninput="calcBuyFromQty()" />
               <span class="baseSym">BTC</span>
             </div>
@@ -701,35 +690,35 @@
             <input type="range" class="range-slider" min="0" max="100" value="0" oninput="onBuySlider(this.value)" />
 
             <div class="bbo-field" style="margin-bottom:8px;">
-              <span>الإجمالي</span>
-              <input type="number" id="buyTotalInput" placeholder="الحد الأدنى 5" step="any" oninput="calcBuyFromTotal()" />
+              <span data-i18n="totalCol">Total</span>
+              <input type="number" id="buyTotalInput" placeholder="Min 5" step="any" oninput="calcBuyFromTotal()" />
               <span>USDT</span>
             </div>
 
             <div class="avail-meta">
-              <span>متاح</span>
-              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="buyAvailUsdt">0.00000000 USDT</strong>
+              <span data-i18n="availLabel">Available</span>
+              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="buyAvailUsdt">10,000.0000 USDT</strong>
             </div>
             <div class="avail-meta">
-              <span>الحد الأقصى للشراء</span>
-              <span style="font-family:'IBM Plex Sans', monospace;" id="maxBuyBase">0 BTC</span>
+              <span data-i18n="maxBuyLabel">Max Buy</span>
+              <span style="font-family:'IBM Plex Sans', monospace;" id="maxBuyBase">0.2138 BTC</span>
             </div>
 
-            <button type="button" class="btn-spot-buy" onclick="submitSpotOrder('BUY')">شراء <span class="baseSym">BTC</span></button>
+            <button type="button" class="btn-spot-buy" onclick="submitSpotOrder('BUY')"><span data-i18n="buyBtn">Buy</span> <span class="baseSym">BTC</span></button>
           </div>
 
           <div>
             <div class="bbo-input-row">
               <div class="bbo-field">
-                <span>السعر</span>
+                <span data-i18n="priceLabel">Price</span>
                 <input type="number" id="sellPriceInput" step="any" oninput="calcSellFromQty()" />
                 <span>USDT</span>
               </div>
-              <button type="button" class="bbo-btn" onclick="applyBbo('SELL')">طلب أفضل عرض (BBO)</button>
+              <button type="button" class="bbo-btn" onclick="applyBbo('SELL')" data-i18n="bboBtn">BBO</button>
             </div>
 
             <div class="bbo-field" style="margin-bottom:8px;">
-              <span>المبلغ</span>
+              <span data-i18n="amountCol">Amount</span>
               <input type="number" id="sellQtyInput" placeholder="0.00" step="any" oninput="calcSellFromQty()" />
               <span class="baseSym">BTC</span>
             </div>
@@ -737,43 +726,43 @@
             <input type="range" class="range-slider" min="0" max="100" value="0" oninput="onSellSlider(this.value)" />
 
             <div class="bbo-field" style="margin-bottom:8px;">
-              <span>الإجمالي</span>
-              <input type="number" id="sellTotalInput" placeholder="الحد الأدنى 5" step="any" oninput="calcSellFromTotal()" />
+              <span data-i18n="totalCol">Total</span>
+              <input type="number" id="sellTotalInput" placeholder="Min 5" step="any" oninput="calcSellFromTotal()" />
               <span>USDT</span>
             </div>
 
             <div class="avail-meta">
-              <span>متاح</span>
-              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="sellAvailBase">0.00000000 <span class="baseSym">BTC</span></strong>
+              <span data-i18n="availLabel">Available</span>
+              <strong style="color:var(--text-primary); font-family:'IBM Plex Sans', monospace;" id="sellAvailBase">0.250000 BTC</strong>
             </div>
             <div class="avail-meta">
-              <span>الحد الأقصى للبيع</span>
-              <span style="font-family:'IBM Plex Sans', monospace;" id="maxSellUsdt">0 USDT</span>
+              <span data-i18n="maxSellLabel">Max Sell</span>
+              <span style="font-family:'IBM Plex Sans', monospace;" id="maxSellUsdt">11,689.78 USDT</span>
             </div>
 
-            <button type="button" class="btn-spot-sell" onclick="submitSpotOrder('SELL')">بيع <span class="baseSym">BTC</span></button>
+            <button type="button" class="btn-spot-sell" onclick="submitSpotOrder('SELL')"><span data-i18n="sellBtn">Sell</span> <span class="baseSym">BTC</span></button>
           </div>
         </div>
       </div>
 
     </div>
 
-    <!-- [اليسار] قائمة الأزواج + تداولات السوق + الأكثر تحركاً -->
+    <!-- Pairs & Trades -->
     <div class="left-stack">
 
       <div class="panel-box">
         <div class="search-box-wrap">
-          <input type="text" class="search-input" id="pairSearchInput" placeholder="🔍 بحث عن عملة..." oninput="renderPairsSidebar()" />
+          <input type="text" class="search-input" id="pairSearchInput" placeholder="🔍 Search pair..." oninput="renderPairsSidebar()" />
         </div>
         <div class="quote-tabs">
-          <span class="q-tab active" onclick="filterQuote(this, 'ALL')">الكل</span>
+          <span class="q-tab active" onclick="filterQuote(this, 'ALL')" data-i18n="filterAll">All</span>
           <span class="q-tab" onclick="filterQuote(this, 'USDT')">USDT</span>
-          <span class="q-tab" onclick="filterQuote(this, 'GAIN')">جديد / رائج</span>
+          <span class="q-tab" onclick="filterQuote(this, 'GAIN')" data-i18n="filterTrending">Trending</span>
         </div>
         <div class="ob-header-cols" style="padding:4px 10px;">
-          <span>الاسم</span>
-          <span style="text-align:left;">السعر الأخير</span>
-          <span style="text-align:left;">التغيّر 24س</span>
+          <span data-i18n="nameCol">Name</span>
+          <span style="text-align:end;" data-i18n="lastPriceCol">Last Price</span>
+          <span style="text-align:end;" data-i18n="change24hShort">24h %</span>
         </div>
         <div class="pair-list-scroll" id="pairsSidebarList"></div>
       </div>
@@ -781,22 +770,22 @@
       <div class="panel-box">
         <div class="panel-head" style="font-size:12px;">
           <div style="display:flex; gap:14px;">
-            <span style="color:var(--text-primary); border-bottom:2px solid var(--accent-yellow); padding-bottom:2px;">تداولات السوق</span>
-            <span style="color:var(--text-secondary);">تداولاتي</span>
+            <span style="color:var(--text-primary); border-bottom:2px solid var(--accent-yellow); padding-bottom:2px;" data-i18n="marketTrades">Market Trades</span>
+            <span style="color:var(--text-secondary);" data-i18n="myTrades">My Trades</span>
           </div>
         </div>
         <div class="ob-header-cols" style="padding:4px 10px;">
-          <span>السعر (USDT)</span>
-          <span style="text-align:left;">المبلغ (<span class="baseSym">BTC</span>)</span>
-          <span style="text-align:left;">الوقت</span>
+          <span data-i18n="priceUsdt">Price (USDT)</span>
+          <span style="text-align:end;"><span data-i18n="amountCol">Amount</span> (<span class="baseSym">BTC</span>)</span>
+          <span style="text-align:end;" data-i18n="timeCol">Time</span>
         </div>
         <div class="trades-scroll" id="marketTradesList"></div>
       </div>
 
       <div class="panel-box" style="flex:1;">
         <div class="panel-head" style="font-size:12px;">
-          <span>الأكثر تحركاً</span>
-          <span style="font-size:10px; color:var(--text-secondary);">أمثلة الأكثر تغيراً</span>
+          <span data-i18n="topMovers">Top Movers</span>
+          <span style="font-size:10px; color:var(--text-secondary);" data-i18n="volatility24h">24h Volatility</span>
         </div>
         <div id="topMoversList"></div>
       </div>
@@ -804,18 +793,23 @@
     </div>
   </div>
 
-  <!-- 3. الرصيف السفلي: الطلبات المفتوحة والأرصدة -->
+  <!-- Bottom Dock -->
   <div class="bottom-orders-dock">
     <div class="b-tabs">
-      <span class="b-tab active" id="btabBalances" onclick="switchDock('balances')">الأرصدة والمحافظ (<span id="walletCountSpan">0</span>)</span>
-      <span class="b-tab" id="btabLedger" onclick="switchDock('ledger')">سجل التداول ودفتر الأستاذ</span>
-      <span class="b-tab" id="btabLog" onclick="switchDock('log')">سجل التنفيذ الأخير (SOR)</span>
+      <span class="b-tab active" id="btabBalances" onclick="switchDock('balances')"><span data-i18n="balancesTab">Balances & Wallets</span> (<span id="walletCountSpan">0</span>)</span>
+      <span class="b-tab" id="btabLedger" onclick="switchDock('ledger')" data-i18n="ledgerTab">Trade History & Ledger</span>
+      <span class="b-tab" id="btabLog" onclick="switchDock('log')" data-i18n="logTab">Execution Log (SOR)</span>
     </div>
 
     <div id="dockBalances">
       <table>
         <thead>
-          <tr><th>الأصل</th><th>الرصيد المتاح</th><th>الرصيد المحجوز</th><th>الحالة</th></tr>
+          <tr>
+            <th data-i18n="assetCol">Asset</th>
+            <th data-i18n="availCol">Available</th>
+            <th data-i18n="lockedCol">Locked</th>
+            <th data-i18n="statusCol">Status</th>
+          </tr>
         </thead>
         <tbody id="dockWalletsBody"></tbody>
       </table>
@@ -825,7 +819,7 @@
     <pre id="dockLog" style="display:none; background:var(--bg-card); padding:10px; border-radius:6px; color:var(--green); direction:ltr; text-align:left; margin:0;">Ready...</pre>
   </div>
 
-  <!-- 4. الشريط السفلي الثابت لحالة الاتصال والأسعار المتحركة -->
+  <!-- Bottom Status Bar -->
   <div class="bottom-status-bar">
     <div class="conn-status">
       <span class="signal-bars">
@@ -834,30 +828,111 @@
         <span style="height:8px;"></span>
         <span style="height:11px;"></span>
       </span>
-      <span>اتصال مستقر</span>
+      <span data-i18n="connStable">Connection Stable</span>
     </div>
 
-    <div class="bottom-ticker-viewport" title="اضغط على أي زوج للتبديل الفوري">
+    <div class="bottom-ticker-viewport" title="Click any pair to switch immediately">
       <div class="bottom-ticker-track" id="bottomTickerTrack">
         <span style="color:var(--text-secondary);">Loading market stream...</span>
       </div>
     </div>
 
     <div class="bottom-links">
-      <a href="./dashboard.html#square-feed"><span class="ann-dot"></span><span>الإعلانات</span></a>
-      <a onclick="alert('إعدادات ملفات تعريف الارتباط الأساسية مفعّلة لبيئة المحاكاة.')">تفضيلات ملفات تعريف الارتباط</a>
-      <a href="./dashboard.html#square-feed">🎧 دعم عبر الإنترنت</a>
+      <a href="./dashboard.html#square-feed"><span class="ann-dot"></span><span data-i18n="announcements">Announcements</span></a>
+      <a onclick="alert(currentLang === 'ar' ? 'إعدادات ملفات تعريف الارتباط الأساسية مفعّلة لبيئة المحاكاة.' : 'Essential cookies are active for simulation mode.')"><span data-i18n="cookiePrefs">Cookie Preferences</span></a>
+      <a href="./dashboard.html#square-feed" data-i18n="onlineSupport">🎧 Online Support</a>
     </div>
   </div>
 
   <script>
+    const I18N = {
+      en: {
+        title: 'NEXORA Spot Pro | Spot Trading',
+        navBuy: 'Buy Crypto', navMarkets: 'Markets', navTrade: 'Trade ⌄', navFutures: 'Futures ⌄', navInstitutional: 'Institutional ⌄',
+        depositBtn: '↓ Deposit', dashboardBtn: 'Dashboard', toggleBtn: 'العربية',
+        subNotice: 'Spot pairs announcement with Smart Order Routing (SOR) — Interactive Simulation Mode',
+        orderBookTitle: 'Order Book', groupingLabel: 'Grouping:', priceUsdt: 'Price (USDT)', amountCol: 'Amount', totalCol: 'Total',
+        change24h: '24h Change', high24h: '24h High', low24h: '24h Low', vol24h: '24h Volume',
+        tabChart: 'Chart', tabInfo: 'Info', tabData: 'Data', tabAnalytics: 'Trading Analysis',
+        originalChart: 'Original', depthChart: 'Depth', timeLabel: 'Time',
+        marketBuy: 'Market Buy', marketSell: 'Market Sell',
+        modeSpot: 'Spot', modeCross: 'Cross', modeIsolated: 'Isolated', modeGrid: 'Grid', feeTier: 'Fee Tier (0.20%)',
+        typeLimit: 'Limit', typeMarket: 'Market', typeStop: 'Stop Limit ▾', sorLabel: 'Enable Smart Order Routing (SOR)',
+        priceLabel: 'Price', bboBtn: 'BBO', availLabel: 'Available', maxBuyLabel: 'Max Buy', maxSellLabel: 'Max Sell',
+        buyBtn: 'Buy', sellBtn: 'Sell', searchPlaceholder: '🔍 Search pair...',
+        filterAll: 'All', filterTrending: 'Trending', nameCol: 'Name', lastPriceCol: 'Last Price', change24hShort: '24h %',
+        marketTrades: 'Market Trades', myTrades: 'My Trades', timeCol: 'Time', topMovers: 'Top Movers', volatility24h: '24h Volatility',
+        balancesTab: 'Balances & Wallets', ledgerTab: 'Trade History & Ledger', logTab: 'Execution Log (SOR)',
+        assetCol: 'Asset', availCol: 'Available', lockedCol: 'Locked', statusCol: 'Status',
+        connStable: 'Connection Stable', announcements: 'Announcements', cookiePrefs: 'Cookie Preferences', onlineSupport: '🎧 Online Support',
+        emptyLedger: 'No ledger entries recorded yet.', invalidOrder: 'Please enter a valid price and amount.'
+      },
+      ar: {
+        title: 'NEXORA Spot Pro | التداول الفوري',
+        navBuy: 'شراء العملات الرقمية', navMarkets: 'الأسواق', navTrade: 'تداول ⌄', navFutures: 'العقود الآجلة ⌄', navInstitutional: 'الخدمات المؤسسية ⌄',
+        depositBtn: '↓ إيداع', dashboardBtn: 'لوحة المعلومات', toggleBtn: 'English',
+        subNotice: 'إشعار بإضافة أزواج التداول الفوري مع التوجيه الذكي للسيولة (SOR) — وضع المحاكاة النشط',
+        orderBookTitle: 'قائمة الطلب', groupingLabel: 'تجميع:', priceUsdt: 'السعر (USDT)', amountCol: 'المبلغ', totalCol: 'الإجمالي',
+        change24h: 'التغيّر خلال 24 س', high24h: 'ارتفاع خلال 24 س', low24h: 'انخفاض خلال 24 س', vol24h: 'الحجم خلال 24 س',
+        tabChart: 'الرسم البياني', tabInfo: 'المعلومات', tabData: 'البيانات', tabAnalytics: 'تحليل التداول',
+        originalChart: 'الأصلي', depthChart: 'مخطط الطلبات', timeLabel: 'الوقت',
+        marketBuy: 'شراء السوق', marketSell: 'بيع سوق',
+        modeSpot: 'فوري', modeCross: 'متبادل', modeIsolated: 'المعزول', modeGrid: 'الشبكة', feeTier: '% مستوى الرسوم (0.20%)',
+        typeLimit: 'الحد', typeMarket: 'السوق', typeStop: 'إيقاف حدّي ▾', sorLabel: 'تفعيل الموجّه الذكي للسيولة (SOR)',
+        priceLabel: 'السعر', bboBtn: 'أفضل عرض (BBO)', availLabel: 'متاح', maxBuyLabel: 'الحد الأقصى للشراء', maxSellLabel: 'الحد الأقصى للبيع',
+        buyBtn: 'شراء', sellBtn: 'بيع', searchPlaceholder: '🔍 بحث عن عملة...',
+        filterAll: 'الكل', filterTrending: 'رائج', nameCol: 'الاسم', lastPriceCol: 'السعر الأخير', change24hShort: 'التغيّر 24س',
+        marketTrades: 'تداولات السوق', myTrades: 'تداولاتي', timeCol: 'الوقت', topMovers: 'الأكثر تحركاً', volatility24h: 'تقلب 24س',
+        balancesTab: 'الأرصدة والمحافظ', ledgerTab: 'سجل التداول ودفتر الأستاذ', logTab: 'سجل التنفيذ الأخير (SOR)',
+        assetCol: 'الأصل', availCol: 'الرصيد المتاح', lockedCol: 'الرصيد المحجوز', statusCol: 'الحالة',
+        connStable: 'اتصال مستقر', announcements: 'الإعلانات', cookiePrefs: 'تفضيلات ملفات تعريف الارتباط', onlineSupport: '🎧 دعم عبر الإنترنت',
+        emptyLedger: 'لا توجد قيود مسجلة بعد.', invalidOrder: 'يرجى إدخال السعر والمبلغ الصحيح.'
+      }
+    };
+
+    const DEMO_TICKERS = [
+      { pair: 'BTC/USDT', symbol: 'BTC', price: 46759.11, best_ask: 46759.12, best_bid: 46759.10, change_24h: -1.29 },
+      { pair: 'ETH/USDT', symbol: 'ETH', price: 3240.50, best_ask: 3240.80, best_bid: 3240.20, change_24h: 2.14 },
+      { pair: 'SOL/USDT', symbol: 'SOL', price: 184.25, best_ask: 184.35, best_bid: 184.15, change_24h: 4.62 },
+      { pair: 'XRP/USDT', symbol: 'XRP', price: 1.42, best_ask: 1.421, best_bid: 1.419, change_24h: -0.84 }
+    ];
+
+    const DEMO_WALLETS = [
+      { asset_symbol: 'USDT', available_balance: 10000, locked_balance: 0 },
+      { asset_symbol: 'BTC', available_balance: 0.25, locked_balance: 0 },
+      { asset_symbol: 'ETH', available_balance: 2.5, locked_balance: 0 }
+    ];
+
+    let currentLang = localStorage.getItem('nexora_lang') === 'ar' ? 'ar' : 'en';
     let tickers = [];
     let wallets = [];
+    let ledgerTx = [];
     let activePair = new URLSearchParams(window.location.search).get('pair') || 'BTC/USDT';
     let activeTf = '15m';
     let quoteFilter = 'ALL';
 
     const tenantId = localStorage.getItem('nexora_active_tenant') || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      localStorage.setItem('nexora_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      const dict = I18N[currentLang];
+      document.title = dict.title;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('pairSearchInput').placeholder = dict.searchPlaceholder;
+      document.getElementById('langToggleBtn').textContent = dict.toggleBtn;
+      const base = activePair.split('/')[0];
+      document.getElementById('mainPairSub').textContent = currentLang === 'ar' ? `${base} سعر` : `${base} Price`;
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    }
 
     function getAuthHeaders() {
       const token = localStorage.getItem(`nexora_token_${tenantId}`) || '';
@@ -879,7 +954,7 @@
       const base = pair.split('/')[0];
       document.querySelectorAll('.baseSym').forEach(el => el.textContent = base);
       document.getElementById('mainPairHeading').textContent = pair;
-      document.getElementById('mainPairSub').textContent = `${base} سعر`;
+      document.getElementById('mainPairSub').textContent = currentLang === 'ar' ? `${base} سعر` : `${base} Price`;
       document.getElementById('pairBadgeIcon').textContent = base.charAt(0);
       refreshTickerUI(true);
       updateAvailableBalances();
@@ -995,14 +1070,7 @@
         const amt = (Math.random() * 0.8 + 0.0001).toFixed(5);
         const tot = (p * amt).toFixed(5);
         const w = Math.min(92, i * 9);
-        asks += `
-          <div class="ob-row" onclick="document.getElementById('buyPriceInput').value=${p.toFixed(2)}; calcBuyFromQty();">
-            <div class="depth-bar-ask" style="width:${w}%;"></div>
-            <span class="down">${fmtNum(p)}</span>
-            <span style="text-align:left;">${amt}</span>
-            <span style="text-align:left; color:var(--text-secondary);">${tot}</span>
-          </div>
-        `;
+        asks += `<div class="ob-row" onclick="document.getElementById('buyPriceInput').value=${p.toFixed(2)}; calcBuyFromQty();"><div class="depth-bar-ask" style="width:${w}%;"></div><span class="down">${fmtNum(p)}</span><span style="text-align:end;">${amt}</span><span style="text-align:end; color:var(--text-secondary);">${tot}</span></div>`;
       }
       document.getElementById('asksContainer').innerHTML = asks;
 
@@ -1012,14 +1080,7 @@
         const amt = (Math.random() * 0.8 + 0.0001).toFixed(5);
         const tot = (p * amt).toFixed(5);
         const w = Math.min(92, i * 9);
-        bids += `
-          <div class="ob-row" onclick="document.getElementById('sellPriceInput').value=${p.toFixed(2)}; calcSellFromQty();">
-            <div class="depth-bar-bid" style="width:${w}%;"></div>
-            <span class="up">${fmtNum(p)}</span>
-            <span style="text-align:left;">${amt}</span>
-            <span style="text-align:left; color:var(--text-secondary);">${tot}</span>
-          </div>
-        `;
+        bids += `<div class="ob-row" onclick="document.getElementById('sellPriceInput').value=${p.toFixed(2)}; calcSellFromQty();"><div class="depth-bar-bid" style="width:${w}%;"></div><span class="up">${fmtNum(p)}</span><span style="text-align:end;">${amt}</span><span style="text-align:end; color:var(--text-secondary);">${tot}</span></div>`;
       }
       document.getElementById('bidsContainer').innerHTML = bids;
     }
@@ -1032,13 +1093,7 @@
         const p = mid * (1 + (Math.random() - 0.5) * 0.001);
         const amt = (Math.random() * 0.02 + 0.0001).toFixed(5);
         const tm = new Date(now.getTime() - i * 2000).toTimeString().slice(0, 8);
-        html += `
-          <div class="ob-row">
-            <span class="${up ? 'up' : 'down'}">${fmtNum(p)}</span>
-            <span style="text-align:left;">${amt}</span>
-            <span style="text-align:left; color:var(--text-secondary);">${tm}</span>
-          </div>
-        `;
+        html += `<div class="ob-row"><span class="${up ? 'up' : 'down'}">${fmtNum(p)}</span><span style="text-align:end;">${amt}</span><span style="text-align:end; color:var(--text-secondary);">${tm}</span></div>`;
       }
       document.getElementById('marketTradesList').innerHTML = html;
     }
@@ -1048,13 +1103,7 @@
       const itemsHtml = () => tickers.map(t => {
         const cls = t.change_24h >= 0 ? 'up' : 'down';
         const sign = t.change_24h >= 0 ? '+' : '';
-        return `
-          <span class="b-tick-item" onclick="selectTradingPair('${t.pair}')">
-            <strong>${t.pair}</strong>
-            <span class="${cls}">${sign}${t.change_24h}%</span>
-            <span style="color:var(--text-secondary);">${fmtNum(t.price)}</span>
-          </span>
-        `;
+        return `<span class="b-tick-item" onclick="selectTradingPair('${t.pair}')"><strong>${t.pair}</strong><span class="${cls}">${sign}${t.change_24h}%</span><span style="color:var(--text-secondary);">${fmtNum(t.price)}</span></span>`;
       }).join('');
       document.getElementById('bottomTickerTrack').innerHTML = itemsHtml() + itemsHtml();
     }
@@ -1069,35 +1118,19 @@
     function renderPairsSidebar() {
       const query = (document.getElementById('pairSearchInput').value || '').toLowerCase();
       let list = tickers.filter(t => t.pair.toLowerCase().includes(query));
-      if (quoteFilter === 'GAIN') {
-        list = [...list].sort((a, b) => b.change_24h - a.change_24h);
-      }
+      if (quoteFilter === 'GAIN') list = [...list].sort((a, b) => b.change_24h - a.change_24h);
 
       document.getElementById('pairsSidebarList').innerHTML = list.map(t => {
         const cls = t.change_24h >= 0 ? 'up' : 'down';
         const sign = t.change_24h >= 0 ? '+' : '';
-        return `
-          <div class="pair-row" onclick="selectTradingPair('${t.pair}')">
-            <div><span style="color:var(--accent-yellow);">★</span> <strong>${t.symbol}</strong><span style="color:var(--text-secondary);">/USDT</span></div>
-            <div style="text-align:left; font-family:'IBM Plex Sans', monospace;">${fmtNum(t.price)}</div>
-            <div class="${cls}" style="text-align:left; font-family:'IBM Plex Sans', monospace;" dir="ltr">${sign}${t.change_24h}%</div>
-          </div>
-        `;
+        return `<div class="pair-row" onclick="selectTradingPair('${t.pair}')"><div><span style="color:var(--accent-yellow);">★</span> <strong>${t.symbol}</strong><span style="color:var(--text-secondary);">/USDT</span></div><div style="text-align:end; font-family:'IBM Plex Sans', monospace;">${fmtNum(t.price)}</div><div class="${cls}" style="text-align:end; font-family:'IBM Plex Sans', monospace;" dir="ltr">${sign}${t.change_24h}%</div></div>`;
       }).join('');
 
       const movers = [...tickers].sort((a, b) => Math.abs(b.change_24h) - Math.abs(a.change_24h)).slice(0, 3);
       document.getElementById('topMoversList').innerHTML = movers.map(m => {
         const cls = m.change_24h >= 0 ? 'up' : 'down';
         const sign = m.change_24h >= 0 ? '+' : '';
-        return `
-          <div class="movers-card" onclick="selectTradingPair('${m.pair}')">
-            <div>
-              <strong>${m.pair}</strong>
-              <div style="font-size:10px; color:var(--text-secondary);">ارتفاع / تقلب 24س</div>
-            </div>
-            <div class="${cls}" style="font-family:'IBM Plex Sans', monospace; font-weight:700;" dir="ltr">${sign}${m.change_24h}%</div>
-          </div>
-        `;
+        return `<div class="movers-card" onclick="selectTradingPair('${m.pair}')"><div><strong>${m.pair}</strong><div style="font-size:10px; color:var(--text-secondary);">${currentLang === 'ar' ? 'تقلب 24س' : '24h Volatility'}</div></div><div class="${cls}" style="font-family:'IBM Plex Sans', monospace; font-weight:700;" dir="ltr">${sign}${m.change_24h}%</div></div>`;
       }).join('');
     }
 
@@ -1109,7 +1142,7 @@
       drawProChart(tk ? tk.price : 46759.11);
     }
 
-    function selectOrderType(el, type) {
+    function selectOrderType(el) {
       document.querySelectorAll('.otype').forEach(o => o.classList.remove('active'));
       el.classList.add('active');
     }
@@ -1156,10 +1189,7 @@
       for (let g = 0; g <= 4; g++) {
         const y = pad + (g / 4) * (chartH - pad * 1.5);
         const priceTick = maxP - (g / 4) * range;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(plotW, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
         ctx.fillText(fmtNum(priceTick), plotW + 6, y + 4);
       }
 
@@ -1169,46 +1199,29 @@
 
       const step = plotW / count;
       const maPoints = [];
-
       candles.forEach((c, idx) => {
         const x = idx * step + step * 0.5;
         const isGreen = c.close >= c.open;
         const color = isGreen ? '#0ECB81' : '#F6465D';
-        ctx.strokeStyle = color;
-        ctx.fillStyle = color;
-
-        ctx.beginPath();
-        ctx.moveTo(x, toY(c.high));
-        ctx.lineTo(x, toY(c.low));
-        ctx.stroke();
-
-        const yO = toY(c.open);
-        const yC = toY(c.close);
+        ctx.strokeStyle = color; ctx.fillStyle = color;
+        ctx.beginPath(); ctx.moveTo(x, toY(c.high)); ctx.lineTo(x, toY(c.low)); ctx.stroke();
+        const yO = toY(c.open), yC = toY(c.close);
         ctx.fillRect(x - step * 0.32, Math.min(yO, yC), step * 0.64, Math.max(2, Math.abs(yC - yO)));
-
         const barH = (c.volume / 120) * volH;
         ctx.fillStyle = isGreen ? 'rgba(14, 203, 129, 0.45)' : 'rgba(246, 70, 93, 0.45)';
         ctx.fillRect(x - step * 0.32, volTop + (volH - barH), step * 0.64, barH);
-
         const slice = candles.slice(Math.max(0, idx - 6), idx + 1);
         const avg = slice.reduce((s, item) => s + item.close, 0) / slice.length;
         maPoints.push({ x, y: toY(avg) });
       });
 
-      ctx.strokeStyle = '#FCD535';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      maPoints.forEach((pt, i) => {
-        if (i === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      });
+      ctx.strokeStyle = '#FCD535'; ctx.lineWidth = 1.5; ctx.beginPath();
+      maPoints.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
       ctx.stroke();
 
       const lastY = toY(basePrice);
-      ctx.fillStyle = '#F6465D';
-      ctx.fillRect(plotW + 2, lastY - 9, rightAxisW - 4, 18);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 10px "IBM Plex Sans", monospace';
+      ctx.fillStyle = '#F6465D'; ctx.fillRect(plotW + 2, lastY - 9, rightAxisW - 4, 18);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 10px "IBM Plex Sans", monospace';
       ctx.fillText(fmtNum(basePrice), plotW + 6, lastY + 3);
 
       document.getElementById('ohlcBanner').innerHTML =
@@ -1219,36 +1232,13 @@
       document.getElementById('btabBalances').className = tab === 'balances' ? 'b-tab active' : 'b-tab';
       document.getElementById('btabLedger').className = tab === 'ledger' ? 'b-tab active' : 'b-tab';
       document.getElementById('btabLog').className = tab === 'log' ? 'b-tab active' : 'b-tab';
-
       document.getElementById('dockBalances').style.display = tab === 'balances' ? 'block' : 'none';
       document.getElementById('dockLedger').style.display = tab === 'ledger' ? 'block' : 'none';
       document.getElementById('dockLog').style.display = tab === 'log' ? 'block' : 'none';
     }
 
-    async function loadTickers() {
-      try {
-        const res = await fetch('/proxy/tickers');
-        const data = await res.json();
-        if (!Array.isArray(data) || !data.length) return;
-        const first = tickers.length === 0;
-        tickers = data;
-        renderPairsSidebar();
-        renderBottomTickerBar();
-        if (first) selectTradingPair(activePair);
-        else refreshTickerUI(false);
-      } catch (e) {}
-    }
-
-    async function loadAccount() {
-      const res = await fetch('/proxy/portfolio', { headers: getAuthHeaders() });
-      const data = await res.json();
-      wallets = data.wallets || [];
+    function renderAccountUI() {
       updateAvailableBalances();
-
-      if (data.user_email) {
-        document.getElementById('userStatusTag').textContent = data.user_email;
-      }
-
       document.getElementById('walletCountSpan').textContent = wallets.length;
       document.getElementById('dockWalletsBody').innerHTML = wallets.map(w => `
         <tr>
@@ -1259,21 +1249,48 @@
         </tr>
       `).join('');
 
-      const txs = data.ledger_transactions || [];
-      document.getElementById('dockLedger').innerHTML = txs.length === 0
-        ? '<p style="color:var(--text-secondary);">لا توجد قيود مسجلة بعد.</p>'
-        : txs.map(tx => `
-          <div style="padding:6px 0; border-bottom:1px solid var(--border-color);">
-            <strong>${tx.description}</strong> — <span style="color:var(--text-secondary);">${tx.entries.map(e => `[${e.direction}] ${e.amount} ${e.asset}`).join(' | ')}</span>
-          </div>
-        `).join('');
+      document.getElementById('dockLedger').innerHTML = ledgerTx.length === 0
+        ? `<p style="color:var(--text-secondary);">${I18N[currentLang].emptyLedger}</p>`
+        : ledgerTx.map(tx => `<div style="padding:6px 0; border-bottom:1px solid var(--border-color);"><strong>${tx.description}</strong> — <span style="color:var(--text-secondary);">${tx.entries.map(e => `[${e.direction}] ${e.amount} ${e.asset}`).join(' | ')}</span></div>`).join('');
+    }
+
+    async function loadTickers() {
+      try {
+        const res = await fetch('/proxy/tickers');
+        if (!res.ok) throw new Error('proxy unavailable');
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error('empty tickers');
+        const first = tickers.length === 0;
+        tickers = data;
+        renderPairsSidebar(); renderBottomTickerBar();
+        if (first) selectTradingPair(activePair); else refreshTickerUI(false);
+      } catch (e) {
+        const first = tickers.length === 0;
+        tickers = DEMO_TICKERS.map(t => ({ ...t, price: Number((t.price * (1 + (Math.random() - 0.5) * 0.0015)).toFixed(2)) }));
+        renderPairsSidebar(); renderBottomTickerBar();
+        if (first) selectTradingPair(activePair); else refreshTickerUI(false);
+      }
+    }
+
+    async function loadAccount() {
+      try {
+        const res = await fetch('/proxy/portfolio', { headers: getAuthHeaders() });
+        if (!res.ok) throw new Error('proxy unavailable');
+        const data = await res.json();
+        wallets = data.wallets || DEMO_WALLETS;
+        ledgerTx = data.ledger_transactions || [];
+        if (data.user_email) document.getElementById('userStatusTag').textContent = data.user_email;
+      } catch (e) {
+        if (!wallets.length) wallets = DEMO_WALLETS.map(w => ({ ...w }));
+      }
+      renderAccountUI();
     }
 
     async function submitSpotOrder(side) {
       const price = Number(document.getElementById(side === 'BUY' ? 'buyPriceInput' : 'sellPriceInput').value);
       const quantity = Number(document.getElementById(side === 'BUY' ? 'buyQtyInput' : 'sellQtyInput').value);
       if (!price || !quantity || quantity <= 0) {
-        alert('يرجى إدخال السعر والمبلغ الصحيح');
+        alert(I18N[currentLang].invalidOrder);
         return;
       }
       await sendOrderToEngine(side, price, quantity);
@@ -1283,8 +1300,7 @@
       const tk = tickers.find(t => t.pair === activePair);
       const qty = Number(document.getElementById('fqAmountInput').value) || 0.05;
       if (!tk) return;
-      const price = side === 'BUY' ? tk.best_ask : tk.best_bid;
-      await sendOrderToEngine(side, price, qty);
+      await sendOrderToEngine(side, side === 'BUY' ? tk.best_ask : tk.best_bid, qty);
     }
 
     async function sendOrderToEngine(side, price, quantity) {
@@ -1296,17 +1312,41 @@
         quantity,
         enable_sor: document.getElementById('sorToggle').checked
       };
-      const res = await fetch('/proxy/orders', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: JSON.stringify(payload)
-      });
-      const result = await res.json();
-      document.getElementById('dockLog').textContent = JSON.stringify(result, null, 2);
-      switchDock('log');
-      await loadAccount();
+      try {
+        const res = await fetch('/proxy/orders', { method: 'POST', headers: getAuthHeaders(), body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error('proxy unavailable');
+        const result = await res.json();
+        document.getElementById('dockLog').textContent = JSON.stringify(result, null, 2);
+        switchDock('log');
+        await loadAccount();
+      } catch (e) {
+        const [base] = activePair.split('/');
+        const cost = price * quantity;
+        const usdtW = wallets.find(w => w.asset_symbol === 'USDT');
+        let baseW = wallets.find(w => w.asset_symbol === base);
+        if (!baseW) { baseW = { asset_symbol: base, available_balance: 0, locked_balance: 0 }; wallets.push(baseW); }
+        if (side === 'BUY' && usdtW) {
+          usdtW.available_balance = Math.max(0, Number(usdtW.available_balance) - cost);
+          baseW.available_balance = Number(baseW.available_balance) + quantity;
+        } else if (side === 'SELL' && usdtW) {
+          baseW.available_balance = Math.max(0, Number(baseW.available_balance) - quantity);
+          usdtW.available_balance = Number(usdtW.available_balance) + cost;
+        }
+        const simResult = { status: 'SIMULATED_FILLED', ...payload, total_usdt: Number(cost.toFixed(4)) };
+        ledgerTx.unshift({
+          description: `${side} ${quantity} ${base} @ ${price}`,
+          entries: [
+            { direction: side === 'BUY' ? 'DEBIT' : 'CREDIT', amount: cost.toFixed(2), asset: 'USDT' },
+            { direction: side === 'BUY' ? 'CREDIT' : 'DEBIT', amount: quantity, asset: base }
+          ]
+        });
+        document.getElementById('dockLog').textContent = JSON.stringify(simResult, null, 2);
+        switchDock('log');
+        renderAccountUI();
+      }
     }
 
+    applyLanguage(currentLang);
     loadTickers();
     setInterval(loadTickers, 5000);
     loadAccount();
